@@ -1,0 +1,73 @@
+[
+  {
+    "timestamp": 0.525,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 1480.2108963093146,
+        "y": 1587.1040299906279
+      }
+    ],
+    "current_software": "Aloha Screen Recorder.exe - aloha-screen-recorder",
+    "path": null,
+    "screenshot_full": "screenshots/0.425s.jpg",
+    "screenshot_crop": "screenshots/0.425s.crop.jpg"
+  },
+  {
+    "timestamp": 1.8359999999999999,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 2838.945518453427,
+        "y": 80.97469540768509
+      }
+    ],
+    "current_software": "msedge.exe - liaozy25 - JupyterLab  6  -  - Microsoft Edge",
+    "path": null,
+    "screenshot_full": "screenshots/1.736s.jpg",
+    "screenshot_crop": "screenshots/1.736s.crop.jpg"
+  },
+  {
+    "timestamp": 2.884,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 2346.291739894552,
+        "y": 505.0796626054358
+      }
+    ],
+    "current_software": "msedge.exe - liaozy25 - JupyterLab  6  -  - Microsoft Edge",
+    "path": null,
+    "screenshot_full": "screenshots/2.784s.jpg",
+    "screenshot_crop": "screenshots/2.784s.crop.jpg"
+  },
+  {
+    "timestamp": 6.469,
+    "action": "ScrollUp at",
+    "coords": [
+      {
+        "x": 2427.2759226713533,
+        "y": 546.5791940018744
+      }
+    ],
+    "current_software": "msedge.exe - ",
+    "scroll_count": 2,
+    "path": null,
+    "screenshot_full": "screenshots/6.369s.jpg",
+    "screenshot_crop": "screenshots/6.369s.crop.jpg"
+  },
+  {
+    "timestamp": 8.663,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 2662.3550087873464,
+        "y": 22.2680412371134
+      }
+    ],
+    "current_software": "msedge.exe - ",
+    "path": null,
+    "screenshot_full": "screenshots/8.563s.jpg",
+    "screenshot_crop": "screenshots/8.563s.crop.jpg"
+  }
+]

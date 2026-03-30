@@ -1,0 +1,254 @@
+[
+  {
+    "timestamp": 0.848,
+    "action": "LDoubleClick at",
+    "coords": [
+      {
+        "x": 1495.9578207381371,
+        "y": 563.625
+      }
+    ],
+    "current_software": "explorer.exe - Program Manager",
+    "path": null,
+    "screenshot_full": "screenshots/0.748s.jpg",
+    "screenshot_crop": "screenshots/0.748s.crop.jpg"
+  },
+  {
+    "timestamp": 2.293,
+    "action": "RClick at",
+    "coords": [
+      {
+        "x": 708.6115992970124,
+        "y": 389.25
+      }
+    ],
+    "current_software": "explorer.exe - file1 - ",
+    "path": null,
+    "screenshot_full": "screenshots/2.193s.jpg",
+    "screenshot_crop": "screenshots/2.193s.crop.jpg"
+  },
+  {
+    "timestamp": 3.933,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 935.8172231985941,
+        "y": 761.625
+      }
+    ],
+    "current_software": "explorer.exe - file1 - ",
+    "path": null,
+    "screenshot_full": "screenshots/3.833s.jpg",
+    "screenshot_crop": "screenshots/3.833s.crop.jpg"
+  },
+  {
+    "timestamp": 9.206,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 1324.9912126537786,
+        "y": 1090.125
+      }
+    ],
+    "current_software": "explorer.exe - file1 - ",
+    "path": null,
+    "screenshot_full": "screenshots/9.106s.jpg",
+    "screenshot_crop": "screenshots/9.106s.crop.jpg"
+  },
+  {
+    "timestamp": 13.78,
+    "action": "Type: TEXT1",
+    "coords": [
+      {
+        "x": 1324.9912126537786,
+        "y": 1090.125
+      }
+    ],
+    "current_software": "explorer.exe - file1 - ",
+    "path": null,
+    "screenshot_full": "screenshots/13.680s.jpg",
+    "screenshot_crop": "screenshots/13.680s.crop.jpg"
+  },
+  {
+    "timestamp": 14.043,
+    "action": "Press ENTER",
+    "coords": [
+      {
+        "x": 1324.9912126537786,
+        "y": 1090.125
+      }
+    ],
+    "current_software": "explorer.exe - file1 - ",
+    "path": null,
+    "screenshot_full": "screenshots/13.943s.jpg",
+    "screenshot_crop": "screenshots/13.943s.crop.jpg"
+  },
+  {
+    "timestamp": 15.742,
+    "action": "LDoubleClick at",
+    "coords": [
+      {
+        "x": 1012.3022847100177,
+        "y": 303.75
+      }
+    ],
+    "current_software": "explorer.exe - file1 - ",
+    "path": null,
+    "screenshot_full": "screenshots/15.642s.jpg",
+    "screenshot_crop": "screenshots/15.642s.crop.jpg"
+  },
+  {
+    "timestamp": 21.352,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/21.252s.jpg",
+    "screenshot_crop": "screenshots/21.252s.crop.jpg"
+  },
+  {
+    "timestamp": 22.608,
+    "action": "Type: HELLO",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/22.508s.jpg",
+    "screenshot_crop": "screenshots/22.508s.crop.jpg"
+  },
+  {
+    "timestamp": 22.848,
+    "action": "Press ENTER",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/22.748s.jpg",
+    "screenshot_crop": "screenshots/22.748s.crop.jpg"
+  },
+  {
+    "timestamp": 26.441,
+    "action": "Type:  MMY",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/26.341s.jpg",
+    "screenshot_crop": "screenshots/26.341s.crop.jpg"
+  },
+  {
+    "timestamp": 26.711,
+    "action": "Press ENTER",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/26.611s.jpg",
+    "screenshot_crop": "screenshots/26.611s.crop.jpg"
+  },
+  {
+    "timestamp": 28.189,
+    "action": "Type:  WORLD",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/28.089s.jpg",
+    "screenshot_crop": "screenshots/28.089s.crop.jpg"
+  },
+  {
+    "timestamp": 28.369,
+    "action": "Press ENTER",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/28.269s.jpg",
+    "screenshot_crop": "screenshots/28.269s.crop.jpg"
+  },
+  {
+    "timestamp": 29.366,
+    "action": "Type: !",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/29.266s.jpg",
+    "screenshot_crop": "screenshots/29.266s.crop.jpg"
+  },
+  {
+    "timestamp": 29.734,
+    "action": "Press ENTER",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/29.634s.jpg",
+    "screenshot_crop": "screenshots/29.634s.crop.jpg"
+  },
+  {
+    "timestamp": 30.656,
+    "action": "Hotkey: CTRL+S",
+    "coords": [
+      {
+        "x": 529.7715289982426,
+        "y": 407.25
+      }
+    ],
+    "current_software": "Notepad.exe - *text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/30.556s.jpg",
+    "screenshot_crop": "screenshots/30.556s.crop.jpg"
+  },
+  {
+    "timestamp": 31.697,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 2214.69244288225,
+        "y": 205.875
+      }
+    ],
+    "current_software": "Notepad.exe - text1.txt - Notepad",
+    "path": null,
+    "screenshot_full": "screenshots/31.597s.jpg",
+    "screenshot_crop": "screenshots/31.597s.crop.jpg"
+  }
+]

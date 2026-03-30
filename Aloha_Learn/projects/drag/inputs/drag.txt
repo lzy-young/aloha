@@ -1,0 +1,24 @@
+# Input Recording Log
+# Started: 2026-03-25 20:36:21.498
+# Metadata: {"video_start_time": "2026-03-25 20:36:21.498", "start_message": "Mouse and keyboard monitoring service started", "recording_timestamp": "20260325_203621", "screen_info": {"0": {"x0": 0, "y0": 0, "width": 2560, "height": 1440, "scale_factor": 1.5}}}
+# Format: JSON per line
+# Fields: timestamp, message, window
+
+{"timestamp": "00:00:00.000", "message": "{\"0\": {\"x0\": 0, \"y0\": 0, \"width\": 2560, \"height\": 1440, \"scale_factor\": 1.5}}", "window": "System Info"}
+{"timestamp": "00:00:00.006", "message": "Initial Active Window: Aloha Screen Recorder.exe - aloha-screen-recorder", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:01.692", "message": "LClick at (638, 209)", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:01.771", "message": "DragStart at (638, 209)", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:01.796", "message": "Active Window: Unknown", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:01.880", "message": "DragMove to (1451, 556)", "window": "Unknown"}
+{"timestamp": "00:00:01.988", "message": "DragMove to (2216, 1004)", "window": "Unknown"}
+{"timestamp": "00:00:02.091", "message": "DragMove to (2508, 1091)", "window": "Unknown"}
+{"timestamp": "00:00:02.198", "message": "DragMove to (2536, 1155)", "window": "Unknown"}
+{"timestamp": "00:00:02.301", "message": "DragMove to (2539, 1201)", "window": "Unknown"}
+{"timestamp": "00:00:02.403", "message": "DragMove to (2536, 1269)", "window": "Unknown"}
+{"timestamp": "00:00:02.572", "message": "DragMove to (2518, 1281)", "window": "Unknown"}
+{"timestamp": "00:00:02.676", "message": "DragMove to (2512, 1281)", "window": "Unknown"}
+{"timestamp": "00:00:02.835", "message": "LDragEnd: from (638, 209) to (2512, 1281), distance (1874, 1072)", "window": "Unknown"}
+{"timestamp": "00:00:02.939", "message": "Active Window: explorer.exe - Program Manager", "window": "Unknown"}
+{"timestamp": "00:00:03.980", "message": "LClick at (2516, 41)", "window": "explorer.exe - Program Manager"}
+{"timestamp": "00:00:04.044", "message": "LRelease at (2516, 41)", "window": "explorer.exe - Program Manager"}
+{"timestamp": "00:00:04.092", "message": "Active Window: Aloha Screen Recorder.exe - aloha-screen-recorder", "window": "explorer.exe - Program Manager"}

@@ -1,0 +1,108 @@
+# Input Recording Log
+# Started: 2026-03-19 21:46:28.640
+# Metadata: {"video_start_time": "2026-03-19 21:46:28.640", "start_message": "Mouse and keyboard monitoring service started", "recording_timestamp": "20260319_214628", "screen_info": {"0": {"x0": 0, "y0": 0, "width": 2560, "height": 1440, "scale_factor": 1.5}}}
+# Format: JSON per line
+# Fields: timestamp, message, window
+
+{"timestamp": "00:00:00.000", "message": "{\"0\": {\"x0\": 0, \"y0\": 0, \"width\": 2560, \"height\": 1440, \"scale_factor\": 1.5}}", "window": "System Info"}
+{"timestamp": "00:00:00.006", "message": "Initial Active Window: Aloha Screen Recorder.exe - aloha-screen-recorder", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:00.589", "message": "LClick at (1330, 501)", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:00.685", "message": "LRelease at (1330, 501)", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:00.749", "message": "Active Window: explorer.exe - Program Manager", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:00.749", "message": "LDoubleClick at (1330, 501)", "window": "explorer.exe - Program Manager"}
+{"timestamp": "00:00:00.848", "message": "LRelease at (1330, 501)", "window": "explorer.exe - Program Manager"}
+{"timestamp": "00:00:00.973", "message": "Active Window: explorer.exe - ", "window": "explorer.exe - Program Manager"}
+{"timestamp": "00:00:01.205", "message": "Active Window: explorer.exe - file1 - ", "window": "explorer.exe - "}
+{"timestamp": "00:00:02.197", "message": "RClick at (630, 346)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:02.293", "message": "RRelease at (631, 341)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:03.861", "message": "LClick at (832, 677)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:03.933", "message": "LRelease at (832, 677)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:09.125", "message": "LClick at (1178, 969)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:09.206", "message": "LRelease at (1178, 968)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:12.739", "message": "Key Press: T", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:12.775", "message": "Key Release: T", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:13.015", "message": "Key Press: E", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:13.106", "message": "Key Release: E", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:13.240", "message": "Key Press: X", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:13.345", "message": "Key Release: X", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:13.473", "message": "Key Press: T", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:13.548", "message": "Key Release: T", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:13.780", "message": "Key Press: 1", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:13.840", "message": "Key Release: 1", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:14.043", "message": "Key Press: ENTER", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:14.088", "message": "Key Release: ENTER", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:15.447", "message": "LClick at (900, 270)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:15.551", "message": "LRelease at (900, 270)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:15.647", "message": "LDoubleClick at (900, 270)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:15.742", "message": "LRelease at (900, 270)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:19.908", "message": "Active Window: Notepad.exe - ", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:20.648", "message": "Active Window: Notepad.exe - text1.txt - Notepad", "window": "Notepad.exe - "}
+{"timestamp": "00:00:21.280", "message": "LClick at (471, 362)", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:21.352", "message": "LRelease at (471, 362)", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:22.070", "message": "Key Press: H", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:22.071", "message": "Key Release: H", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:22.151", "message": "Key Press: E", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:22.219", "message": "Key Release: E", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:22.241", "message": "Active Window: Notepad.exe - *text1.txt - Notepad", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:22.241", "message": "Key Press: L", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:22.318", "message": "Key Release: L", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:22.428", "message": "Key Press: L", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:22.481", "message": "Key Release: L", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:22.608", "message": "Key Press: O", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:22.669", "message": "Key Release: O", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:22.848", "message": "Key Press: ENTER", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:22.915", "message": "Key Release: ENTER", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:22.999", "message": "Key Press: SPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:23.065", "message": "Key Release: SPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:23.366", "message": "Key Press: M", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:23.440", "message": "Key Release: M", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:23.614", "message": "Key Press: Y", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:23.643", "message": "Key Release: Y", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:23.958", "message": "Key Press: SPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:24.018", "message": "Key Release: SPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:24.551", "message": "Key Press: BACKSPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:24.603", "message": "Key Release: BACKSPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:24.701", "message": "Key Press: BACKSPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:24.761", "message": "Key Release: BACKSPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:24.956", "message": "Key Press: ,", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:25.016", "message": "Key Release: ,", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:25.383", "message": "Key Press: BACKSPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:25.443", "message": "Key Release: BACKSPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:26.178", "message": "Key Press: M", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:26.238", "message": "Key Release: M", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:26.441", "message": "Key Press: Y", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:26.486", "message": "Key Release: Y", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:26.711", "message": "Key Press: ENTER", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:26.779", "message": "Key Release: ENTER", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:26.996", "message": "Key Press: SPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:27.063", "message": "Key Release: SPACE", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:27.266", "message": "Key Press: W", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:27.340", "message": "Key Release: W", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:27.446", "message": "Key Press: O", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:27.528", "message": "Key Release: O", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:27.551", "message": "Key Press: R", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:27.626", "message": "Key Release: R", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:28.114", "message": "Key Press: L", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:28.166", "message": "Key Release: L", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:28.189", "message": "Key Press: D", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:28.248", "message": "Key Release: D", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:28.369", "message": "Key Press: ENTER", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:28.428", "message": "Key Release: ENTER", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:29.050", "message": "Hotkey: SHIFT", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:29.366", "message": "Hotkey: SHIFT+!", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:29.478", "message": "Key Release: !", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:29.598", "message": "Key Release: SHIFT", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:29.734", "message": "Key Press: ENTER", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:29.779", "message": "Key Release: ENTER", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:30.401", "message": "Hotkey: CTRL", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:30.656", "message": "Hotkey: CTRL+S", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:30.690", "message": "Active Window: Notepad.exe - text1.txt - Notepad", "window": "Notepad.exe - *text1.txt - Notepad"}
+{"timestamp": "00:00:30.800", "message": "Key Release: S", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:30.829", "message": "Key Release: CTRL_L", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:31.649", "message": "LClick at (1969, 183)", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:31.697", "message": "LRelease at (1969, 183)", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:31.751", "message": "Active Window: Unknown", "window": "Notepad.exe - text1.txt - Notepad"}
+{"timestamp": "00:00:31.857", "message": "Active Window: explorer.exe - file1 - ", "window": "Unknown"}
+{"timestamp": "00:00:32.481", "message": "LClick at (2514, 40)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:32.545", "message": "LRelease at (2514, 40)", "window": "explorer.exe - file1 - "}
+{"timestamp": "00:00:32.593", "message": "Active Window: Aloha Screen Recorder.exe - aloha-screen-recorder", "window": "explorer.exe - file1 - "}

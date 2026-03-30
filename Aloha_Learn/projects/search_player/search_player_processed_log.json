@@ -1,0 +1,116 @@
+[
+  {
+    "timestamp": 0.0,
+    "action": "CONFIG",
+    "coords": {
+      "0": {
+        "x0": 0,
+        "y0": 0,
+        "width": 2560,
+        "height": 1600,
+        "scale_factor": 1.5
+      }
+    },
+    "current_software": "System Info"
+  },
+  {
+    "timestamp": 2.4859999999999998,
+    "action": "LDoubleClick at",
+    "coords": [
+      {
+        "x": 1321,
+        "y": 188
+      }
+    ],
+    "current_software": "explorer.exe - Program Manager"
+  },
+  {
+    "timestamp": 5.733,
+    "action": "Hotkey: CTRL+SPACE",
+    "coords": [
+      {
+        "x": 1321,
+        "y": 188
+      }
+    ],
+    "current_software": "chrome.exe -  - Google Chrome"
+  },
+  {
+    "timestamp": 6.503,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 1236,
+        "y": 97
+      }
+    ],
+    "current_software": "chrome.exe -  Chrome"
+  },
+  {
+    "timestamp": 7.688,
+    "action": "Type: B",
+    "coords": [
+      {
+        "x": 1236,
+        "y": 97
+      }
+    ],
+    "current_software": "chrome.exe -  - Google Chrome"
+  },
+  {
+    "timestamp": 8.222,
+    "action": "Press ENTER",
+    "coords": [
+      {
+        "x": 1236,
+        "y": 97
+      }
+    ],
+    "current_software": "chrome.exe -  - Google Chrome"
+  },
+  {
+    "timestamp": 16.165,
+    "action": "Type: LEBRON JAMES",
+    "coords": [
+      {
+        "x": 1236,
+        "y": 97
+      }
+    ],
+    "current_software": "chrome.exe -  - Google Chrome"
+  },
+  {
+    "timestamp": 17.314,
+    "action": "Press ENTER",
+    "coords": [
+      {
+        "x": 1236,
+        "y": 97
+      }
+    ],
+    "current_software": "chrome.exe -  - Google Chrome"
+  },
+  {
+    "timestamp": 19.004,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 945,
+        "y": 316
+      }
+    ],
+    "current_software": "chrome.exe - lebron james_ - Google Chrome"
+  },
+  {
+    "timestamp": 24.625,
+    "action": "ScrollDown at",
+    "coords": [
+      {
+        "x": 1238,
+        "y": 707
+      }
+    ],
+    "current_software": "chrome.exe - _ - Google Chrome",
+    "scroll_count": 451
+  }
+]

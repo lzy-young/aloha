@@ -1,0 +1,72 @@
+[
+  {
+    "timestamp": 0.0,
+    "action": "CONFIG",
+    "coords": {
+      "0": {
+        "x0": 0,
+        "y0": 0,
+        "width": 2560,
+        "height": 1600,
+        "scale_factor": 1.5
+      }
+    },
+    "current_software": "System Info"
+  },
+  {
+    "timestamp": 0.525,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 1316,
+        "y": 1568
+      }
+    ],
+    "current_software": "Aloha Screen Recorder.exe - aloha-screen-recorder"
+  },
+  {
+    "timestamp": 1.8359999999999999,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 2524,
+        "y": 80
+      }
+    ],
+    "current_software": "msedge.exe - liaozy25 - JupyterLab  6  -  - Microsoft Edge"
+  },
+  {
+    "timestamp": 2.884,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 2086,
+        "y": 499
+      }
+    ],
+    "current_software": "msedge.exe - liaozy25 - JupyterLab  6  -  - Microsoft Edge"
+  },
+  {
+    "timestamp": 6.469,
+    "action": "ScrollUp at",
+    "coords": [
+      {
+        "x": 2158,
+        "y": 540
+      }
+    ],
+    "current_software": "msedge.exe - ",
+    "scroll_count": 2
+  },
+  {
+    "timestamp": 8.663,
+    "action": "LClick at",
+    "coords": [
+      {
+        "x": 2367,
+        "y": 22
+      }
+    ],
+    "current_software": "msedge.exe - "
+  }
+]

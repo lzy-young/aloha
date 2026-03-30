@@ -1,0 +1,95 @@
+# Input Recording Log
+# Started: 2026-03-24 12:03:42.536
+# Metadata: {"video_start_time": "2026-03-24 12:03:42.536", "start_message": "Mouse and keyboard monitoring service started", "recording_timestamp": "20260324_120342", "screen_info": {"0": {"x0": 0, "y0": 0, "width": 2560, "height": 1600, "scale_factor": 1.5}}}
+# Format: JSON per line
+# Fields: timestamp, message, window
+
+{"timestamp": "00:00:00.000", "message": "{\"0\": {\"x0\": 0, \"y0\": 0, \"width\": 2560, \"height\": 1600, \"scale_factor\": 1.5}}", "window": "System Info"}
+{"timestamp": "00:00:00.028", "message": "Initial Active Window: explorer.exe - Program Manager", "window": "explorer.exe - Program Manager"}
+{"timestamp": "00:00:00.586", "message": "Active Window: chrome.exe -  - Google Chrome", "window": "explorer.exe - Program Manager"}
+{"timestamp": "00:00:01.502", "message": "LClick at (1344, 654)", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:01.577", "message": "LRelease at (1344, 654)", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:02.734", "message": "Key Press: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:02.756", "message": "Key Release: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:02.775", "message": "Key Press: E", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:02.860", "message": "Key Release: E", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:02.964", "message": "Key Press: B", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:03.057", "message": "Key Release: B", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:03.144", "message": "Key Press: U", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:03.211", "message": "Key Release: U", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:03.398", "message": "Key Press: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:03.475", "message": "Key Release: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:03.546", "message": "Key Press: A", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:03.672", "message": "Key Release: A", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:06.173", "message": "Active Window: chrome.exe -  Chrome", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:06.173", "message": "Key Press: BACKSPACE", "window": "chrome.exe -  Chrome"}
+{"timestamp": "00:00:06.259", "message": "Key Release: BACKSPACE", "window": "chrome.exe -  Chrome"}
+{"timestamp": "00:00:07.287", "message": "LClick at (1374, 661)", "window": "chrome.exe -  Chrome"}
+{"timestamp": "00:00:07.322", "message": "Active Window: chrome.exe -  - Google Chrome", "window": "chrome.exe -  Chrome"}
+{"timestamp": "00:00:07.379", "message": "LRelease at (1376, 658)", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.192", "message": "Key Press: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.273", "message": "Key Release: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.289", "message": "Key Press: E", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.386", "message": "Key Release: E", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.478", "message": "Key Press: B", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.559", "message": "Key Release: B", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.638", "message": "Key Press: U", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.713", "message": "Key Release: U", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.855", "message": "Key Press: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.933", "message": "Key Release: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:08.992", "message": "Key Press: A", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.052", "message": "Key Press: O", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.121", "message": "Key Release: O", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.128", "message": "Key Release: A", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.337", "message": "Key Press: SPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.440", "message": "Key Release: SPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.695", "message": "Key Press: BACKSPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.725", "message": "Key Release: BACKSPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.838", "message": "Key Press: BACKSPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.897", "message": "Key Release: BACKSPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:09.991", "message": "Key Press: BACKSPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.054", "message": "Key Release: BACKSPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.314", "message": "Key Press: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.398", "message": "Key Press: E", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.417", "message": "Key Release: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.491", "message": "Key Release: E", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.652", "message": "Key Press: B", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.728", "message": "Key Release: B", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.860", "message": "Key Press: U", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:10.920", "message": "Key Release: U", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.189", "message": "Key Press: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.270", "message": "Key Release: L", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.298", "message": "Key Press: A", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.380", "message": "Key Press: N", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.421", "message": "Key Release: A", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.439", "message": "Key Release: N", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.469", "message": "Key Press: G", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.583", "message": "Key Release: G", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.807", "message": "Key Press: SPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:11.890", "message": "Key Release: SPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.098", "message": "Key Press: Z", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.156", "message": "Key Press: H", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.180", "message": "Key Release: Z", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.220", "message": "Key Release: H", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.286", "message": "Key Press: A", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.334", "message": "Key Press: N", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.373", "message": "Key Release: A", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.391", "message": "Key Release: N", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.601", "message": "Key Press: M", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.673", "message": "Key Release: M", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.803", "message": "Key Press: U", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.855", "message": "Key Release: U", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.941", "message": "Key Press: S", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:12.985", "message": "Key Release: S", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:13.270", "message": "Key Press: I", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:13.328", "message": "Key Release: I", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:13.407", "message": "Key Press: SPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:13.463", "message": "Key Release: SPACE", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:13.593", "message": "Key Press: ENTER", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:13.632", "message": "Key Release: ENTER", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:14.390", "message": "Active Window: chrome.exe - www.google.com - Google Chrome", "window": "chrome.exe -  - Google Chrome"}
+{"timestamp": "00:00:16.026", "message": "LClick at (2030, 28)", "window": "chrome.exe - www.google.com - Google Chrome"}
+{"timestamp": "00:00:16.089", "message": "LRelease at (2030, 28)", "window": "chrome.exe - www.google.com - Google Chrome"}
+{"timestamp": "00:00:16.205", "message": "Active Window: Aloha Screen Recorder.exe - aloha-screen-recorder", "window": "chrome.exe - www.google.com - Google Chrome"}
+{"timestamp": "00:00:16.743", "message": "LClick at (2513, 34)", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
+{"timestamp": "00:00:16.808", "message": "LRelease at (2513, 34)", "window": "Aloha Screen Recorder.exe - aloha-screen-recorder"}
