@@ -93,7 +93,7 @@ class VideoScreenshotExtractor:
 
                 width = primary.get("width")
                 height = primary.get("height")
-                sf = primary.get("scale_factor", 1.0) or 1.0
+                sf =  1.0
 
                 # Use *logical* resolution as base for coords / video
                 logical_w = int(round(width / sf))

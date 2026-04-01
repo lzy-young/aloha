@@ -61,7 +61,14 @@ def run_pipeline(project_name: str) -> Path:
     lp.process_log_file(str(raw_log), str(processed_log_path), time_threshold=5.0)
 
     # ---------- Step 2: screenshots + scaled coords -> *_processed_log_sc.json ----------
-    vse = VideoScreenshotExtractor()
+    vse = VideoScreenshotExtractor(
+    target_width=2560,
+    target_height=1440,
+    jpeg_quality=95,
+    crop_size=352,
+    x_size=40,
+    x_thick=8,
+)  # set to your recording resolution; adjust if needed
     # This function expects the processed log with the exact filename in the project root.
     # It will discover the video and create {project}_processed_log_sc.json and /screenshots.
     _, screenshots_dir, meta = vse.process_project(str(project_dir))
