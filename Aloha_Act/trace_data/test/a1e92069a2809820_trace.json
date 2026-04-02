@@ -1,0 +1,49 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a vertical left sidebar button with a black outline gear icon inside a light tile, and a semitransparent red X is centered directly on that gear. A dark tooltip beside it reads “设置,” confirming it is the Settings control. In the full-screen view, this is on the left navigation rail of the Poe webpage in a browser window; the main page is the Poe home screen with a large logo, model tabs, and a chat input area.",
+        "think": "The user intends to open the Poe application's settings from the left sidebar navigation.",
+        "action": "Click the gear-shaped Settings button in the left sidebar.",
+        "expectation": "The Settings page or settings panel should open, and the main content area should switch from the Poe home screen to settings options."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the white rounded dropdown field under the section label “默认应用,” with the current selected model text “Gemini-3.1-Pro.” A semitransparent red X is centered on this model-selection field, indicating the exact click target. In the full-screen view, this is within the Poe Settings page in Chrome, on the “通用” tab, below phone number settings and above device appearance options. This target is a UI control in the settings content area, not a blank region.",
+        "think": "The user likely wants to change or inspect the default app/model selection in Poe by opening the dropdown list for the current default model.",
+        "action": "Click the “Gemini-3.1-Pro” dropdown field under “默认应用.”",
+        "expectation": "The model selector should open, showing a dropdown list of available default app/model options for selection."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a centered white modal dialog titled “选择默认机器人” with a vertical list of model/app cards and a thin scrollbar on the right side of the modal. Visible entries include “Assistant,” “Script-Bot-Creator,” “App-Creator,” “Claude-Opus-4.6,” and part of “Nano-Banana-2.” There is no red X, which matches a scroll action. In the full-screen view, this modal is open over the Poe Settings page in Chrome, dimming the background settings content, so the scrollable region is the modal’s list rather than the whole page.",
+        "think": "The user has opened the default bot/model selector and wants to browse further down the available options to find a different default choice.",
+        "action": "Scroll down inside the “选择默认机器人” modal list.",
+        "expectation": "The list inside the modal should move upward, revealing additional bot or model options below the currently visible entries."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the description text line inside the first card labeled “GPT-5.4-Mini,” with a semitransparent red X placed directly over that card’s text area. The card has the OpenAI swirl logo on the left, the bold title “GPT-5.4-Mini,” several lines of Chinese descriptive text, and a small “官方” tag; the whole card is outlined, indicating it is an interactive list item. In the full-screen view, this card is at the top of a centered white modal titled “选择默认机器人” over the Poe Settings page in Chrome. Other options such as “Gemini-3.1-Pro,” “GPT-5.4-Pro,” and “Gemini-3.1-Flash-Lite” are visible below, so the click target is a selectable object within the modal list, not a blank region.",
+        "think": "The user is choosing a new default bot/model from the selector and intends to select the top visible option, GPT-5.4-Mini, as the default.",
+        "action": "Click the “GPT-5.4-Mini” option card in the modal list.",
+        "expectation": "The GPT-5.4-Mini option should become selected as the default, and the modal will likely close or update the settings field to show “GPT-5.4-Mini.”"
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the top item in the left vertical sidebar, featuring the Poe robot-head logo icon inside a light gray square tile, with a semitransparent red X centered directly on that icon tile. Just to the right is a separate hamburger menu button, confirming the click target is the robot-logo sidebar item itself, which is a UI navigation control rather than blank space. In the full-screen view, Chrome is open to the Poe Settings page titled “设置,” with the gear icon lower in the sidebar currently indicating settings are open and the main content showing “默认应用” set to “GPT-5.4-Mini.” The target is the top sidebar navigation icon on the left edge of the app.",
+        "think": "After changing the default bot to GPT-5.4-Mini, the user likely wants to leave Settings and return to the main Poe home/chat area by clicking the top navigation icon in the sidebar.",
+        "action": "Click the Poe robot-logo icon at the top of the left sidebar.",
+        "expectation": "The app should navigate away from the Settings page to Poe’s main/home or chat view, updating the main content area while the sidebar selection changes."
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the Windows Start button in the taskbar—the blue four-pane Windows logo inside a rounded square, immediately to the left of the search box labeled with Chinese text. In the full-screen view, this is the bottom-centered Windows 11 taskbar on the desktop, so the target is a taskbar UI control rather than a desktop icon or blank area.",
+        "think": "The user likely wants to open the Start menu to begin launching an app or accessing system options from the desktop.",
+        "action": "Click the Windows Start button on the taskbar.",
+        "expectation": "The Start menu should open above the taskbar, showing pinned apps, recommendations, and search."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the pinned PowerPoint app tile, showing the orange Microsoft PowerPoint icon with a white 'P' and the label 'PowerPoint' beneath it. This is a UI control tile, not a blank area or canvas object. In the full-screen view, the Windows 11 Start menu is open with pinned apps near the top center, and the PowerPoint tile is among apps like Word, Excel, Mail, Calendar, Calculator, Clock, and Notepad.",
+        "think": "The user likely wants to launch Microsoft PowerPoint from the Start menu after opening Start.",
+        "action": "Click the PowerPoint tile in the Start menu.",
+        "expectation": "Microsoft PowerPoint should start opening, and the Start menu should dismiss or move behind the launching app window."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the large template tile labeled “空白演示文稿,” showing a white empty slide thumbnail inside a gray-bordered card under the “新建” section. This is a UI control tile for creating a new presentation, not a canvas object or blank area. In the full-screen view, PowerPoint is open to its start page with template choices across the top and recent files listed below; the highlighted target is the first template option for a blank presentation.",
+        "think": "The user likely wants to create a new blank PowerPoint presentation after launching PowerPoint.",
+        "action": "Click the “空白演示文稿” blank presentation template tile.",
+        "expectation": "PowerPoint should open a new untitled blank presentation in the editing workspace, typically showing a title slide ready for input."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is placed on the blank gray workspace area near the left side of the editing region, immediately beside the slide thumbnail pane and just above a small context menu. The context menu visible there contains a '粘贴选项:' section with paste-style icons, plus slide commands including '新建幻灯片(N)' and '新增节(A)'. This indicates the right-click occurred on a blank area in the slide pane/sidebar region rather than on a specific slide object, text box, or ribbon control. In the full-screen view, PowerPoint is open with a new blank title slide in the main canvas, the left thumbnail pane shows one slide, and the context menu is floating over the left pane area.",
+        "think": "The user has right-clicked the empty area around the slide thumbnail pane to open a context menu for slide-level actions, likely to inspect available options such as pasting content, creating a new slide, or adding a section rather than editing an object on the slide.",
+        "action": "Right-click the blank gray area in the left slide pane beside the slide thumbnail to open the context menu.",
+        "expectation": "A context menu should appear with slide-management options such as paste choices, creating a new slide, and adding a section; no individual shape or text object should become selected."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the context-menu item labeled “新建幻灯片(N)” with a small slide icon to its left. This is a menu command, so the target is a UI control rather than the slide canvas or a blank region. In the full-screen view, Microsoft PowerPoint is open with one blank title slide in the left thumbnail pane and a floating right-click menu beside that pane; the slide canvas on the right still shows the default title and subtitle placeholders.",
+        "think": "The user likely wants to insert another slide into the presentation from the context menu opened in the slide pane.",
+        "action": "Click the “新建幻灯片(N)” menu item.",
+        "expectation": "A new slide should be inserted into the presentation, the context menu should close, and the left thumbnail pane should show an additional slide."
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the ribbon tab labeled “插入” at the top of PowerPoint. This is a top toolbar UI control, not an object on the slide canvas or a blank area. In the full-screen view, PowerPoint is open with the Home tab currently visible, the left thumbnail pane shows two slides with the second slide selected, and the main canvas displays a title-and-content layout with placeholders reading “单击此处添加标题” and “单击此处添加文本.”",
+        "think": "The user likely wants to switch from the Home tab to the Insert tab so they can add content or objects to the current slide.",
+        "action": "Click the “插入” ribbon tab.",
+        "expectation": "The ribbon should switch to the Insert tab, showing insertion tools and commands; the current slide should remain selected."
+      }
+    },
+    {
+      "step_idx": 7,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the ribbon button labeled “图片” with a small icon showing a landscape picture. This is a toolbar UI control in the Insert tab, within the “图像” group, not an object on the slide canvas. In the full-screen view, PowerPoint is open with the “插入” tab active, the second slide is selected in the left thumbnail pane, and the main slide shows title and content placeholders ready for insertion.",
+        "think": "The user likely wants to insert an image onto the currently selected second slide by using the Insert tab's Picture command.",
+        "action": "Click the “图片” button in the Insert ribbon.",
+        "expectation": "A picture insertion interface should open, typically a file picker or image source menu, allowing the user to choose an image to insert into the slide."
+      }
+    },
+    {
+      "step_idx": 8,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the dropdown menu item labeled “此设备(D)...” under the heading “插入图片来自.” This is a ribbon dropdown menu command with a small picture/device-style icon to its left, so the target is a UI control in the top toolbar area, not the slide canvas. In the full-screen view, PowerPoint is open with the “插入” tab selected, slide 2 is highlighted in the left thumbnail pane, and the Pictures button’s menu is expanded showing options including “此设备(D)...”, “图像集(S)...”, and “联机图片(O)...”.",
+        "think": "The user likely wants to insert an image from a local device into the currently selected second slide.",
+        "action": "Click the “此设备(D)...” menu item.",
+        "expectation": "The picture source menu should close and a file selection dialog should open so the user can browse local files and choose an image to insert."
+      }
+    },
+    {
+      "step_idx": 9,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on a selected image file thumbnail labeled “屏幕截图.” The thumbnail shows a yellow folder-like image with a small mathematical formula graphic across the top and a red X overlay from the annotation; the file tile is highlighted with a light blue selection border, indicating it is a picture file item inside the file picker. In the full-screen view, a Windows “插入图片” file selection dialog is open over PowerPoint, currently browsing the Pictures library. Several folders and image files are visible, and the selected item is the image file “屏幕截图.” PowerPoint remains open in the background on slide 2 with the Insert tab visible.",
+        "think": "The user likely wants to choose this already-selected screenshot image and, by double-clicking it, confirm the selection and insert it directly into the current PowerPoint slide.",
+        "action": "Double-click the selected image file thumbnail labeled “屏幕截图.”",
+        "expectation": "The file dialog should close and the chosen image should be inserted onto the currently selected PowerPoint slide."
+      }
+    },
+    {
+      "step_idx": 10,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the thumbnail of an image file named “屏幕截图 2025-03-01 154046.png.” The thumbnail shows a light-background screenshot with a small network-style diagram and the words “Standard NN” and “Convolutional NN,” and the file tile is already highlighted in light blue, indicating it is selected. In the full-screen view, this is inside the Windows “插入图片” file picker opened over PowerPoint; multiple screenshot PNG files are visible in the Pictures folder, and PowerPoint is in the background on a slide with content placeholders. The target is a file item inside the dialog, not a toolbar control or canvas object.",
+        "think": "The user likely wants to confirm or maintain selection of this specific screenshot file so it can be inserted into the PowerPoint slide.",
+        "action": "Click the selected image file thumbnail “屏幕截图 2025-03-01 154046.png.”",
+        "expectation": "The file tile should remain selected in the dialog, with no major window change yet; the image stays highlighted and ready to be opened or inserted."
+      }
+    },
+    {
+      "step_idx": 11,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on the blue button labeled “插入(S)” with a small downward arrow on its right edge, indicating the Insert command in the file picker. This is a bottom-area dialog button, so the target is a UI control rather than the canvas or a blank region. In the full-screen view, a Windows “插入图片” dialog is open over PowerPoint, the image file “屏幕截图 2025-03-01 154046.png” is selected in the Pictures folder, and the filename field at the bottom shows that same file name, confirming the button will insert the selected image into the current slide.",
+        "think": "The user has already selected the desired screenshot file and now wants to confirm the selection so the image is inserted into the PowerPoint slide.",
+        "action": "Click the “插入(S)” button.",
+        "expectation": "The file dialog should close, and the selected screenshot image should be inserted onto the current PowerPoint slide."
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the travel category row on Expedia, with a semitransparent red X centered on the Flights tab. The tab has an airplane icon above the label “Flights,” and it sits between “Stays” and “Cars.” In the full-screen view, this is in the top booking panel of the Expedia homepage, above fields for destination, dates, and travelers, indicating this is a top-area UI control for switching search modes.",
+        "think": "The user likely wants to switch the booking form from stays to flight search by selecting the Flights category tab.",
+        "action": "Click the Flights tab with the airplane icon.",
+        "expectation": "The Flights tab becomes selected and the search panel updates to flight-related fields or options."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the flight search form’s bordered field labeled “Travelers, Cabin class,” with a person icon on the left and the value “1 traveler, Economy.” A semitransparent red X is centered on the text inside this field, indicating the target is this UI control. In the full-screen Expedia page, the Flights tab is already selected in the top booking panel, and this travelers/cabin-class field sits to the right of the date field and just left of the blue Search button.",
+        "think": "The user likely wants to open the traveler and cabin class selector to adjust passenger count or fare class before searching for flights.",
+        "action": "Click the “Travelers, Cabin class” field showing “1 traveler, Economy.”",
+        "expectation": "The travelers and cabin class selector should open, allowing changes to the number of travelers and the cabin class."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the lower portion of the open travelers panel, with a bordered dropdown field currently displaying the cabin class value “Economy.” A semitransparent red X is centered on this cabin class dropdown field, and a small downward chevron appears on the right side of the field. In the full-screen Expedia Flights search form, the “Travelers and Cabin class” popover is open to the right of the search fields, showing traveler counters above and a blue “Done” button below, confirming the target is a UI control inside the open popover.",
+        "think": "The user likely wants to open the cabin class selector so they can change the fare class from Economy to another option before searching for flights.",
+        "action": "Click the cabin class dropdown field showing “Economy.”",
+        "expectation": "The cabin class dropdown should open, displaying available cabin class options for selection."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a dropdown menu of cabin class options, with the semitransparent red X centered on the row labeled “First class.” The row is highlighted in dark gray, indicating it is the exact selectable menu item under the pointer. In the full-screen Expedia Flights search form, the “Travelers and Cabin class” popover is open on the right, and the cabin class dropdown list is expanded beneath the field, showing options including Economy, Premium economy, Business class, and First class.",
+        "think": "The user is selecting a different cabin class from the open dropdown, specifically choosing First class for the flight search.",
+        "action": "Click the “First class” option in the cabin class dropdown menu.",
+        "expectation": "The “First class” option should become selected, the dropdown list should close, and the cabin class field in the travelers popover should update from “Economy” to “First class.”"
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a rounded blue button labeled “Done,” with a semitransparent red X centered directly on that button. This is a UI control inside the open panel. In the full-screen Expedia Flights page, the “Travelers and Cabin class” popover is open on the right side of the flight search form, showing traveler counters and the cabin class field now set to “First class,” with the blue “Done” button at the bottom of the popover.",
+        "think": "The user has finished choosing the cabin class and wants to confirm the traveler and cabin class settings so the popover closes and the updated selection remains in the search form.",
+        "action": "Click the blue “Done” button in the travelers and cabin class popover.",
+        "expectation": "The travelers popover should close, and the flight search form should remain visible with the travelers/cabin class field showing “1 traveler, First class.”"
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the flight trip-type tabs, with a semitransparent red X centered on the text label “One-way.” It is a selectable tab-style UI control in the top area of the Expedia flight search form, positioned between “Roundtrip” and “Multi-city.” In the full-screen view, the Expedia Flights page is open in Microsoft Edge, the Flights section is selected, and the search form shows fields for Leaving from, Going to, Dates, and Travelers/Cabin class, with the current origin set to Guangzhou and the traveler class set to First class.",
+        "think": "The user likely wants to change the flight search from a round-trip itinerary to a one-way itinerary before filling in the remaining flight details.",
+        "action": "Click the “One-way” trip-type tab.",
+        "expectation": "The One-way tab should become selected, the trip type should switch from roundtrip to one-way, and the search form should update accordingly, typically removing the return-date requirement."
+      }
+    },
+    {
+      "step_idx": 7,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the Expedia Flights search form with a semitransparent red X centered inside the outlined 'Leaving from' field, directly over the current origin text 'Guangzhou (CAN-Baiyun Intl.)'. This is a selectable form input control in the top search area, not a blank region. In the full-screen view, Microsoft Edge is open to Expedia with the Flights tab active and the One-way trip option selected. The form displays fields for Leaving from, Going to, Date, and Travelers/Cabin class, with the current origin set to Guangzhou and the Search button on the right.",
+        "think": "The user likely wants to edit or replace the departure airport after switching the trip to one-way, so they are activating the origin field to enter a new starting location.",
+        "action": "Click the 'Leaving from' field showing 'Guangzhou (CAN-Baiyun Intl.)'.",
+        "expectation": "The departure field should become active, typically opening an origin-entry panel or placing the text field into edit mode so the current airport can be changed."
+      }
+    },
+    {
+      "step_idx": 8,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the active 'Leaving from' input field in the Expedia Flights search form. The field has a location-pin icon on the left, the label 'Leaving from' above the entry text, and the typed text visible as 'shenzh' with a text cursor at the end, indicating the user is entering a departure city and replacing the previous origin value. A circular clear button with an 'X' appears inside the field on the right, and a blank suggestion dropdown panel is open beneath it. In the full-screen view, Microsoft Edge is open to Expedia with the Flights tab selected and the 'One-way' trip type active. The top search row shows 'Leaving from', 'Going to', 'Date', 'Travelers, Cabin class', and a blue 'Search' button.",
+        "think": "The user is updating the departure airport or city from Guangzhou to Shenzhen for a one-way flight search, so they are typing the new origin into the active departure field.",
+        "action": "Type 'SHENZHEN' into the active 'Leaving from' field.",
+        "expectation": "The departure field should show the Shenzhen query text and Expedia should populate matching origin suggestions such as Shenzhen airports or city options in the dropdown below."
+      }
+    },
+    {
+      "step_idx": 9,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the first dropdown suggestion row beneath the active 'Leaving from' field. The highlighted row has an airplane icon on the left and the full label 'Shenzhen (SZX - All Airports)' with 'China' underneath, indicating a selectable autocomplete result. In the full-screen view, Expedia Flights is open in Microsoft Edge with the 'Flights' section and 'One-way' tab selected. The departure field contains 'shenzhen', the destination field is still empty, and the suggestion panel is expanded with multiple Shenzhen-related results.",
+        "think": "The user has finished typing the departure city and now wants to choose the matching origin option from the autocomplete list, specifically the all-airports Shenzhen entry.",
+        "action": "Click the highlighted suggestion 'Shenzhen (SZX - All Airports)'.",
+        "expectation": "The selected origin should populate the 'Leaving from' field, the dropdown should close, and focus should move forward in the flight search flow, likely leaving the user ready to choose the destination."
+      }
+    },
+    {
+      "step_idx": 10,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the Expedia Flights search form with the active destination field labeled 'Going to'. Inside that field, lowercase text 'shangh' is visible with the text cursor at the end, indicating the user is currently typing a destination query. A location-pin style icon appears at the left of the field and a circular clear button with an 'X' is on the right. Directly below, an autocomplete dropdown is open, listing options including 'Shanghai (SHA - All Airports)' with 'China' underneath, followed by 'Shanghai (PVG - Pudong Intl.)' and 'Shanghai (SHA - Hongqiao Intl.)'. In the full-screen view, Microsoft Edge is open to Expedia with the Flights section selected and the One-way tab active. The departure field already contains 'Shenzhen, China (SZX-All Air...)', the date is set to 'Thu, Apr 30', travelers show '1 traveler, Economy', and the blue Search button is on the right.",
+        "think": "The user is entering the destination city for this one-way flight search, changing focus from the already selected Shenzhen origin to Shanghai. The visible partial text shows the destination query is being completed rather than selecting a result yet.",
+        "action": "Type 'SHANGHAI' into the active 'Going to' field, completing the destination entry from the current partial text.",
+        "expectation": "The destination field should display the completed Shanghai query and the suggestion list should remain populated with Shanghai-related destination options, ready for the user to choose the correct one."
+      }
+    },
+    {
+      "step_idx": 11,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the first autocomplete suggestion row under the active destination field. The highlighted row is a light-blue list item with an airplane icon on the left and the full label 'Shanghai (SHA - All Airports)' with 'China' underneath, indicating a selectable search result. In the full-screen view, Microsoft Edge is open to Expedia Flights with the One-way tab selected. The 'Leaving from' field is already set to Shenzhen, the 'Going to' field contains 'shanghai', and the destination suggestions dropdown is open beneath it.",
+        "think": "The user has finished typing the destination and now wants to select the matching all-airports Shanghai option from the autocomplete list so the flight search form is completed correctly.",
+        "action": "Click the highlighted suggestion 'Shanghai (SHA - All Airports)'.",
+        "expectation": "This autocomplete result should be selected, the 'Going to' field should populate with the Shanghai all-airports destination, and the dropdown should close, leaving the form ready for the next step such as searching."
+      }
+    },
+    {
+      "step_idx": 12,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the calendar date number '15', which is displayed as a day cell with a dark circular outline around it. Nearby dates include 13, 14, 16, and 17, and the currently selected later date '30' appears lower down as a solid blue filled circle. In the full-screen view, Microsoft Edge is open to Expedia Flights on the One-way tab. The 'Leaving from' field is set to Shenzhen and the 'Going to' field is set to Shanghai. A large date picker overlay is open for 'Thu, Apr 30', showing April 2026 on the left and May 2026 on the right, with the '15' day cell being clicked inside the calendar grid. This target is an object on the calendar overlay, not a toolbar control or blank region.",
+        "think": "The user is selecting a different departure date from the calendar, likely changing the currently chosen April 30 date to April 15 for the one-way flight search.",
+        "action": "Click the calendar day '15'.",
+        "expectation": "The date cell for April 15 should become selected in the date picker, replacing the previous selection, and the booking form's date should update accordingly or remain ready for confirmation with the calendar still open."
+      }
+    },
+    {
+      "step_idx": 13,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on a dark blue rounded button labeled 'Done' in white text. The button sits at the bottom-right corner of a white calendar popup, with a 'Clear dates' text link to its left and a floating 'Help' button nearby outside the popup. In the full-screen view, Microsoft Edge is open to Expedia Flights on the One-way tab. The flight form shows Shenzhen as the origin and Shanghai as the destination. A date-picker overlay is open, the selected date appears as 'Wed, Apr 15', and the day 15 in the April 2026 calendar is highlighted in blue. The target is a UI control on the calendar overlay.",
+        "think": "The user has already chosen the new travel date and now wants to confirm that selection and close the calendar so the flight search form can continue.",
+        "action": "Click the 'Done' button.",
+        "expectation": "The date picker should close, the selected departure date should remain set to Wed, Apr 15 in the Expedia form, and the page should return focus to the flight search panel."
+      }
+    },
+    {
+      "step_idx": 14,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on a dark blue rounded rectangular button labeled 'Search' in white text. This is a clickable UI control, not a blank area or canvas object. In the full-screen view, Microsoft Edge is open to Expedia Flights with the Flights tab and One-way option selected. The form is filled with 'Leaving from' Shenzhen, China, 'Going to' Shanghai, China, the date set to 'Wed, Apr 15', and traveler details shown as '1 traveler, Economy'. The blue 'Search' button is at the right end of the flight search form.",
+        "think": "The trip details have already been entered and confirmed, so the user now wants to submit the Expedia flight search form to view available flights for this one-way route and date.",
+        "action": "Click the blue 'Search' button.",
+        "expectation": "The search form should submit, and Expedia should begin loading the flight results page for the selected Shenzhen-to-Shanghai one-way trip on Wed, Apr 15."
+      }
+    }
+  ]
+}

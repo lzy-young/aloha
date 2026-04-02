@@ -1,0 +1,67 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a row of round light-blue action buttons under the place tabs. The semitransparent red X is centered on the middle button labeled “附近,” which has a map-pin style icon with a small dot inside, indicating the Nearby function. In the full-screen view, this is Google Maps open to the place page for “茶具文物馆,” with the place details panel on the left and the map on the right. The target is a UI control in the left-side action row, not the map canvas.",
+        "think": "The user likely wants to open nearby places related to the currently selected museum location by using Google Maps' Nearby feature.",
+        "action": "Click the “附近” Nearby button in the left-side place details panel.",
+        "expectation": "Google Maps should switch into nearby-search mode for this location, updating the left panel with nearby categories or results and possibly refreshing the map markers."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a nearby-category dropdown list in Google Maps. The semitransparent red X is centered on the row labeled “酒店,” with a black bed icon on the left and smaller gray text “附近的” underneath, indicating the Hotels nearby category. In the full-screen view, Google Maps is open to the place page for “茶具文物馆,” and the left panel has expanded a category menu beneath the nearby search bar. The target is a UI control in the left-side panel, not the map canvas.",
+        "think": "The user likely wants to choose the Hotels nearby category after opening the Nearby options for the museum, so Google Maps will search for hotels around this location.",
+        "action": "Click the “酒店” nearby category row in the left-side category list.",
+        "expectation": "The category list should close and Google Maps should switch to showing nearby hotel results for the selected area, updating the left panel and map markers."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the hotel search filters in Google Maps. A semitransparent red X is centered on the left date field labeled “4月24日周五,” beside a calendar icon and just left of a small up/down chevron control, indicating the date selector UI control. In the full-screen view, Google Maps is displaying hotel results around Hong Kong, with the filters bar at the top of the left results panel and the map filled with hotel price markers. This is a click on a UI control in the filter/top area, not on the map canvas.",
+        "think": "The user likely wants to adjust the hotel stay dates by opening the check-in date picker from the current hotel search filters.",
+        "action": "Click the left date field labeled “4月24日周五” in the hotel filters bar.",
+        "expectation": "The date selector should become active, likely opening a calendar or date-picking interface for the hotel search dates."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the open calendar date picker for hotel dates in Google Maps. A semitransparent red X is centered on the date cell labeled “27” in the month view, directly below the row containing 20–23 and above the next row starting with 4. In the full-screen view, this calendar is attached to the hotel search filters at the top of the left panel, where the current dates are “4月24日周五” and “4月25日周六.” The click target is a date cell inside the calendar popup, which is a UI control in the top/filter area rather than the map canvas.",
+        "think": "The user likely wants to change the selected check-in date from April 24 to April 27 while keeping the hotel search focused on Hong Kong.",
+        "action": "Click the date cell “27” in the open calendar popup.",
+        "expectation": "The date “27” should become selected as the active check-in date, and the date field at the top should update accordingly; the calendar may remain open for confirming or adjusting the checkout date."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the open calendar date picker, with a semitransparent red X centered on the date cell labeled “28.” The neighboring date “27” is filled in dark teal, indicating it is already selected, while “28” is shown as the next selectable day in the same row. In the full-screen view, Google Maps is open in hotel search mode for Hong Kong, with the date fields at the top of the left panel showing “4月27日周一” and “4月28日周二,” and the calendar popup is anchored beneath those date controls. This target is a UI control in the top/filter area, not the map canvas.",
+        "think": "After selecting the check-in date, the user is now choosing the following day as the checkout date to set a one-night hotel stay.",
+        "action": "Click the date cell “28” in the open calendar popup.",
+        "expectation": "The checkout date should be confirmed as the 28th, the date range should update in the hotel search filters, and the calendar may close or proceed with the updated hotel results."
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a horizontal price-range slider track with a teal circular handle at the right end and a red drag path extending leftward along the line, indicating the handle should be dragged to the left. In the full-screen view, Google Maps hotel results for Hong Kong are open. Near the top of the left panel, directly below the date selectors, there is a price slider labeled “$0 – $2,700+.” The drag target is the right slider handle for the maximum price, used to narrow the hotel price range.",
+        "think": "The user likely wants to reduce the maximum hotel price filter so fewer, cheaper hotel results are shown.",
+        "action": "Click-and-hold on the right teal handle of the price-range slider under “$0 – $2,700+”, drag left along the shown horizontal path to a lower maximum-price position, then release.",
+        "expectation": "The maximum price limit should decrease, the price label above the slider should update to a lower upper bound, and the hotel results on the map and in the list should refresh to match the narrower budget."
+      }
+    },
+    {
+      "step_idx": 7,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a hotel result card in the left results list, with a semitransparent red X centered over the text area beside the thumbnail image and price badge. The visible listing includes the hotel name “帝国酒店,” star rating text, review count “(1,207),” and amenity icons such as Wi‑Fi and dining. In the full-screen view, Google Maps hotel search results for Hong Kong are open in Chrome, with the left sidebar listing hotels and the map on the right. The X is on a result item in the sidebar, so this is a clickable object in the results panel rather than the map or a toolbar control.",
+        "think": "The user likely wants to open the specific hotel listing for 帝国酒店 to view its details and possibly evaluate or book it after narrowing the price filter.",
+        "action": "Click the hotel result card for “帝国酒店” in the left results list.",
+        "expectation": "The selected hotel listing should become active, and Google Maps should open the hotel’s detail panel or place page, likely updating the map focus to that hotel and showing more detailed information."
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the desktop shortcut labeled \"Excel 2016\" highlighted with a light selection rectangle. The icon is the green Microsoft Excel logo: a dark-green square with a white \"X\" on the left and a lighter green spreadsheet grid on the right. A semitransparent red X is centered directly over this shortcut, marking it as the target. In the full-screen view, this shortcut is on the upper-left area of the Windows desktop among other icons such as PowerPoint 2016 above it and Network nearby.",
+        "think": "The user intends to activate the Excel 2016 desktop shortcut. Because the action is a double click on a graphic desktop icon, the likely goal is to open Microsoft Excel 2016 rather than rename or select the icon.",
+        "action": "Double-click the \"Excel 2016\" desktop shortcut icon.",
+        "expectation": "Microsoft Excel 2016 should launch, and a new Excel window or startup screen should appear."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the top-right corner of the Excel start window. A semitransparent red X is centered on the minimize button, the small horizontal dash between the help/question-mark icon and the maximize/restore button. In the full-screen view, Microsoft Excel is open on its start page with a green left sidebar and template tiles, so the target is a top-area window control rather than content on the canvas.",
+        "think": "The user likely wants to minimize the Excel window to get it out of the way while keeping the program open.",
+        "action": "Click the minimize button in the top-right corner of the Excel window.",
+        "expectation": "The Excel window should minimize to the taskbar, revealing the desktop behind it."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the thumbnail for the blank workbook template. The tile displays a small worksheet preview with column letters A, B, C and a green-outlined selected cell, and the label below reads \"空白工作簿\". In the full-screen view, Excel is on its start page with a green navigation pane on the left and multiple template tiles across the main area, so this is an object in the content area rather than a toolbar control or blank region.",
+        "think": "The user likely wants to create a new blank Excel workbook from the start screen.",
+        "action": "Click the \"空白工作簿\" blank workbook template tile.",
+        "expectation": "The blank workbook tile should be selected and Excel should open a new empty spreadsheet workbook for editing."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the selected worksheet cell A1 with a green border and the text \"AA\" visible inside the cell; the formula bar entry area also shows \"AA\", indicating active text entry in the currently selected cell. In the full-screen view, Microsoft Excel is open to a blank workbook named \"工作簿1\" on Sheet1, with the grid visible and cell A1 active near the top-left of the sheet, so the typed text is being entered into the first cell of the worksheet.",
+        "think": "The user is entering text into the active spreadsheet cell, likely beginning to populate the worksheet. Since the action string is Type: AAA and only \"AA\" is currently visible, the intended input is the text \"AAA\" into cell A1, appending one more \"A\" to what is already shown.",
+        "action": "Type \"AAA\" into the active cell A1, resulting in the cell content being \"AAA\".",
+        "expectation": "Cell A1 should display \"AAA\", and the same text should appear in the formula bar while the cell remains active for continued entry or confirmation."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the worksheet grid in the empty cell immediately to the right of A1, under the column header \"B\" and on row 1, indicating cell B1. Cell A1 to the left contains the text \"AAA\" and has a green selection border. In the full-screen view, Microsoft Excel is open to a blank workbook on Sheet1 with the Home tab visible; this target is an object on the canvas (a worksheet cell), not a toolbar control or blank window area.",
+        "think": "After typing \"AAA\" into A1, the user likely wants to move the active selection to the next cell in the first row so they can continue entering data across the sheet.",
+        "action": "Click cell B1, the empty worksheet cell under column B in row 1.",
+        "expectation": "Cell B1 should become the active selected cell with a green border, and A1 should remain filled with \"AAA\" but no longer be the active cell."
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows cell A1 outlined in green with the text \"AAA\" inside it, and a semitransparent red drag path starting from that selected cell and extending horizontally to the right across the first row. In the full-screen Excel window, a blank worksheet is open on Sheet1, with row 1 visible across many columns; the drag path indicates a sweep from A1 into adjacent cells to the right along the same row.",
+        "think": "After entering \"AAA\" in A1, the user likely wants to drag across row 1 to select a horizontal range starting at A1, probably to extend the selection into neighboring cells on the right.",
+        "action": "Click-and-hold on cell A1 containing \"AAA\", drag horizontally to the right along row 1 to the destination shown by the red path across the adjacent columns, then release.",
+        "expectation": "A horizontal range in row 1 starting from A1 should become selected, with Excel highlighting the cells covered by the drag."
+      }
+    },
+    {
+      "step_idx": 7,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the Excel ribbon button labeled \"合并后居中,\" the Merge & Center command with a small table-cell icon, in the Alignment group on the Home tab. In the full-screen view, Microsoft Excel is open with a horizontal range selected across row 1 from A1 through adjacent cells to the right, and cell A1 contains the text \"AAA\"; this target is a UI control in the top ribbon area, not a worksheet cell.",
+        "think": "The user likely wants to merge the currently selected row-1 cells into a single cell and center the existing text across that merged area.",
+        "action": "Click the \"合并后居中\" (Merge & Center) button on the Home ribbon.",
+        "expectation": "The selected cells in row 1 should merge into one larger cell, the text \"AAA\" should be centered within it, and the worksheet selection should update to the merged cell."
+      }
+    },
+    {
+      "step_idx": 8,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the green tab labeled \"文件\" at the upper-left of the Excel ribbon, which is a toolbar/menu control in the top area. In the full-screen view, Microsoft Excel is open with the Home tab currently visible, and a merged cell across row 1 contains the centered text \"AAA\".",
+        "think": "The user likely wants to open Excel's File menu/backstage view after merging and centering the selected cells.",
+        "action": "Click the \"文件\" tab in the upper-left ribbon area.",
+        "expectation": "Excel should switch from the worksheet view to the File backstage menu, opening file-related options such as save, open, print, or account settings."
+      }
+    },
+    {
+      "step_idx": 9,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the left sidebar menu item labeled \"另存为\" in Excel's green File backstage panel; this is a UI control in the menu area, not the worksheet. In the full-screen view, Excel is already in the File backstage view on the \"信息\" page, with the green navigation list on the left showing items such as 信息, 新建, 打开, 保存, 另存为, 另存为 Adobe PDF, 打印, 共享, 导出, 发布, 关闭, 帐户, and 选项.",
+        "think": "The user likely wants to switch from the Info page to the Save As page in order to choose where or how to save the workbook.",
+        "action": "Click the \"另存为\" (Save As) item in the left File menu.",
+        "expectation": "Excel should open the Save As page, replacing the current Info content with save-location and file-format options."
+      }
+    },
+    {
+      "step_idx": 10,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the highlighted save-location tile labeled \"这台电脑\" with a small monitor/computer icon. This is a UI control in Excel's Save As backstage area, not the worksheet canvas. In the full-screen view, Excel is on the \"另存为\" page; the left green sidebar lists backstage commands, and the main pane shows save destinations including OneDrive, \"这台电脑\", \"添加位置\", and a \"浏览\" option, with folders like \"文档\" and \"桌面\" shown to the right.",
+        "think": "The user likely wants to choose saving the workbook to the local computer instead of OneDrive, so Excel can present local folders or file-browsing options.",
+        "action": "Click the \"这台电脑\" save location tile.",
+        "expectation": "The local computer option should become selected or activated, and Excel should update the Save As pane to show local save choices, likely enabling or emphasizing folder and browse options for saving on this PC."
+      }
+    },
+    {
+      "step_idx": 11,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the folder row labeled \"桌面\" with a yellow folder icon; this is a selectable item in the save-location list, not the worksheet canvas. In the full-screen view, Excel is in the green File backstage on the \"另存为\" page, with \"这台电脑\" already selected in the left-middle area and two local folder choices shown on the right: \"文档\" and \"桌面\". The \"桌面\" row is highlighted under the X.",
+        "think": "The user likely wants to choose the Desktop as the local save folder so Excel can proceed to saving the workbook there or open the next save dialog for that location.",
+        "action": "Click the \"桌面\" folder item.",
+        "expectation": "The Desktop location should become selected/activated, and Excel should immediately open the save dialog for the Desktop or advance to the next save step using that folder."
+      }
+    },
+    {
+      "step_idx": 12,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in view shows a standard Windows Save As dialog with the insertion point in the \"文件名(N):\" filename text box near the bottom. The text box currently contains \"12\", indicating the filename is being entered there. Directly below it, the file type dropdown reads \"Excel 工作簿 (*.xlsx)\", and to the right are the \"保存(S)\" and \"取消\" buttons. In the full-screen view, this Save As dialog is open from Excel, the destination folder is \"桌面\" under the Administrator user on the local disk, and the main file list area is empty with a message indicating no items match the current search.",
+        "think": "The user is naming the Excel workbook before saving it to the Desktop. Since the action is a type action and the field already shows the beginning of the filename, the intended operation is to enter \"123\" as the workbook name, likely appending to or completing the current filename text.",
+        "action": "Type \"123\" into the \"文件名(N):\" filename field.",
+        "expectation": "The filename field should display the typed name as the workbook's save name, and the dialog should remain open ready for the next step, likely clicking \"保存(S)\"."
+      }
+    },
+    {
+      "step_idx": 13,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the light-blue outlined button labeled \"保存(S)\". It is a standard dialog button in the bottom area of the Save As window, next to the gray \"取消\" button and near the \"工具(L)\" dropdown, so this is a UI control rather than the canvas or a blank region. In the full-screen view, a Windows \"另存为\" Save As dialog from Excel is open for the Desktop folder, the filename field contains \"123\", the file type is \"Excel 工作簿 (*.xlsx)\", and the file list area is empty because no items match the current search.",
+        "think": "The user has already chosen the Desktop location and entered the workbook name, so the next intended step is to confirm the save operation by pressing the Save button.",
+        "action": "Click the \"保存(S)\" button.",
+        "expectation": "Excel should begin saving the workbook named \"123\" as an .xlsx file to the Desktop, and the Save As dialog should close or proceed to any overwrite/confirmation prompt if needed."
+      }
+    }
+  ]
+}

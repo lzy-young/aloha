@@ -1,0 +1,58 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a white rectangular search input with the placeholder text “Search books,” and a semitransparent red X is centered directly over this field. In the full-screen view, this is the top navigation search box on the Goodreads website, positioned near the upper center-right of the page beside a magnifying-glass search button. The page currently displays Goodreads search results with book listings, shelf links on the right, and the browser window open to a Goodreads search URL.",
+        "think": "The user likely wants to place the text cursor into the Goodreads top search field so they can enter a new book query. This is a UI control in the top area, not a result item or blank page region.",
+        "action": "Click the top Goodreads search field labeled “Search books.”",
+        "expectation": "The search box should become active and show a text cursor, indicating it is ready for typing a new search query."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in view shows the Goodreads top navigation search field active with the text being entered as “mark twai,” indicating a search query is being typed into the site-wide search box rather than clicking a suggestion. A drop-down autocomplete panel is open beneath it, listing book results such as “The Adventures of Huckleberry Finn,” “The Adventures of Tom Sawyer,” “The Prince and the Pauper,” and “A Connecticut Yankee in King Arthur's Court,” each attributed to Mark Twain. In the full-screen view, the Goodreads search results page is open in Chrome, with the page currently showing prior results for another query and the search box at the top center-right receiving the new text input, replacing the earlier search term.",
+        "think": "The user is updating the Goodreads search query to search for the author Mark Twain, continuing to type into the already-focused top search box instead of selecting an autocomplete result yet.",
+        "action": "Type “MARK TWAIN” into the active Goodreads top search field, replacing the previous query.",
+        "expectation": "The search box should display the completed text “mark twain,” and the autocomplete suggestions should refresh to match that author query."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the top autocomplete suggestion row directly beneath the Goodreads search box. The visible text in that row is the book title “The Adventures of Tom Sawyer,” with the author line “by Mark Twain,” and a small sepia-toned book cover thumbnail on the left. In the full-screen view, Goodreads is open in Chrome with the top navigation search field containing “mark twain,” and a dropdown list of matching suggestions is expanded below it. The click target is an object in the dropdown suggestion list, not a toolbar control or blank area.",
+        "think": "The user has finished typing the author query and now wants to choose a specific autocomplete result, selecting the top suggested book entry from the search dropdown.",
+        "action": "Click the autocomplete suggestion “The Adventures of Tom Sawyer” by Mark Twain.",
+        "expectation": "That suggestion should be selected, and Goodreads should navigate to the chosen book’s page or load search results for that specific book entry."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the small downward-pointing arrow segment at the right edge of the green \"Want to Read\" button for the first result, \"The Adventures of Huckleberry Finn\" by Mark Twain. A white dropdown menu is already open directly beneath that button, listing shelf choices: \"Want to Read,\" \"Currently Reading,\" \"Read,\" and \"Did Not Finish.\" In the full-screen Goodreads search results page for \"mark twain,\" this target is an object on the page content area within the first book result card, not a top toolbar control or blank region.",
+        "think": "The user is interacting with the shelf-status menu for the first search result and likely wants to choose or confirm a reading-status option for \"The Adventures of Huckleberry Finn.\" Clicking the arrow/button area should keep focus on this shelf control and its menu.",
+        "action": "Click the green shelf-status dropdown control at the right side of the \"Want to Read\" button for \"The Adventures of Huckleberry Finn.\"",
+        "expectation": "The shelf dropdown should remain open or refresh with the reading-status options visible, allowing selection of a shelf such as \"Want to Read,\" \"Currently Reading,\" \"Read,\" or \"Did Not Finish.\""
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the small downward-pointing arrow segment at the right edge of the green \"Want to Read\" button for the first search result, \"The Adventures of Huckleberry Finn\" by Mark Twain. The neighboring beige button says \"Get a copy,\" and no dropdown menu is currently visible. In the full-screen Goodreads search results page in Chrome, this target is an object within the first book result card in the page content area, not a toolbar control, blank region, or handle.",
+        "think": "The user is continuing to interact with the shelf control for the first book result and wants to open the reading-status menu for \"The Adventures of Huckleberry Finn.\"",
+        "action": "Click the small down-arrow on the right side of the green \"Want to Read\" button for \"The Adventures of Huckleberry Finn.\"",
+        "expectation": "A shelf-status dropdown menu should open beneath or near that button, showing reading options such as \"Want to Read,\" \"Currently Reading,\" \"Read,\" and related shelf choices."
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the third item in an open white dropdown menu beneath the green shelf button for the first result. The clicked item is the text option \"Read,\" listed below \"Want to Read\" and \"Currently Reading\" and above \"Did Not Finish.\" In the full-screen Goodreads search results page in Chrome, this dropdown belongs to the first book result, \"The Adventures of Huckleberry Finn\" by Mark Twain. The target is an object on the page content area, specifically a menu item in the book’s shelf-status menu, not a toolbar control, blank region, or handle.",
+        "think": "The user likely wants to change the reading status of \"The Adventures of Huckleberry Finn\" from \"Want to Read\" to \"Read\" by selecting that option from the open shelf dropdown.",
+        "action": "Click the \"Read\" option in the shelf-status dropdown for \"The Adventures of Huckleberry Finn.\"",
+        "expectation": "The dropdown menu should close, and the book’s shelf status should update to \"Read,\" indicating the selection was applied."
+      }
+    }
+  ]
+}

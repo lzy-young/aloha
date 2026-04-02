@@ -1,0 +1,193 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed-in crop, a semitransparent red X is centered on the rounded dark-blue top navigation button labeled “Booking,” which also has a small downward chevron, indicating a menu-style tab. In the full-screen view, this is on the United Airlines homepage header near the upper left, beside the airline globe logo and before other navigation items like “Manage my trips,” “Travel info,” and “MileagePlus.” This is a top navigation UI control, not part of the booking form below.",
+        "think": "The user intends to activate the main Booking navigation tab, likely to open or focus its menu/section for flight booking options.",
+        "action": "Click the “Booking” tab in the top navigation bar.",
+        "expectation": "The Booking navigation item should become active or open its associated menu/dropdown, updating the page header navigation state."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed-in crop, a semitransparent red X is centered on the underlined text link labeled “Shop by map” beneath the “Book a flight” heading. In the full-screen view, this link appears inside the open Booking mega-menu on the United Airlines website, in the left column alongside other links such as “Award travel” and “Travel add-ons.” This is a UI control in a navigation/menu panel, specifically a text link.",
+        "think": "The user wants to choose the map-based flight shopping option from the Booking menu.",
+        "action": "Click the “Shop by map” link in the Booking menu.",
+        "expectation": "The “Shop by map” option should activate, likely opening the corresponding page or section for browsing flights by map."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed-in crop, a semitransparent red X is centered inside the white rounded input box under the label “Flying from.” The field currently contains the text “Hong Kong HKG,” and the X sits over the right side of that text area, indicating the clickable origin-location input field itself. In the full-screen view, this field appears in the United Airlines “Explore destinations” search panel above the map, next to controls for “Search type,” “Dates,” and “Max price,” with a red warning banner above saying no results were found. This is a UI control in the form area, specifically a text input field.",
+        "think": "The user likely wants to focus or activate the origin airport field so they can modify the departure location after getting no results.",
+        "action": "Click the “Flying from” input field containing “Hong Kong HKG.”",
+        "expectation": "The origin field should become active with a text cursor or selected text, allowing the departure location to be edited or replaced."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the active white rounded text field labeled “Flying from,” outlined in blue, with the visible typed text now reading “LA.” There is no red X because this step is a text-entry action. In the full-screen view, this field is part of the United Airlines “Explore destinations” form beneath a red warning banner stating that no results were found, alongside controls for “Search type,” “Dates,” “Max price,” and a blue “Search” button. This indicates the origin-airport field is being edited, replacing the previous origin entry rather than appending to the old “Hong Kong HKG” value.",
+        "think": "The user is changing the departure airport in the origin field to Los Angeles by typing the airport code, continuing to refine the search after the no-results message.",
+        "action": "Type “LAX” into the active “Flying from” field, replacing the previous origin text.",
+        "expectation": "The field should display the newly entered origin text, likely “LAX” or a matching Los Angeles airport suggestion, preparing the form for an updated search."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a dropdown suggestion item directly below the active white rounded “Flying from” field. A semitransparent red X is centered on the first suggestion, whose full text reads “Los Angeles, CA, US (LAX).” The item is outlined/highlighted, indicating it is a selectable autocomplete result. In the full-screen view, this appears within the United Airlines “Explore destinations” search form above a map of North America, with the origin field containing “LAX,” a red no-results warning banner above, and the suggestions list showing “Los Angeles, CA, US (LAX)” and “Burbank, CA, US (BUR).” This is a UI control in the form area, specifically an autocomplete dropdown option.",
+        "think": "The user wants to confirm the typed airport code by selecting the matching Los Angeles airport suggestion so the departure origin is set to LAX correctly.",
+        "action": "Click the autocomplete suggestion “Los Angeles, CA, US (LAX).”",
+        "expectation": "The suggestion list should close, the origin field should be set to the selected Los Angeles airport, and the form should remain ready for the next search-related action."
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the white rounded “Search type” dropdown field with the current value “Roundtrip” and a small downward chevron on the right. A semitransparent red X is centered over the text area of this control, while the dropdown menu is already open directly below it, showing two options: “Roundtrip” highlighted in blue and “One Way” beneath it. In the full-screen view, this control is part of the United Airlines “Explore destinations” form, next to “Flying from” set to “Los Angeles LAX,” with a red no-results banner above, date and price fields to the right, and a blue “Search” button. This is a UI control in the form area, not the map.",
+        "think": "The user is interacting with the trip-type selector after setting the origin airport, likely to change the search mode from roundtrip to one-way by using the already-open dropdown.",
+        "action": "Click the “Search type” dropdown control showing “Roundtrip.”",
+        "expectation": "The search-type control should remain selected and the open dropdown menu should stay available for choosing an option such as “One Way,” or refocus on the selector if it was about to close."
+      }
+    },
+    {
+      "step_idx": 7,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the open “Search type” dropdown beneath a rounded field currently displaying “Roundtrip.” The dropdown contains two options: “Roundtrip” on top and “One Way” below, with “One Way” highlighted in blue. A semitransparent red X is centered directly over the “One Way” option, indicating that exact menu item as the click target. In the full-screen view, this is a UI control in the United Airlines “Explore destinations” form, alongside “Flying from” set to “Los Angeles LAX,” a “Dates” field, a “Max price” field, and a blue “Search” button above the route map.",
+        "think": "The user likely wants to change the trip search mode from roundtrip to one-way after selecting Los Angeles as the origin, so the next search uses a one-way itinerary.",
+        "action": "Click the “One Way” option in the open “Search type” dropdown menu.",
+        "expectation": "The dropdown should close and the “Search type” field should update from “Roundtrip” to “One Way,” leaving the form ready for the next search-related action."
+      }
+    },
+    {
+      "step_idx": 8,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the rounded white Dates input field outlined in blue, containing the text “Flexible dates,” with a small purple calendar icon on the right side. A semitransparent red X is centered over the middle of this field, indicating the Dates control itself as the exact click target. In the full-screen view, this is a UI control in the United Airlines “Explore destinations” form, positioned to the right of “Search type” set to “One Way” and to the left of the “Max price” field and blue “Search” button, above the route map.",
+        "think": "After setting the trip type to one-way, the user likely wants to open the date selector to choose or adjust travel dates for the search.",
+        "action": "Click the “Dates” field labeled “Flexible dates.”",
+        "expectation": "The Dates control should become active and open a date-selection interface or dropdown/calendar for choosing travel dates."
+      }
+    },
+    {
+      "step_idx": 9,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the date-selection popover with two tabs at the top: a white tab outlined in black labeled “Exact Dates” and a blue-text tab labeled “Flexible Dates” with a blue underline. A semitransparent red X is centered directly on the “Exact Dates” tab, so the exact target is that tab. In the full-screen view, this popover is open beneath the “Dates” field in the United Airlines Explore destinations form, above the route map. This is a UI control in the popover, not the map or a blank region.",
+        "think": "The user has opened the dates chooser and now wants to switch from flexible dates mode to exact calendar dates for a one-way flight search.",
+        "action": "Click the “Exact Dates” tab in the open date-selection popover.",
+        "expectation": "The date-selection interface should switch to the Exact Dates mode, making that tab active and showing date-specific selection options or a calendar."
+      }
+    },
+    {
+      "step_idx": 10,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a calendar date cell in the April 2026 month view. The weekday header above it is “We,” and the semitransparent red X is centered directly on the dark blue square containing the white number “1,” indicating the April 1 date tile as the exact target. In the full-screen view, this date picker popover is open under the Dates field in the United Airlines Explore destinations form, with “Exact Dates” active and April 2026 shown on the left beside May 2026 on the right. This is a UI control inside the calendar popover, not the map or a blank region.",
+        "think": "The user has switched to exact dates and is now choosing a specific departure date. Clicking the highlighted April 1 tile likely sets the one-way departure date.",
+        "action": "Click the April 1, 2026 date tile in the calendar.",
+        "expectation": "The date should become selected as the departure date, and the calendar may either keep the selection highlighted or proceed toward closing/updating the Dates field with the chosen exact date."
+      }
+    },
+    {
+      "step_idx": 11,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the white rounded input box labeled by context as “Max price,” outlined in blue. Inside it, the text reads “$2000,” with small up/down spinner arrows to the right and a blue sliders/filter-style icon at the far right. The semitransparent red X is centered directly over the “$2000” value area, so the target is the max-price input control itself. In the full-screen view, this is part of the United Airlines Explore destinations search form, positioned to the right of the “Dates” field showing “Apr 01” and to the left of the blue “Search” button, above the route map and below a pink error banner. This is a UI control, not the map or a blank region.",
+        "think": "After selecting the travel date, the user likely wants to adjust the price limit for the destination search. Clicking this field should activate the max-price control so the amount can be edited or adjusted.",
+        "action": "Click the “Max price” input showing “$2000.”",
+        "expectation": "The max-price field should become active, indicating selection for editing or enabling immediate adjustment via typing or the spinner controls."
+      }
+    },
+    {
+      "step_idx": 12,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the active “Max price” input box with a blue outline. Inside the field, the value now reads “$000,” indicating a single digit has just been entered after the dollar sign. Small spinner arrows appear on the right side of the numeric area, and a blue sliders/filter-style icon sits at the far right of the same control. In the full-screen view, this field is part of the United Airlines “Explore destinations” search form, positioned to the right of the “Dates” field showing “Apr 01” and to the left of the blue “Search” button, beneath a pink error banner stating that no results were found.",
+        "think": "The user is editing the maximum price filter and is typing the first digit of a lower budget amount. The new digit appears to replace the previously selected value rather than append to the old “$2000” entry.",
+        "action": "Type \"1\" into the active “Max price” field.",
+        "expectation": "The max-price field should update to reflect the typed digit as part of the new price entry, keeping the input active for further typing if needed."
+      }
+    },
+    {
+      "step_idx": 13,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a large dark blue rounded rectangular button labeled “Search” in white text, outlined with a black border and light inner edge. A semitransparent red X is centered directly on this button, so the exact target is the Search button itself. In the full-screen view, this button is a UI control in the United Airlines “Explore destinations” search form, positioned to the right of the “Max price” field now showing “$1000,” with “Flying from” set to Los Angeles LAX, “Search type” set to One Way, and “Dates” set to Apr 01. A pink warning banner above says no results have been found, and a map fills the lower portion of the page.",
+        "think": "The user has finished adjusting the max price and now wants to submit the updated destination search using the current origin, date, and price filters.",
+        "action": "Click the dark blue “Search” button.",
+        "expectation": "The search should run immediately, refreshing the results on the map and/or list area, possibly updating or clearing the no-results message based on the new criteria."
+      }
+    },
+    {
+      "step_idx": 14,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X placed on the plain white rectangular area directly below the search fields and just to the left of the map. This white area is not a button, icon, handle, or labeled control; it is the blank header/background region above the map panel. In the full-screen view, this blank region sits under the \"Explore destinations\" form and above the map of North America with many blue destination dots and fare labels, beside the collapsible \"List of search results\" panel. The target is a blank region rather than a UI control or map object.",
+        "think": "After running the search, the user likely wants to dismiss focus from the input controls or simply place the cursor in a neutral area without activating any specific tool or opening anything.",
+        "action": "Click the blank white region above the map and to the left of the map area.",
+        "expectation": "Nothing major should open or move; the page should remain in the same view, with any active input focus simply clearing or staying neutral."
+      }
+    },
+    {
+      "step_idx": 15,
+      "caption": {
+        "observation": "Cropped image shows The crop shows no red X, matching a scroll action, and frames the full visible page area. The United Airlines \"Explore destinations\" page is open with filters across the top: \"Flying from\" set to \"Los Angeles LAX,\" \"Search type\" set to \"One Way,\" \"Dates\" set to \"Apr 01,\" and \"Max price\" set to \"$1000,\" followed by a large blue \"Search\" button and a \"Refine search\" link. Below, the left side contains a scrollable \"List of search results\" panel with destinations such as Puerto Vallarta, San Jose del Cabo, Las Vegas, and Honolulu, while the right side shows a map of North America dotted with many blue destination markers and several white fare labels. A cookie consent banner spans the bottom of the browser window. The full-screen context confirms the page is already positioned at the top search controls with results visible underneath, so the likely scrollable content is the page/results area rather than a text field.",
+        "think": "The user likely wants to move the view upward within the current page context, probably to reveal slightly higher content or adjust the results/map area after the search refreshed. Since the page is already near the top of the search section, the upward scroll may produce only a small movement or none if the top has been reached.",
+        "action": "Scroll up on the page.",
+        "expectation": "The page should move upward slightly if more content exists above; otherwise the view will remain essentially unchanged because the page is already near the top of the search section."
+      }
+    },
+    {
+      "step_idx": 16,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered on the small right-pointing chevron at the far right end of the first search result’s pill-shaped fare row, which reads “Wed, Apr 1 from $188.” This chevron belongs to the San Francisco, CA, US (SFO) result card in the left-side results list. In the full-screen view, the United Airlines “Explore destinations” page is open with filters at the top, a list of search results on the left, and a map with many blue destination dots on the right. The target is a clickable result item control in the results panel, not a blank area or map object.",
+        "think": "The user likely wants to open or select the first listed destination result, San Francisco, to view its details or highlight it on the map.",
+        "action": "Click the right-pointing chevron on the “Wed, Apr 1 from $188” row for the San Francisco, CA, US (SFO) search result.",
+        "expectation": "The San Francisco result should become selected or expand/open, likely showing more destination details and/or updating the map focus to that destination."
+      }
+    },
+    {
+      "step_idx": 17,
+      "caption": {
+        "observation": "Cropped image shows The crop shows the entire browser window with no semitransparent red X, consistent with a scroll action. The United Airlines flight-selection page is visible. Near the top are search fields showing From LAX, To SFO, Dates Apr 01, Travelers 1 Adult, a price display dropdown set to Money, and a rounded Update button with an Advanced Search link below it. Beneath that is a large promotional banner for a United Explorer card offer showing “$400 statement credit + 25K bonus miles,” followed by filter chips such as Sort, Stops, Fare Type, Duration, Connections, Refundable fares, Aircraft, and Wheelchair, plus a Reset all link. Lower on the page, the section heading “DEPART ON: April 1” appears above fare cards including United Economy with a visible price of $188, Economy Plus marked Not available, and United First marked Not available. A cookie consent banner spans the bottom of the page, and the browser’s vertical scrollbar indicates the page is not at the very top. The full-screen context confirms the whole webpage is the scrollable region.",
+        "think": "The user likely wants to continue moving farther down the flight results page to see more of the fare options and flight listings for the selected LAX to SFO trip.",
+        "action": "Scroll down on the webpage.",
+        "expectation": "The page should move downward, revealing more of the flight results and fare details below the currently visible fare cards."
+      }
+    },
+    {
+      "step_idx": 18,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the text-and-arrow control labeled “Select flight →” inside a light blue fare tile showing “From $188.” This is a clickable control within the United Economy column, not a blank area. In the full-screen view, the United Airlines flight results page is open for LAX to SFO on April 1, with fare columns for United Economy, Economy Plus, and United First. The targeted control is in the first visible flight row, aligned with the 7:15 AM to 8:49 AM nonstop flight card on the left.",
+        "think": "The user likely wants to choose the available United Economy fare for the first listed nonstop flight and proceed to the next booking step or fare details for that itinerary.",
+        "action": "Click the “Select flight →” control in the light blue United Economy fare tile for the first listed flight. This is a UI control click, and it should select that fare option.",
+        "expectation": "The selected fare should become active, and the page should advance by expanding fare details or moving to the next step of booking for the chosen flight."
+      }
+    },
+    {
+      "step_idx": 19,
+      "caption": {
+        "observation": "Cropped image shows The crop shows the entire browser window with no semitransparent red X, indicating a scroll action rather than a click. The United Airlines booking page displays the first flight row with a white itinerary card for a nonstop 7:15 AM to 8:49 AM LAX to SFO flight, alongside fare columns labeled United Economy, Economy Plus, and United First. The United Economy column is expanded and shows a blue tile with “From $188” and “Select fare,” and directly below it a light blue section titled “Select a fare to continue” is visible with three fare cards: United Economy Basic (Most restrictive) for $188, Standard for $223, and Flexible (Fully refundable) for $263. A cookie consent banner in Chinese spans the bottom of the page, and the page scrollbar indicates the webpage itself is the scrollable region.",
+        "think": "The user likely wants to continue moving down the United booking page to see more of the expanded fare details or the selectable controls further below the currently visible fare cards.",
+        "action": "Scroll down on the webpage.",
+        "expectation": "The page should move downward, revealing more content below the visible fare option cards, such as additional details or booking controls for the selected flight."
+      }
+    },
+    {
+      "step_idx": 20,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on a small empty square checkbox with a dark border, positioned immediately to the left of the text line “Basic Economy works for me.” This is a UI control inside the leftmost fare card, not a blank area. In the full-screen view, the United Airlines booking page displays a light blue panel titled “Select a fare to continue” with three fare cards: United Economy Basic (Most restrictive) for $188 on the left, Standard for $223 in the middle, and Flexible for $263 on the right. The targeted checkbox is in the Basic fare card above a greyed-out “Select” button.",
+        "think": "The user likely wants to acknowledge the Basic Economy restrictions so the disabled Select button for the cheapest fare becomes enabled and they can continue booking that fare.",
+        "action": "Click the checkbox next to “Basic Economy works for me.”",
+        "expectation": "The checkbox should become checked, confirming acceptance of the Basic Economy terms, and the Basic fare’s Select button should become enabled or otherwise ready to click."
+      }
+    },
+    {
+      "step_idx": 21,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the rounded blue button labeled “Select” inside the left fare card. Just above it, the checkbox next to “Basic Economy works for me.” is visibly checked. In the full-screen view, this is the United Airlines fare-selection panel titled “Select a fare to continue,” with three fare cards: Basic on the left, Standard in the middle, and Flexible on the right. The targeted element is a clickable button control within the Basic fare card, not a blank region or handle.",
+        "think": "After confirming the Basic Economy acknowledgment checkbox, the user is now trying to choose that Basic fare and continue booking the cheapest option.",
+        "action": "Click the blue “Select” button in the leftmost Basic fare card.",
+        "expectation": "The Basic fare should be selected, and the site should advance to the next booking step or load the next page for that chosen flight and fare."
+      }
+    }
+  ]
+}

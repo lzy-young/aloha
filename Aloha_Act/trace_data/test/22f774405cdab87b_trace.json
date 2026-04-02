@@ -1,0 +1,130 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed-in crop, the semitransparent red X is centered on the desktop shortcut labeled \"IntelliJ IDEA 2025.3.3.\" The icon is the IntelliJ IDEA logo: a black square with the white letters \"IJ\" and bold pink/red and blue accent blocks behind it. Nearby are folder icons and other shortcuts, but the X is directly over the IntelliJ IDEA shortcut. In the full-screen view, this shortcut is on the left side of the Windows desktop among many application icons and folders.",
+        "think": "The user intends to open the IntelliJ IDEA application from its desktop shortcut, and because this is a double-click on a graphic desktop icon, it should launch the program rather than just select it.",
+        "action": "Double-click the desktop shortcut labeled \"IntelliJ IDEA 2025.3.3.\"",
+        "expectation": "IntelliJ IDEA should begin launching, showing its startup splash screen or opening the main application window."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed-in crop, the semitransparent red X is centered on the rounded rectangular button labeled “新建项目” in the top-right area of the IntelliJ IDEA welcome window. This is a UI control in the top area, next to the “打开” button. In the full-screen view, IntelliJ IDEA 2025.3.3 is open on its welcome screen with a dark theme, showing recent projects in the main panel and navigation items on the left.",
+        "think": "The user likely wants to start creating a new IntelliJ project from the welcome screen rather than opening an existing recent project.",
+        "action": "Click the “新建项目” button.",
+        "expectation": "The button should activate and IntelliJ IDEA should open the New Project creation dialog or setup screen."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed-in crop, the semitransparent red X is centered on the list item labeled “Java” with a coffee-cup icon in the left project-type panel of the IntelliJ IDEA “新建项目” dialog. This is a selectable UI control in the dialog’s template list, not a canvas object or blank area. In the full-screen view, IntelliJ IDEA is open over the Windows desktop, and the New Project dialog is already displayed with “空项目” currently highlighted while the right side shows fields such as “名称” and “位置.”",
+        "think": "The user has opened the New Project dialog and now likely wants to switch the project type from Empty Project to a Java project template so the corresponding Java project setup options appear.",
+        "action": "Click the “Java” project type in the left list of the New Project dialog.",
+        "expectation": "The “Java” item should become selected, and the right side of the dialog should update to show Java-specific project configuration options."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed-in crop, the semitransparent red X is centered on the text input field containing the project name “untitled.” The field has a blue outline, indicating it is already active or focused. This is a UI control in the right-side settings panel of the IntelliJ IDEA “新建项目” dialog, specifically the editable “名称” field. In the full-screen view, IntelliJ IDEA’s welcome window is behind the modal “新建项目” dialog, with “Java” selected in the project type list and Java project settings shown on the right.",
+        "think": "The user likely wants to place or confirm the text cursor in the project name field so they can edit the default project name before creating the Java project.",
+        "action": "Click the “名称” text field containing “untitled.”",
+        "expectation": "The project name field should remain selected and enter text-edit mode with a blinking caret, ready for typing or editing the name."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the project name text field with the word “untitled” highlighted/selected, and a semitransparent red drag path running horizontally across the selected text from the right side toward the left, indicating a text-selection drag across the field. In the full-screen view, this is the IntelliJ IDEA “新建项目” dialog with “Java” selected in the left template list and the “名称” field active on the right.",
+        "think": "The user is dragging across the current project name to select the entire default text so it can be replaced with a new project name.",
+        "action": "Click-and-hold on the selected text inside the “名称” field, drag left along the shown path across the word “untitled” to the beginning of the text, then release.",
+        "expectation": "The text in the project name field should remain fully selected, ready to be overwritten by typing a new name."
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered inside the blue-outlined project name input box, which is currently active and contains the text “untitled.” This is a UI control text field, not a blank area or canvas object. In the full-screen view, IntelliJ IDEA’s “新建项目” dialog is open with “Java” selected in the project-type list, and the caret is already visible in the “名称” field on the right.",
+        "think": "The user is confirming focus in the project name field so the default name can be edited or replaced next.",
+        "action": "Click inside the “名称” text field containing “untitled.”",
+        "expectation": "The project name field should stay focused in text-edit mode with the caret active, ready for typing a new project name."
+      }
+    },
+    {
+      "step_idx": 7,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the project name text field outlined in blue with the text “untitled” inside, and a semitransparent red drag path running horizontally across the word from left toward the right, indicating a text-selection drag across the current name. In the full-screen view, this is IntelliJ IDEA’s “新建项目” dialog with “Java” selected, and the active “名称” field is at the upper-right of the dialog.",
+        "think": "The user is dragging across the default project name to select the remaining text so it can be replaced with a new project name.",
+        "action": "Click-and-hold on the text inside the “名称” field at the left side of “untitled,” drag along the shown path to the right end of the word, then release.",
+        "expectation": "The text “untitled” in the project name field should become selected, ready to be overwritten by typing."
+      }
+    },
+    {
+      "step_idx": 8,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the active project name text field labeled “名称:” in IntelliJ IDEA’s new project dialog. The field has a red outline and currently contains the partially entered text “te's,” with the text cursor at the end. A Chinese input candidate bar is open directly beneath the field, showing numbered suggestions such as “1 特殊”, “2 特色”, “3 特俗”, “4 特使”, “5 特斯”, “6 特首”, and “7 特效”, indicating keyboard text entry is in progress. In the full-screen view, IntelliJ IDEA’s “新建项目” window is open over the desktop, “Java” is selected in the project type list, and this name field is where the project’s default name is being replaced.",
+        "think": "The user is typing the new project name into the focused “名称” field, replacing the previously selected default name. The intended final name is “TEST,” but the current IME composition is producing partial text and suggestions.",
+        "action": "Type “TEST” into the focused “名称” project name field, replacing the previously selected default content.",
+        "expectation": "The project name field should update to show “TEST” as the new project name, and the dialog should remain open with the updated project path reflecting that name."
+      }
+    },
+    {
+      "step_idx": 9,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows the IntelliJ IDEA project name field with an active Chinese input candidate bar beneath it. The field currently displays \"test\" and a warning bubble above says \"目录 test 在此位置不为空\". The candidate list includes options such as \"1 test\", \"2 特殊\", \"3 特色\", \"4 特俗\", and \"5 特使\"; a semitransparent red X is visible over the candidate area, but the stated action is a keyboard Enter press. In the full-screen view, IntelliJ IDEA’s \"新建项目\" dialog is open with \"Java\" selected, the \"名称:\" field is focused, and the IME suggestion bar is still open over the dialog.",
+        "think": "The user likely wants to confirm the current IME composition so the typed project name becomes plain committed text in the name field. Pressing Enter should accept the highlighted candidate, most likely \"test\", rather than clicking anything.",
+        "action": "Press Enter to confirm the current input candidate for the focused \"名称\" field.",
+        "expectation": "The IME candidate bar should close, and the project name field should keep the committed text \"test\". The new project dialog should remain open, possibly still showing the warning that the directory already exists."
+      }
+    },
+    {
+      "step_idx": 10,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in view centers on IntelliJ IDEA’s “新建项目” dialog, specifically the active “名称:” text field. The field contains the text “test” with the insertion point at the end, and a yellow warning bubble above it says “目录 test 在此位置不为空,” indicating that a folder with that name already exists in the chosen location. No input candidate bar is visible now, so the text appears committed in the field. In the full-screen view, IntelliJ IDEA is open on the Windows desktop with “Java” selected in the project type list, the location field below set to a folder path, and the “创建(C)” button available at the bottom right.",
+        "think": "The user is continuing to edit the project name in the focused name field. Since the current name is “test” and the action is to type “3,” the intention is to append the digit to make the project name unique and avoid the existing-directory conflict.",
+        "action": "Type “3” into the focused “名称” field, appending it to the existing text “test”.",
+        "expectation": "The name field should update from “test” to “test3”, and the warning about the existing directory should disappear or update if that new name does not already exist."
+      }
+    },
+    {
+      "step_idx": 11,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a blue rounded rectangular button labeled “创建(C)” with a semitransparent red X centered directly on it. Immediately to its right is a darker “取消” button. In the full-screen view, this button is at the bottom-right corner of IntelliJ IDEA’s “新建项目” dialog, where “Java” is selected, the project name field shows “test3,” and the new project settings appear complete. This target is a UI control in the dialog’s bottom action area.",
+        "think": "The user has finished entering a unique project name and is now confirming creation of the new Java project. Clicking the highlighted create button should submit the dialog and start generating the project.",
+        "action": "Click the “创建(C)” button.",
+        "expectation": "The new project dialog should close, and IntelliJ IDEA should begin creating and opening the new project named “test3.”"
+      }
+    },
+    {
+      "step_idx": 12,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered directly on the string literal text near the end of the line `System.out.printf(\"Hello and welcome!\");` inside the code editor. This is on the editable code canvas, not on a toolbar or button. In the full-screen view, IntelliJ IDEA is open with the `Main.java` tab active in the `test3` project, the `src` folder and `Main` file selected in the project tree, and the editor displaying Java code with another line below highlighted in dark red because of a breakpoint. The target under the X is the code text area within the editor.",
+        "think": "The user likely wants to place the text cursor inside the Java source code near the highlighted string so they can edit or inspect that line. Clicking here should focus the editor at that exact text location rather than opening a menu or changing tools.",
+        "action": "Click the code text in the editor on the `\"Hello and welcome!\"` line where the red X is centered.",
+        "expectation": "The editor should place the text caret at that clicked position in the source line and keep the code editor focused, entering text-editing mode at that spot."
+      }
+    },
+    {
+      "step_idx": 13,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the IntelliJ IDEA application icon in the title/tab bar area near the top-left of the window, immediately to the left of the project name label `test3`. This is a UI control in the top area, not the code editor. In the full-screen view, IntelliJ IDEA is open with the `Main.java` tab active in project `test3`; the project tree is visible on the left, and the editor on the right shows Java code with the caret inside the string `\"Hello and welcome!\"` and a lower line marked with a red breakpoint highlight.",
+        "think": "The user likely wants to click the application/project icon area in the top bar, probably to focus that title-bar control or open its associated window/system menu rather than interact with the code canvas.",
+        "action": "Click the IntelliJ IDEA icon at the top-left of the IDE window next to `test3`.",
+        "expectation": "The top-bar icon control should become active, likely opening the window/system menu or otherwise focusing that title-bar control."
+      }
+    },
+    {
+      "step_idx": 14,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the top item in a dark dropdown menu: a highlighted blue row with a green right-pointing triangle play icon and the label “运行 'Main.java'(U)”. This is a UI control in a menu, not the editor canvas. In the full-screen view, IntelliJ IDEA is open with project `test3`, file `Main.java` selected, and the Run menu is expanded from the top menu bar. The same first menu item is highlighted, indicating it is the exact target.",
+        "think": "The user likely wants to execute the current Java file from the Run menu. Clicking the highlighted run command should select that menu action and start running `Main.java`.",
+        "action": "Click the highlighted menu item “运行 'Main.java'(U)” with the green play icon.",
+        "expectation": "The dropdown menu should close and IntelliJ IDEA should begin running `Main.java`, typically opening or updating the Run tool window with execution output."
+      }
+    }
+  ]
+}

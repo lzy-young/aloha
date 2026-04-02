@@ -1,0 +1,211 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, a semitransparent red X is centered on the circular Google Chrome icon with red, green, and yellow segments around a blue center, located on the Windows taskbar. This is a taskbar application icon, so the target is a UI control in the bottom bar rather than a desktop object. In the full-screen view, the Windows 11 desktop is visible with many icons on the left, a single folder on the right, and the taskbar centered at the bottom; Chrome is pinned near the right side of the centered taskbar icons, next to the green WeChat icon.",
+        "think": "The user intends to launch or bring forward Google Chrome from the taskbar.",
+        "action": "Click the Google Chrome taskbar icon.",
+        "expectation": "Google Chrome should open or come to the foreground as the active window."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, a semitransparent red X is centered on the square middle window-control button in Chrome's top-right title bar, between the minimize dash on the left and the close X on the right. The icon on this button shows two overlapping small squares, which is the Restore Down button for a maximized window. This is a UI control in the top area. In the full-screen view, Google Chrome is open on a New Tab page, occupying most of the screen, with the desktop still visible behind it on the left and around the edges.",
+        "think": "The user likely wants to change Chrome from maximized to a resizable window so it no longer fills the screen area.",
+        "action": "Click the Restore Down button in Chrome's top-right title bar.",
+        "expectation": "Chrome should immediately switch from maximized to a smaller restored window, revealing more of the desktop around it."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on a plain white area with no visible button, icon, text label, or input border; it appears to be a blank region just below the top browser area. In the full-screen view, Google Chrome is open on a new tab page with the Google logo centered, the search box already active with a text caret at the left, and a drop-down panel of search suggestions visible below it. The red X lands on the empty white page background above the search box and suggestion panel, so the target is a blank region on the page rather than a UI control.",
+        "think": "The user likely wants to dismiss the search suggestions while keeping focus within Chrome, by clicking an empty area of the new tab page.",
+        "action": "Click the blank white area of the Chrome new tab page above the Google search box.",
+        "expectation": "The suggestion drop-down should close, leaving the new tab page visible without the expanded suggestions list."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows In the zoomed crop, the semitransparent red X is centered on a plain white area with no visible button, icon, text, input border, or handle; it is a blank region. In the full-screen view, Google Chrome is open on a New Tab page with the Google logo centered, the search box active, and a suggestion drop-down expanded beneath it. The X is placed on the empty white page background above and to the left of the search panel, not on any UI control.",
+        "think": "The user likely wants to click a blank area of the page to dismiss the open search suggestions while staying on the New Tab page.",
+        "action": "Click the blank white region of the Chrome New Tab page.",
+        "expectation": "The suggestion drop-down should close immediately, leaving the New Tab page visible; this is a click on a blank region, so the main UI response is dismissal of the open suggestion panel rather than selecting a control."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The zoomed view shows the Google homepage search field active in the center of the page. Inside the rounded search box, the text currently reads \"bookin\" with the text cursor at the end, and a Google input suggestion strip is visible below with candidate text including \"booking.\" The full-screen view shows Google Chrome on a New Tab/Google start page in Chinese, with the large Google logo centered and an expanded suggestion/results panel beneath the search field showing search suggestions and links related to Booking.com. The typing is happening in the Google search box and appears to be completing the partially entered word rather than replacing it.",
+        "think": "The user is likely trying to finish entering the search query \"BOOKING\" into the active Google search field so they can search for Booking-related results.",
+        "action": "Type \"BOOKING\" into the active Google search box, appending to the existing partial text entry.",
+        "expectation": "The search field should update to show the completed query for booking, and the autocomplete suggestions below should refresh to match that full term."
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows the Google search suggestions area beneath the search box, with the Chinese IME candidate strip visible and the fourth candidate labeled \"博\" under a semitransparent red X. In the full-screen view, Google Chrome is open on the Google homepage in Chinese, the centered search field contains the query \"booking,\" and an autocomplete/results drop-down is open below with Booking-related suggestions and links.",
+        "think": "The user has finished entering the query and now wants to submit the current search rather than click one of the visible suggestions or IME candidates.",
+        "action": "Press ENTER.",
+        "expectation": "Google should submit the query \"booking\" and navigate from the homepage to the search results page for that term."
+      }
+    },
+    {
+      "step_idx": 7,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a semitransparent red X placed over a blank white area, not on a button, icon, or text label. In the full-screen view, Google Chrome is open to the Google homepage in Chinese. The centered Google search box contains the text \"booking,\" and an autocomplete drop-down is open beneath it with the top suggestion reading \"booking - Google 搜索\" followed by several Booking-related links.",
+        "think": "Despite the visible red X on empty page space, the raw action says Press ENTER, which takes precedence. The user likely wants to submit the current search query \"booking\" rather than click the blank page or select a suggestion manually.",
+        "action": "Press ENTER.",
+        "expectation": "Chrome should submit the query \"booking\" and navigate from the Google homepage to the search results page for that term."
+      }
+    },
+    {
+      "step_idx": 8,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a Google search result card under the heading \"赞助商搜索结果\". A semitransparent red X is centered directly on the purple underlined result title \"Booking.com,\" beneath the blue circular favicon with a white \"B.\" and above the snippet text beginning \"Quick and Secure Booking\". In the full-screen view, Google Chrome is displaying Google search results for \"booking\" in Chinese, and this Booking.com sponsored result is the top result in the main results column. The target is an object on the page: the clickable search-result title link.",
+        "think": "The user likely wants to open the top Booking.com result from the Google results page.",
+        "action": "Click the purple underlined \"Booking.com\" search result title.",
+        "expectation": "The Booking.com website should open in the current Chrome tab, navigating away from the Google results page."
+      }
+    },
+    {
+      "step_idx": 9,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a semitransparent red X centered on the top navigation tab labeled “租车,” which has a small white car icon to its left and sits inside a rounded, lighter-blue pill on a dark blue Booking.com header. Nearby tabs include “机+酒” on the left and “景点” on the right. In the full-screen view, Google Chrome is open to the Booking.com Chinese homepage with a large blue hero section, category tabs across the top, and a hotel search form below. The target is a navigation tab in the page content, i.e. an object on the webpage rather than the browser toolbar.",
+        "think": "The user likely wants to switch Booking.com from lodging search to the car rental section by selecting the “租车” category tab.",
+        "action": "Click the “租车” tab with the car icon in the Booking.com top navigation.",
+        "expectation": "The page should switch to the car-rental section or load the car rental page, with the selected tab becoming active and the main search content updating for rental cars."
+      }
+    },
+    {
+      "step_idx": 10,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a semitransparent red X centered on the black “X” clear button inside the leftmost pickup-location input box. The field currently contains the text “Hong Kong International Airport (HKG), Hong Kong, Hong Kong,” with a magnifying-glass icon at the far left. In the full-screen view, Google Chrome is open to Booking.com’s car rental page in Chinese, with the “租车” tab active and the car-rental search form across the page. The target is an object on the webpage: the clear-text control within the pickup-location field.",
+        "think": "The user likely wants to clear the current pickup location so a different location can be entered for the car rental search.",
+        "action": "Click the black “X” clear button inside the pickup-location field.",
+        "expectation": "The current location text should be removed from the field, leaving it empty or ready for new input, with the cursor focus remaining in that field."
+      }
+    },
+    {
+      "step_idx": 11,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows the Booking.com car-rental pickup-location input field active, with a magnifying-glass icon on the left, the label “取车地点,” and the text being entered as “Londo,” indicating the user is typing the destination name into the field after clearing the previous airport entry. An autocomplete panel is open directly below with suggestions including “London,” “Londonderry,” and “Londoner,” plus location results such as “London Heathrow Airport (LHR),” “Central London,” “London Gatwick Airport (LGW),” and “London Stansted Airport (STN).” In the full-screen view, Chrome is on Booking.com’s Chinese car rental page with the “租车” tab selected, the search form across the top of the page, date and time fields to the right of the pickup field, and a blue “搜索” button at the end.",
+        "think": "The user is entering a new pickup location for a car rental search, specifically London, so the suggestion list can update and a London-related pickup option can be chosen next.",
+        "action": "Type “LONDON” into the pickup-location field, replacing the cleared previous location and completing the city name being entered.",
+        "expectation": "The text field should show the completed London query, and the autocomplete suggestions below should refine to London-related pickup locations and areas."
+      }
+    },
+    {
+      "step_idx": 12,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows the active Booking.com pickup-location field with the text “London” entered and an autocomplete strip directly beneath it. The first suggestion in that strip is “1 London,” followed by “2 Londonderry” and “3 Londoner,” with additional location results listed below. In the full-screen view, Chrome is open to Booking.com’s Chinese car-rental page with the “租车” tab selected, the pickup field focused, the suggestion dropdown open, date and time fields to the right, and the blue “搜索” button at the end.",
+        "think": "The user has finished typing the city name and wants to confirm the current highlighted/default London suggestion without manually clicking it.",
+        "action": "Press Enter to accept the current London autocomplete suggestion.",
+        "expectation": "The suggestion list should close, and the pickup-location field should update to the selected London location so the car-rental search form is ready for the next step."
+      }
+    },
+    {
+      "step_idx": 13,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a semitransparent red X centered on the first autocomplete result in the pickup-location dropdown, labeled “London Heathrow Airport (LHR)” with the smaller subtitle “London, Greater London, United Kingdom.” In the full-screen view, Google Chrome is open to Booking.com’s car-rental page in Chinese, the “租车” tab is active, the pickup field contains “London,” and a suggestion list is open beneath it with airport and city options. The target is an object on the webpage: the first location suggestion row in the dropdown.",
+        "think": "After typing London and opening the suggestions, the user likely wants to choose a specific pickup location, namely London Heathrow Airport, from the autocomplete list.",
+        "action": "Click the “London Heathrow Airport (LHR)” suggestion in the pickup-location dropdown.",
+        "expectation": "That suggestion should become selected, the dropdown should close, and the pickup-location field should update to London Heathrow Airport so the form is ready for the next step."
+      }
+    },
+    {
+      "step_idx": 14,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a white date field with a gray calendar icon on the left, the label “取车日期,” and the selected date text “4月8日周三.” A semitransparent red X is centered on this date field, indicating the exact click target. In the full-screen view, this is on the Booking.com car-rental search form in Chrome, between the pickup-location field showing “London Heathrow Airport (LHR), London, United Kingdom” and the time field showing “10:00.” The target is a webpage form control, specifically the pickup-date selector.",
+        "think": "After choosing the pickup location, the user likely wants to set or review the pickup date for the rental search by opening the date picker.",
+        "action": "Click the pickup-date field labeled “取车日期” showing “4月8日周三.”",
+        "expectation": "The date field should become active and a date-selection calendar or date picker should open so the pickup date can be chosen or adjusted."
+      }
+    },
+    {
+      "step_idx": 15,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a calendar date cell with the number “11” in white on a blue square, and a semitransparent red X is centered directly on that date cell. Nearby dates “9” and “10” appear to the left in light gray cells, and “12” appears to the right. In the full-screen view, Google Chrome is open to Booking.com’s Chinese car-rental page, and a date-picker popup is open beneath the search form. The selected pickup date field above shows “4月8日周三,” and the return date field shows “4月11日周六.” The red X is on the date cell inside the calendar popup, so the target is an object on the webpage calendar grid.",
+        "think": "The user has opened the date picker after setting the pickup location and now wants to choose the end date for the rental period, specifically the date marked 11 in the visible calendar.",
+        "action": "Click the blue calendar date cell labeled “11.”",
+        "expectation": "The clicked date should become selected as the return date in the date picker, and the return-date field above should update accordingly, with the calendar either remaining open for confirmation or advancing to the next input step."
+      }
+    },
+    {
+      "step_idx": 16,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a white date field with a gray calendar icon on the left and the label “还车日期” above the date text “4月12日周日.” A semitransparent red X is centered directly on this return-date field. In the full-screen view, Google Chrome is open to Booking.com’s Chinese car-rental search page. The rental search form shows pickup location, pickup date “4月11日周六,” pickup time “10:00,” return date “4月12日周日,” return time “16:00,” and a blue “搜索” button. A calendar popup is open below the form, so this target is a webpage form control in the top search area.",
+        "think": "After selecting the return day in the calendar, the user likely wants to activate or confirm the return-date field itself so the date selection remains focused and the date picker stays associated with that field.",
+        "action": "Click the return-date field labeled “还车日期” showing “4月12日周日.”",
+        "expectation": "The return-date field should become the active selection, with the date picker remaining open or refreshing for that field so the return date is confirmed or ready for further adjustment."
+      }
+    },
+    {
+      "step_idx": 17,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a calendar date cell labeled “13” on a light gray square, with a semitransparent red X centered directly on that date. Nearby dates “14” and “20” are visible, confirming this is a day cell in the calendar grid. In the full-screen view, Google Chrome is open to Booking.com’s Chinese car-rental search page, and a date-picker popup is open below the search form. The return date field above currently shows “4月12日周日,” so the clicked target is an object on the webpage calendar, specifically the day cell for 13.",
+        "think": "The user likely wants to extend the rental return date by one more day, changing it from April 12 to April 13 using the open calendar.",
+        "action": "Click the calendar date cell labeled “13.”",
+        "expectation": "The date cell for 13 should become selected as the return date, the return-date field should update to “4月13日周一,” and the calendar may close or remain open briefly to confirm the new selection."
+      }
+    },
+    {
+      "step_idx": 18,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a white rectangular time input field with a gray clock icon on the left, the label “时间” above, and the value “16:00” below; a semitransparent red X is centered directly on this field. Immediately to its right is a large blue button labeled “搜索.” In the full-screen view, Google Chrome is open to Booking.com’s Chinese car-rental search page. The search bar row contains pickup location, pickup date “4月11日周六,” pickup time “10:00,” return date “4月13日周一,” this return-time field “16:00,” and the blue “搜索” button. This is a UI control in the webpage form, not a blank area or canvas object.",
+        "think": "The user has just set the return date to April 13 and now likely wants to activate the return-time field to adjust or confirm the drop-off time before searching.",
+        "action": "Click the return-time input field labeled “时间” showing “16:00.”",
+        "expectation": "The time field should become selected or active, likely opening a time-selection control or placing focus in the field so the return time can be changed."
+      }
+    },
+    {
+      "step_idx": 19,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a vertical dropdown list of time options, with the row labeled “12:00” highlighted in blue and a semitransparent red X centered directly on that row. Nearby options such as “11:30” above and “12:30” below confirm this is a selectable time item in a list. In the full-screen view, Google Chrome is open to Booking.com’s Chinese car-rental search page. The search form shows pickup and return details, and the return-time field currently has an open time dropdown attached to it. The target is a webpage UI control within the dropdown menu, not a blank region or canvas object.",
+        "think": "The user is choosing a new return time from the open time selector, specifically setting the return time to 12:00 before proceeding with the car-rental search.",
+        "action": "Click the time option labeled “12:00” in the dropdown list.",
+        "expectation": "The “12:00” option should become selected as the return time, the return-time field should update to “12:00,” and the dropdown menu should close."
+      }
+    },
+    {
+      "step_idx": 20,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows a large blue rectangular button labeled “搜索” in white Chinese text, with a semitransparent red X centered directly on the button. Immediately to its left is a white time field with a clock icon and the value “12:00,” confirming the target is the search button itself. In the full-screen view, Google Chrome displays Booking.com’s Chinese car-rental search page. The rental form is filled with London Heathrow Airport as the pickup location, pickup date and time set, return date set to “4月13日周一,” and return time set to “12:00.” The target is a webpage UI control in the search form, specifically the main search button.",
+        "think": "The user has finished setting the rental search criteria and now wants to submit the form to view available car rental results.",
+        "action": "Click the blue “搜索” button.",
+        "expectation": "The search form should submit, and the page should begin loading or navigate to a results page showing available rental cars matching the selected dates, times, and location."
+      }
+    },
+    {
+      "step_idx": 21,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows the rounded top-right corner of a white dialog box with a small square light-gray button containing a dark gray “X,” and the semitransparent red X is centered directly on that close button. In the full-screen view, Chrome is displaying Booking.com car-rental search results, but the page is dimmed by a centered white Genius promotional sign-in modal with the Booking.com-style blue “Genius” logo, Chinese text about saving money by logging in, and a large blue login/register button. The target is a UI control on the modal dialog, specifically its close button in the top-right corner.",
+        "think": "The search results page has loaded, but a promotional login popup is blocking interaction. The user likely wants to dismiss this modal so they can continue viewing and interacting with the rental results.",
+        "action": "Click the close “X” button at the top-right of the Genius popup.",
+        "expectation": "The modal dialog should close immediately, the dim overlay should disappear, and the underlying Booking.com search results page should become fully interactive."
+      }
+    },
+    {
+      "step_idx": 22,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows the left sidebar filter panel titled “筛选,” under the subsection “地点.” A semitransparent red X is centered on the first empty square checkbox next to the option labeled “机场（航站楼内）.” In the full-screen view, Chrome displays Booking.com car rental search results for London Heathrow Airport, with the filter column on the left and vehicle listings on the right. The target is a webpage UI control in the filter panel, specifically a checkbox option rather than a blank area or canvas object.",
+        "think": "The user likely wants to narrow the car rental results by pickup location type, selecting the airport terminal pickup option from the location filters.",
+        "action": "Click the checkbox next to “机场（航站楼内）.”",
+        "expectation": "That filter option should become selected with a checkmark, and the search results should refresh or update to show only cars matching the airport terminal pickup filter."
+      }
+    },
+    {
+      "step_idx": 23,
+      "caption": {
+        "observation": "Cropped image shows The zoomed crop shows the left filter panel under the heading “传动方式,” with a semitransparent red X centered on the empty square checkbox beside the option labeled “自动挡.” The next option below is “手动挡.” In the full-screen view, Google Chrome is open to Booking.com car rental search results for London Heathrow Airport. The left sidebar contains filters, with “机场（航站楼内）” already selected under “地点,” and the main results area on the right lists cars such as an Opel Astra. The target is a webpage UI control in the filter panel, specifically the checkbox for automatic transmission.",
+        "think": "After filtering for terminal pickup, the user likely wants to further narrow the rental listings to cars with automatic transmission.",
+        "action": "Click the checkbox next to “自动挡.”",
+        "expectation": "The checkbox should become selected with a checkmark, and the results list should refresh to show only automatic-transmission cars."
+      }
+    }
+  ]
+}

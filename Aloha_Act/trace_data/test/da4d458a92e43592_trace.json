@@ -1,0 +1,49 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows The crop shows the YouTube Music search field at the top left of the page with a magnifying-glass icon on the left and the text caret inside the input. The text currently visible in the field is \"gareth\", indicating the search term is being extended rather than starting from an empty field. Below it, the autocomplete panel shows suggestions including \"gareth t\", \"gareth.t\", \"gareth.t汤令山\", and an artist result \"Gareth.T\". In the full screen, Google Chrome is open to YouTube Music with a dark interface, a left navigation sidebar, music recommendation tiles in the center, and a mini player/control bar along the bottom.",
+        "think": "The user is typing the full artist name into the YouTube Music search box, refining the existing partial query \"gareth\" to \"GARETH T\" so they can search for Gareth.T-related music or the artist profile.",
+        "action": "Type \"GARETH T\" into the YouTube Music search field, appending to the existing partial text to complete the intended query.",
+        "expectation": "The search box should update to the fuller query and the autocomplete suggestions should refresh to more closely match Gareth T or Gareth.T results."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows The crop shows the YouTube Music search box at the top left with the query text \"gareth t\" entered and a dropdown list of autocomplete suggestions beneath it, including items such as \"gareth t\", \"gareth. t\", \"gareth.t汤令山\", the artist result \"Gareth.T\", and song results. There is no red X marker, indicating this is not a click target. In the full screen, Google Chrome is open to YouTube Music in dark mode, with the left navigation sidebar, recommendation tiles in the center, and the playback bar at the bottom currently showing a Gareth.T track.",
+        "think": "The user has finished entering the search term and now wants to submit it to view the search results for Gareth.T or related music on YouTube Music.",
+        "action": "Press Enter.",
+        "expectation": "The autocomplete panel should disappear and YouTube Music should load the search results page for the query \"gareth t\"."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the white artist name text “Gareth.T” inside a large artist result card. Just below the name is the gray subtitle “音乐人 · 每月观众: 153万,” and beneath that are rounded buttons including a white “随机播放” button with crossed arrows. In the full screen, Chrome is on YouTube Music search results for “gareth t,” with category tabs near the top and this Gareth.T artist card prominently displayed in the main results area. The target is an object on the page: the artist result card/title for Gareth.T.",
+        "think": "The user likely wants to open the Gareth.T artist page from the search results rather than play songs immediately, so they are selecting the artist result itself.",
+        "action": "Click the artist result labeled “Gareth.T.”",
+        "expectation": "The Gareth.T artist result should be selected and YouTube Music should open the artist’s page or channel view."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The crop shows the full YouTube Music page rather than a single target, with no semitransparent red X. The page is on the Gareth.T artist view in dark mode. Near the top are artist controls including rounded buttons labeled “随机播放,” “电台,” and a pink-outlined subscription button “订阅 19.5万.” Below that is the section title “热门歌曲,” followed by a table-like list of songs such as “用背脊唱情歌,” “紧急联系人,” “跟悲伤结了帐,” “遇上你之前的我,” and “去北极忘记你,” with artist names and play counts. A vertical scrollbar is visible on the right side of the page, indicating the main page can scroll. In the full-screen context, Chrome is open to music.youtube.com, the left navigation sidebar is visible, a Music Premium trial pop-up sits in the lower-left, and the bottom playback bar is playing “紧急联系人” by Gareth.T.",
+        "think": "The user has already opened Gareth.T’s artist page and is now scrolling down the main artist page to browse more content beyond the current top songs section.",
+        "action": "Scroll down on the main YouTube Music artist page.",
+        "expectation": "The page should move downward, revealing lower sections of Gareth.T’s artist profile, such as more songs, albums, playlists, or related content."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the square song thumbnail at the left edge of the row labeled “紧急联系人.” The thumbnail is a dark tile with a white triangular play symbol, indicating the playable song item. In the full-screen YouTube Music artist page, this row is in the “热门歌曲” list for Gareth.T, with other songs above and below, and the current row appears highlighted compared with the others. This is an object on the page rather than a top toolbar control.",
+        "think": "The user is selecting the specific track “紧急联系人” from Gareth.T’s popular songs list, most likely to start playing or open that song’s active row.",
+        "action": "Click the song thumbnail/play area for “紧急联系人.”",
+        "expectation": "The “紧急联系人” track should become the active selection and begin playing, with the row/player updating to reflect the selected song."
+      }
+    }
+  ]
+}

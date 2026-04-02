@@ -1,0 +1,166 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X placed on an empty white area just below the pale blue browser top bar and above a faint horizontal divider, indicating a click on a blank region rather than on a button, icon, or text field. In the full-screen view, Google Chrome is open on a new tab page in Chinese, with the Google logo centered, the omnibox/search field below it, shortcut icons on the page, and a suggestions drop-down visible under the address bar. The X corresponds to a blank area inside the browser content/top page region, not a specific control.",
+        "think": "The user likely wants to dismiss the visible suggestions drop-down or remove focus from the address/search field by clicking an empty part of the page.",
+        "action": "Click the blank white area in the browser page near the top, below the tab bar.",
+        "expectation": "The suggestions drop-down should close and focus should leave the address/search field, with the page remaining on the Chrome new tab screen."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop frames Chrome’s address bar/omnibox at the top of a new tab page. The text field is active and contains the full query text “most popular women fragrances,” with the text cursor at the end. Directly below, a large white suggestions drop-down is open, showing autocomplete/search suggestions such as “most popular women fragrance,” “most popular women fragrance 2025,” and “most popular women's fragrance 2024.” In the full-screen view, this is a Google Chrome new tab page in Chinese, with shortcut tiles visible in the center and the Google account and apps icons at the top right. The typing is occurring in the omnibox/search field rather than in the page body, and it appears to be adding or completing the search phrase already being entered rather than replacing selected text.",
+        "think": "The user wants to enter a search query about widely liked women's perfumes into Chrome’s omnibox so they can search the web for that topic.",
+        "action": "Type “MOST POPULAR WOMEN FRAGRANCES” into the active Chrome address/search field.",
+        "expectation": "The omnibox should display the completed query and the autocomplete suggestions should update to match it, ready for the next step such as submitting the search."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows The zoomed-in crop shows only a plain light area of the Chrome interface with no specific button or icon highlighted; there is no meaningful target control to click in the crop. In the full-screen view, Google Chrome is open on a new tab page in Chinese. The address bar at the top contains the full query text “most popular women fragrances,” and a large autocomplete drop-down is visible beneath it with suggestions such as “most popular women's fragrances 2025,” “most popular women's fragrances 2024,” and “most popular women's fragrances of all time.” The search text is already entered and ready to be submitted.",
+        "think": "The user has finished entering the query and now wants to execute the search from the active address bar rather than click anything on the page.",
+        "action": "Press Enter.",
+        "expectation": "Chrome should submit the query and load the search results page for “most popular women fragrances.”"
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The crop shows the full Chrome window rather than a tight target, with no semitransparent red X, indicating a scroll action. The Google results page for the query “most popular women fragrances” is already loaded. Near the top of the page is a large featured snippet with a collage of perfume bottles and highlighted fragrance names including Chanel Coco Mademoiselle, Valentino Donna Born In Roma, and Prada Paradoxe. On the right is a panel with a Scentstore result and video-style cards. Lower on the page, a Fragrantica result titled “Best Fragrance of 2025 - 9th Fragrantica Community Awards” is visible, and the scrollbar thumb on the right suggests the page is partway down and can continue moving.",
+        "think": "The user is browsing Google search results and wants to continue moving downward through the web results to see more entries beyond the current featured snippet and top links.",
+        "action": "Scroll down on the Google search results page.",
+        "expectation": "The page should move downward, revealing additional search results and content further below."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the purple underlined Google result title link reading “Best Fragrance of 2025 - 9th Fragrantica Community Awards.” This is an object on the page content, specifically a clickable search-result hyperlink rather than a toolbar control or blank area. In the full-screen Chrome window, Google search results for “most popular women fragrances” are visible, and this Fragrantica result appears below a featured snippet and above a related questions section.",
+        "think": "The user likely wants to open the Fragrantica page about the Best Fragrance of 2025 awards to view more detailed information from that result.",
+        "action": "Click the “Best Fragrance of 2025 - 9th Fragrantica Community Awards” search result link.",
+        "expectation": "Chrome should open the selected Fragrantica result page, navigating away from the Google results to that website."
+      }
+    },
+    {
+      "step_idx": 6,
+      "caption": {
+        "observation": "Cropped image shows The crop shows the full Chrome page with no semitransparent red X, indicating a scroll action rather than a click. The page displayed is the Fragrantica article/landing page titled “Best Fragrance of 2025 - 9th Fragrantica Community Awards.” Near the top of the page are the Fragrantica logo and navigation links such as News, Perfumes, Notes, Perfumers, Forum, Fragram, and About. In the main content area, a large heading reads “Best Fragrance of 2025 - 9th Fragrantica Community Awards,” followed by the message “Voting for 2025 Awards is finished! Congratulations to the winners!” Below that is a dropdown labeled “All Award Categories,” and beneath it are large category cards including “Best Women's Fragrance 2025” and “Best Men's Fragrance 2025,” each showing perfume bottle images. The full-screen context confirms this is the main webpage content area, with the browser scrollbar visible on the right and a small Google Translate popup open in the upper-right.",
+        "think": "The user has opened the Fragrantica awards page and now wants to move further down the webpage to see more award categories or winner details below the currently visible top section.",
+        "action": "Scroll down on the webpage.",
+        "expectation": "The page should move downward, bringing lower sections of the Fragrantica awards content into view."
+      }
+    },
+    {
+      "step_idx": 7,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X placed directly on the large brown heading text for the right-hand award card, specifically on the text reading “Best Men's Fragrance 2025.” This is an object on the webpage content, not a browser toolbar control or blank area. In the full-screen Chrome window, the Fragrantica awards page is visible with two large category cards below the “All Award Categories” dropdown: “Best Women's Fragrance 2025” on the left and “Best Men's Fragrance 2025” on the right, each containing perfume bottle images. A Google Translate popup is open near the top-right, but the X is clearly on the men's category title inside the page.",
+        "think": "The user likely wants to open or select the men's fragrance award category to view its details, winners, or related content.",
+        "action": "Click the “Best Men's Fragrance 2025” category title/card on the webpage.",
+        "expectation": "The men's fragrance category should become selected or open its linked details, likely navigating to or revealing content for the Best Men's Fragrance 2025 section."
+      }
+    },
+    {
+      "step_idx": 8,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows the full Chrome page with no semitransparent red X, indicating a scroll action. The webpage is now on the Fragrantica category page titled “Best Women's Fragrance 2025.” Near the top of the page are a peach-orange button labeled “Back to All Awards Categories” and another button labeled “+ Add your suggestion.” Below are large perfume cards arranged in a grid, each with upvote and downvote counters and bottle images, including entries such as “Guidance 46 Amouage (unisex) ~ 2024,” “Shalimar L'Essence Guerlain (female) ~ 2025,” and “Valaya Exclusif Parfums de Marly (female) ~ 2025.” The full-screen context confirms this is the main browser page content, with the vertical scrollbar on the right positioned near the top, so more items are available further down.",
+        "think": "The user has reached the women's fragrance category page and likely wants to continue browsing more ranked perfume entries below the currently visible top rows.",
+        "action": "Scroll down on the webpage.",
+        "expectation": "The page should move downward, revealing additional perfume entries and rankings further down the “Best Women's Fragrance 2025” list."
+      }
+    },
+    {
+      "step_idx": 9,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red drag path drawn horizontally across the perfume entry text “Shalimar L'Essence Guerlain (female) ~ 2025,” indicating a drag starting on that text and moving across it to select it. In the full-screen Chrome window, the Fragrantica page “Best Women's Fragrance 2025” is open with a grid of perfume cards. The Shalimar bottle card is in the top middle column, with its name directly beneath the bottle image. Nearby cards include “Guidance 46 Amouage (unisex) ~ 2024” on the left and “Valaya Exclusif Parfums de Marly (female) ~ 2025” on the right.",
+        "think": "The user likely wants to highlight or select the perfume name text for Shalimar rather than open the card, probably to copy the text or mark that specific item.",
+        "action": "Click-and-hold on the text label “Shalimar L'Essence Guerlain (female) ~ 2025,” drag horizontally along the shown path across the text to its far side, then release.",
+        "expectation": "The perfume name text should become highlighted/selected, indicating the text range has been selected."
+      }
+    },
+    {
+      "step_idx": 10,
+      "caption": {
+        "observation": "Cropped image shows The cropped view shows the perfume name text “Shalimar L'Essence Guerlain” highlighted in blue within the product card, with the rest of the line continuing as “(female) ~ 2025.” There is no text entry field visible; the selected content is webpage text beneath an amber Shalimar perfume bottle image. In the full-screen Chrome window, the Fragrantica page for “Best Women's Fragrance 2025” is open, showing a grid of perfume cards including “Guidance 46 Amouage (unisex) ~ 2024” on the left and “Valaya Exclusif Parfums de Marly (female) ~ 2025” on the right. The selected Shalimar text appears to have been highlighted in the prior step and is ready for a keyboard command.",
+        "think": "The user likely wants to copy the currently selected perfume name text from the webpage so it can be pasted elsewhere.",
+        "action": "Press Ctrl+C to copy the selected text “Shalimar L'Essence Guerlain” to the clipboard.",
+        "expectation": "The highlighted text should remain selected, and the copied perfume name should be placed on the clipboard with no major visible change on the page."
+      }
+    },
+    {
+      "step_idx": 11,
+      "caption": {
+        "observation": "Cropped image shows The cropped view shows a semitransparent red X centered on the rounded blue Chrome tab-strip area, specifically on the blank space immediately to the right of the active tab and just left of the circular plus button for opening a new tab. It is not on a page element, icon, handle, or text field. In the full-screen view, Google Chrome is open to the Fragrantica page for \"Best Women's Fragrance 2025,\" and the text \"Shalimar L'Essence Guerlain\" remains highlighted in blue within the page content below. The click target is a top-area browser interface region, not the webpage.",
+        "think": "The user likely wants to move focus away from the selected webpage text by clicking a neutral browser chrome area, without activating any page control or opening a new tab.",
+        "action": "Click the blank tab-bar area in Chrome next to the current tab, just left of the plus button.",
+        "expectation": "Browser focus should shift to the neutral top bar area, and the page text selection may lose active focus or remain selected without opening any menu or changing tools."
+      }
+    },
+    {
+      "step_idx": 12,
+      "caption": {
+        "observation": "Cropped image shows The cropped view shows a semitransparent red X centered on the bookmark labeled “QQ邮箱,” marked by a small multicolored circular app icon followed by the Chinese text. This target is in the bookmarks bar area beneath the address bar, so it is a browser UI control rather than page content or a blank region. In the full-screen view, Chrome is on a new tab page with the Google logo, central search box, and shortcut icons; the “QQ邮箱” bookmark is visible in the bookmarks bar near the left side.",
+        "think": "The user likely wants to open the QQ Mail site from the bookmarks bar, probably to use or paste the copied perfume name into email or another workflow.",
+        "action": "Click the “QQ邮箱” bookmark on the bookmarks bar.",
+        "expectation": "The QQ Mail website should open in the current tab or begin loading immediately, replacing the new tab page."
+      }
+    },
+    {
+      "step_idx": 13,
+      "caption": {
+        "observation": "Cropped image shows The cropped view shows Chrome’s address bar active at the top of a new tab, with the text entry containing “perfumehub.p” and the final “p” selected in blue, indicating the current text is being edited and the next typed characters will replace the selected portion. A suggestion drop-down is open beneath it, including entries such as “PerfumeHub - Porównywarka Cen Perfum - perfumehub.pl,” “perfumehub.pk - Google 搜索,” and “perfumehub.pl.” In the full-screen view, Chrome is on a new tab page in Chinese, with shortcut icons below and the omnibox suggestion panel expanded, so the typing is clearly happening in the browser address/search field rather than in webpage content.",
+        "think": "The user likely wants to change the partially entered domain from the current text toward the Polish site address, specifically replacing the selected ending so the address bar reads “PERFUMEHUB.PL.”",
+        "action": "Type “PERFUMEHUB.PL” into the active Chrome address bar, replacing the currently selected character at the end of the existing text.",
+        "expectation": "The address bar text should update to the typed domain, and Chrome’s autocomplete suggestions should refresh to match “perfumehub.pl.”"
+      }
+    },
+    {
+      "step_idx": 14,
+      "caption": {
+        "observation": "Cropped image shows The cropped view shows the top portion of Chrome with the omnibox suggestion drop-down open beneath the address bar; a semitransparent red X is visible over the upper suggestion area, but the raw action is a keyboard action. In the full-screen view, the Chrome address bar contains “perfumehub.pl,” and the first autocomplete result directly below is “PerfumeHub - Porównywarka Cen Perfum - perfumehub.pl,” shown with a small PH favicon. Additional suggestions and search queries are listed underneath on a Chrome new tab page in Chinese.",
+        "think": "The user has finished entering the domain and likely wants to confirm it with the keyboard so Chrome opens the PerfumeHub site, most likely using the top matching suggestion or direct URL entry.",
+        "action": "Press Enter.",
+        "expectation": "Chrome should navigate away from the new tab page and begin loading the PerfumeHub website or the top matching PerfumeHub result."
+      }
+    },
+    {
+      "step_idx": 15,
+      "caption": {
+        "observation": "Cropped image shows The cropped view shows a semitransparent red X centered inside a long white text input box that already contains the beginning of the placeholder text ending with “perfum ...”, indicating the target is the page’s search field, a UI control rather than product content. In the full-screen view, this input sits near the top center of the PerfumeHub webpage beside a red search button with a white magnifying-glass icon; the page shows the PerfumeHub logo, category and filter lists on the left, product tiles in the main area, a cookie banner at the bottom, and a Google Translate popup in the upper right.",
+        "think": "The user likely wants to activate the site’s perfume-name search box so they can enter a fragrance query on PerfumeHub.",
+        "action": "Click inside the perfume search text field near the top center of the page.",
+        "expectation": "The search box should gain focus and place a text cursor inside it, ready for typing a perfume name."
+      }
+    },
+    {
+      "step_idx": 16,
+      "caption": {
+        "observation": "Cropped image shows The cropped view centers on a long white search input box near the top of the PerfumeHub page, outlined in blue to show it is active. Inside it, the visible gray placeholder text reads “Wpisz nazwę perfum ...”, and a red square button with a white magnifying-glass icon is attached on the right. No pasted text is visible yet, so the hotkey is being sent into this focused search field and would replace the placeholder by inserting clipboard contents. In the full-screen view, this is clearly the site-wide perfume search bar at the top center of the PerfumeHub homepage, above a product grid and left-side category and filter lists, with a cookie consent banner still covering the bottom portion of the page.",
+        "think": "The user likely wants to paste a fragrance name or query into the active PerfumeHub search box so they can search for that perfume.",
+        "action": "Press Ctrl+V to paste the clipboard contents into the active perfume search field.",
+        "expectation": "The placeholder text should disappear and be replaced by the pasted search text, leaving the query visible in the search box and ready to submit."
+      }
+    },
+    {
+      "step_idx": 17,
+      "caption": {
+        "observation": "Cropped image shows The cropped view shows a semitransparent red X centered on the autocomplete suggestion row directly below the search box. The visible suggestion text reads \"Guerlain Shalimar L'essence\" in dark gray on a light gray highlighted dropdown item. In the full-screen view, this dropdown is attached to the active white PerfumeHub search field near the top center, which currently contains the query \"Shalimar L'Essence Guerlain\" and has a red square search button with a white magnifying-glass icon on the right. The click target is a UI control in the search suggestion list, not a product tile or blank area.",
+        "think": "The user likely wants to choose the matching autocomplete suggestion for the searched perfume so PerfumeHub opens the corresponding Guerlain Shalimar L'Essence result page or filtered result.",
+        "action": "Click the autocomplete suggestion \"Guerlain Shalimar L'essence\" below the search field.",
+        "expectation": "The suggestion should be selected, causing the dropdown to close and the page to navigate to or load results for Guerlain Shalimar L'essence."
+      }
+    },
+    {
+      "step_idx": 18,
+      "caption": {
+        "observation": "Cropped image shows The cropped view shows a semitransparent red X centered on the light gray size option tile labeled \"30 ml\" with the price text \"od 339.00 zł\" beneath it. This is a clickable product variant selector, not a blank area. In the full-screen view, this tile appears in the row of size choices for the Guerlain Shalimar L'essence product page, to the right of the selected \"WODA PERFUMOWANA\" tab and alongside other size/variant tiles such as 90 ml, 50 ml, \"WSZYSTKIE WARIANTY,\" and \"POKAŻ NIEDOSTĘPNE.\"",
+        "think": "The user likely wants to switch the perfume listing to the 30 ml variant so the page shows offers and pricing for that bottle size.",
+        "action": "Click the \"30 ml\" size option tile showing \"od 339.00 zł.\"",
+        "expectation": "The 30 ml variant should become selected, and the product offers/pricing section should refresh to show listings for the 30 ml bottle."
+      }
+    }
+  ]
+}

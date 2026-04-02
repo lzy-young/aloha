@@ -1,0 +1,49 @@
+{
+  "trajectory": [
+    {
+      "step_idx": 1,
+      "caption": {
+        "observation": "Cropped image shows The crop shows the Windows taskbar with a semitransparent red X centered on a yellow File Explorer icon. The icon is a yellow folder with a blue clip, indicating the File Explorer app shortcut on the taskbar. In the full-screen view, the desktop is visible with many icons, and a small thumbnail preview above the taskbar shows an open File Explorer window titled for the folder 'file1', confirming the click target is the File Explorer taskbar button in the bottom bar.",
+        "think": "The user likely wants to activate or bring forward the existing File Explorer window from the taskbar rather than interact with a desktop icon or blank area.",
+        "action": "Click the yellow File Explorer folder icon on the taskbar.",
+        "expectation": "The File Explorer window should come to the foreground and become the active window, showing the folder contents."
+      }
+    },
+    {
+      "step_idx": 2,
+      "caption": {
+        "observation": "Cropped image shows The crop shows only a semitransparent red X on a plain white area, indicating the click target is blank space rather than an icon or file row. In the full-screen view, File Explorer is open to the folder named \"file1\". The main file list shows items such as .git, test, package.json, text1.txt, text2.txt, and text3.txt, and none of them are under the target. The red X corresponds to the empty white background area in the folder contents pane, below and to the right of the listed items. No context menu is currently visible; if opened by this right-click, it would be a blank-folder-background menu with general folder actions such as view/sort/group options, refresh, paste or undo if available, and new-item creation rather than actions for a specific file.",
+        "think": "The user is likely right-clicking empty space inside the folder to open the background context menu for folder-level actions, not to act on a selected object.",
+        "action": "Right-click the blank white background area in the File Explorer contents pane.",
+        "expectation": "A context menu for the folder background should appear, offering general actions like view/layout controls, sorting or grouping, refresh, paste-related options if available, properties/display settings, and creating a new item."
+      }
+    },
+    {
+      "step_idx": 3,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the menu item labeled \"文本文档\" with a plain white document icon, indicating the target is that specific item in a menu list. In the full-screen view, File Explorer is open to the folder \"file1\" and the background context menu is expanded at \"新建\" (New), showing a submenu of item types. The highlighted target is the New submenu entry for creating a text document, not an existing file in the folder.",
+        "think": "The user likely wants to create a new blank text document in the current folder using the folder background context menu.",
+        "action": "Click the \"文本文档\" menu item in the New submenu.",
+        "expectation": "A new text document should be created in the current folder, typically appearing in the file list with its name selected so it can be renamed immediately."
+      }
+    },
+    {
+      "step_idx": 4,
+      "caption": {
+        "observation": "Cropped image shows The crop is centered on a newly created text document row in File Explorer that is in rename mode. The filename field is active with a white editable text box showing the current base name selected as \"text\" while the \".txt\" extension remains visible but unselected, indicating the typed text will replace the selected base name only. In the full-screen view, File Explorer is open to the folder \"file1\", and the new file appears beneath existing items such as text1.txt, text2.txt, and text3.txt.",
+        "think": "The user has just created a new text document and now wants to rename it by replacing the default base name with \"TEXT4\" while keeping the .txt extension.",
+        "action": "Type \"TEXT4\" into the active filename edit box, replacing the selected \"text\" portion of the name.",
+        "expectation": "The editable filename should update to \"TEXT4.txt\" in the rename field, still awaiting confirmation unless Enter is pressed next."
+      }
+    },
+    {
+      "step_idx": 5,
+      "caption": {
+        "observation": "Cropped image shows The cropped image shows only a plain light background with no specific control highlighted, which matches a keyboard action rather than a mouse target. In the full-screen view, File Explorer is open to the folder named \"file1\". A newly created text document is selected in the file list, and its name is still in an editable rename box showing \"text4.txt\", indicating rename mode is active and awaiting confirmation.",
+        "think": "The user has already typed the new filename and now wants to confirm the rename so the file keeps the entered name and exits edit mode.",
+        "action": "Press Enter to confirm the filename change.",
+        "expectation": "The rename box should close, and the file should remain selected in the list with the confirmed name \"text4.txt\" shown as normal, non-editable text."
+      }
+    }
+  ]
+}
