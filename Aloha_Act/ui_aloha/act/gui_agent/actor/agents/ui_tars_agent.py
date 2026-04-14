@@ -19,13 +19,23 @@ class UITarsAgent:
         self.width=2560
         self.height=1600
     
+    def _get_image_dimensions(self, image_path):
+        from PIL import Image
+        try:
+            with Image.open(image_path) as img:
+                return img.size
+        except Exception as e:
+            if self.logger:
+                self.logger.logger.error(f"Error getting image dimensions: {e}")
+            return self.width, self.height
+
     def execute(self, instruction, screenshot_path, system_prompt, logging_dir):
         """Execute UI-TARS agent action"""
         
         # Prepare inputs
         screenshot_b64 = encode_image(screenshot_path)
         prompted_message = self._get_prompt_grounding(instruction)
-        
+        self.width, self.height = self._get_image_dimensions(screenshot_path)
         try:
             # Log the prompts
             if self.logger:
@@ -55,40 +65,39 @@ class UITarsAgent:
                     },
                 ],
                 "temperature": 0.0,
+                "max_tokens": 256,
+                "response_format": {"type": "json_object"},
             }
 
-            response = requests.post(
-                self._chat_completion_url(),
-                headers={"Content-Type": "application/json"},
-                data=json.dumps(payload),
-                timeout=self.timeout_sec,
-            )
-            response.raise_for_status()
-
-            response_json = response.json()
-            choices = response_json.get("choices") or []
-            if not choices:
-                raise ValueError("ui-tars response has no choices")
-
-            message = (choices[0] or {}).get("message") or {}
-            content = message.get("content", "")
-            if isinstance(content, str):
-                raw_content = content
-            elif isinstance(content, list):
-                raw_content = "\n".join(
-                    str(chunk.get("text", "")) if isinstance(chunk, dict) else str(chunk)
-                    for chunk in content
-                )
-            else:
-                raw_content = str(content)
-
-            ui_tars_action = raw_content.strip()
+            # First try strict json_object mode; some local OpenAI-compatible servers may not support it.
+            try:
+                ui_tars_action = self._request_action_text(payload)
+            except requests.HTTPError:
+                payload.pop("response_format", None)
+                ui_tars_action = self._request_action_text(payload)
             
             if self.logger:
                 self.logger.log_text(ui_tars_action, "actor_uitars_raw_response.log", logging_dir)
             
             # Parse strict JSON output and normalize to executor schema.
-            action_json = normalize_ui_tars_action_json(ui_tars_action, self.width, self.height)
+            try:
+                action_json = normalize_ui_tars_action_json(ui_tars_action, self.width, self.height)
+            except Exception:
+                # Retry once with a stronger schema reminder when model produced malformed JSON.
+                repair_payload = dict(payload)
+                repair_payload["messages"] = list(payload["messages"])
+                repair_payload["messages"].append({
+                    "role": "user",
+                    "content": (
+                        "Return exactly one JSON object only with fields needed by the action schema. "
+                        "No markdown, no explanation, no extra objects."
+                    ),
+                })
+                ui_tars_action = self._request_action_text(repair_payload)
+                if self.logger:
+                    self.logger.log_text(ui_tars_action, "actor_uitars_raw_response_retry.log", logging_dir)
+                action_json = normalize_ui_tars_action_json(ui_tars_action, self.width, self.height)
+
             complete_flag = action_json.get("action") == "STOP"
             
             # Log the parsed action
@@ -104,6 +113,34 @@ class UITarsAgent:
                 self.logger.log_error(e, {"mode": "ui-tars"}, target_dir=logging_dir)
             
             return {"action": "ERROR", "value": str(e), "position": [0, 0]}, False
+
+    def _request_action_text(self, payload: dict) -> str:
+        response = requests.post(
+            self._chat_completion_url(),
+            headers={"Content-Type": "application/json"},
+            data=json.dumps(payload),
+            timeout=self.timeout_sec,
+        )
+        response.raise_for_status()
+
+        response_json = response.json()
+        choices = response_json.get("choices") or []
+        if not choices:
+            raise ValueError("ui-tars response has no choices")
+
+        message = (choices[0] or {}).get("message") or {}
+        content = message.get("content", "")
+        if isinstance(content, str):
+            raw_content = content
+        elif isinstance(content, list):
+            raw_content = "\n".join(
+                str(chunk.get("text", "")) if isinstance(chunk, dict) else str(chunk)
+                for chunk in content
+            )
+        else:
+            raw_content = str(content)
+
+        return raw_content.strip()
     
     @staticmethod
     def _get_prompt_grounding(instruction):
@@ -161,6 +198,7 @@ def normalize_ui_tars_action_json(action_str: str, width: int, height: int) -> d
 
     raw_action = str(action_obj["action"]).strip().upper()
     alias_map = {
+        "LEFT_CLICK": "CLICK",
         "MOUSE_MOVE": "MOVE",
         "TYPE": "INPUT",
         "FINISHED": "STOP",

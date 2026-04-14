@@ -5,7 +5,8 @@ Output Format:
 {
     "Observation": str,
     "Reasoning": str,
-    "Current Step in Guidance Trajectory": "(int, str)",
+    "Current Step": int,
+    "Current Step Explanation": str,
     "Action": str,
     "Expectation": str
 }
@@ -16,7 +17,8 @@ One Output Example:
 {
     "Observation": "The screenshot shows the google homepage of the Chrome browser.",
     "Reasoning": "The user wants to buy a lap-top on Amazon.com, so I need to click on the address bar of Chrome for entering the 'Amazon.com'.",
-    "Current Step in Guidance Trajectory": "(2, 'Step 1 is completed in Action History, I am following the Guidance Trajectory step 2 to click on the address bar.')",
+    "Current Step": 2,
+    "Current Step Explanation": "Step 1 is completed in Action History, I am following the Guidance Trajectory step 2 to click on the address bar.",
     "Action": "Click the search bar first to perform Google search and navigation",
     "Expectation": "The search button is activated after being clicked, ready to input."
 }

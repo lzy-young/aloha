@@ -4,8 +4,8 @@
     "action": "LDoubleClick at",
     "coords": [
       {
-        "x": 1485.834797891037,
-        "y": 190.29053420805997
+        "x": 1321.0,
+        "y": 169.20000000000002
       }
     ],
     "current_software": "explorer.exe - Program Manager",
@@ -18,8 +18,8 @@
     "action": "Hotkey: CTRL+SPACE",
     "coords": [
       {
-        "x": 1485.834797891037,
-        "y": 190.29053420805997
+        "x": 1321.0,
+        "y": 169.20000000000002
       }
     ],
     "current_software": "chrome.exe -  - Google Chrome",
@@ -32,8 +32,8 @@
     "action": "LClick at",
     "coords": [
       {
-        "x": 1390.2284710017575,
-        "y": 98.18181818181817
+        "x": 1236.0,
+        "y": 87.3
       }
     ],
     "current_software": "chrome.exe -  Chrome",
@@ -46,8 +46,8 @@
     "action": "Type: B",
     "coords": [
       {
-        "x": 1390.2284710017575,
-        "y": 98.18181818181817
+        "x": 1236.0,
+        "y": 87.3
       }
     ],
     "current_software": "chrome.exe -  - Google Chrome",
@@ -60,8 +60,8 @@
     "action": "Press ENTER",
     "coords": [
       {
-        "x": 1390.2284710017575,
-        "y": 98.18181818181817
+        "x": 1236.0,
+        "y": 87.3
       }
     ],
     "current_software": "chrome.exe -  - Google Chrome",
@@ -74,8 +74,8 @@
     "action": "Type: LEBRON JAMES",
     "coords": [
       {
-        "x": 1390.2284710017575,
-        "y": 98.18181818181817
+        "x": 1236.0,
+        "y": 87.3
       }
     ],
     "current_software": "chrome.exe -  - Google Chrome",
@@ -88,8 +88,8 @@
     "action": "Press ENTER",
     "coords": [
       {
-        "x": 1390.2284710017575,
-        "y": 98.18181818181817
+        "x": 1236.0,
+        "y": 87.3
       }
     ],
     "current_software": "chrome.exe -  - Google Chrome",
@@ -102,8 +102,8 @@
     "action": "LClick at",
     "coords": [
       {
-        "x": 1062.9173989455185,
-        "y": 319.85004686035614
+        "x": 945.0,
+        "y": 284.40000000000003
       }
     ],
     "current_software": "chrome.exe - lebron james_ - Google Chrome",
@@ -116,8 +116,8 @@
     "action": "ScrollDown at",
     "coords": [
       {
-        "x": 1392.4780316344466,
-        "y": 715.613870665417
+        "x": 1238.0,
+        "y": 636.3000000000001
       }
     ],
     "current_software": "chrome.exe - _ - Google Chrome",

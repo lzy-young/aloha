@@ -5,4 +5,5 @@ trace_dir: "./trace_data"
 # model settings
 planner_model: "ui-tars"
 actor_model: "ui-tars"
+planner_max_tokens: 8000
 os_name: "windows"  # "windows", "mac", "linux"

@@ -46,12 +46,19 @@ def prepare_response(loop_result: Dict) -> Dict:
 def initialize_agent_components(config, trace_dir, api_keys):
     """Initialize and return all agent components from config/env."""
     planner_model = config.get("planner_model", "gpt-4o")
+    default_planner_max_tokens = 1200 if str(planner_model).lower() in {"ui-tars", "local-cua", "local-ui-tars"} else 8000
+    planner_max_tokens = int(config.get("planner_max_tokens", default_planner_max_tokens))
     actor_model = config.get("actor_model", "oai-operator")
     os_name = config.get("os_name", "windows")
     
     return {
         "trajectory_manager": TrajectoryManager(base_path=trace_dir),
-        "planner": AlohaPlanner(model=planner_model, os_name=os_name, api_keys=api_keys),
+        "planner": AlohaPlanner(
+            model=planner_model,
+            os_name=os_name,
+            max_tokens=planner_max_tokens,
+            api_keys=api_keys,
+        ),
         "actor": AlohaActor(model=actor_model, os_name=os_name, api_keys=api_keys),
     }
 

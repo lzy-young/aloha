@@ -171,6 +171,62 @@ Overall Task: {overall_task}
 
 Respond with JSON only. If your first attempt is not valid JSON, immediately re-emit a corrected JSON."""
 
+    def _task_summary_prompt(self, traj: List[Dict[str, Any]], overall_task: str = "") -> str:
+        """Build a prompt that summarizes the whole trajectory into one task description."""
+        summarized_steps = []
+        for step in traj:
+            cap = step.get("caption", {}) or {}
+            summarized_steps.append({
+                "step_idx": step.get("step_idx"),
+                "action": cap.get("action", ""),
+                "expectation": cap.get("expectation", ""),
+            })
+
+        # Keep prompt size controlled for long traces while preserving task signal.
+        if len(summarized_steps) > 80:
+            summarized_steps = summarized_steps[:20] + summarized_steps[-60:]
+
+        traj_json = json.dumps(summarized_steps, ensure_ascii=False, indent=2)
+        return f"""You are a GUI task summarizer.
+Given the full trajectory steps below, infer the user's overall task goal.
+
+Optional user hint (may be empty and may be noisy): {overall_task}
+
+Trajectory steps:
+{traj_json}
+
+Output strictly in JSON:
+{{
+  "task_description": "One concise sentence describing the overall end goal."
+}}
+
+Rules:
+- Describe the whole task objective, not individual step details.
+- Keep it concise and specific.
+- Keep it high-level: do not include website/app/platform/brand names.
+- Omit exact dates/times, airport/station codes, and booking metadata unless absolutely required for core intent.
+- Do not include coordinates, timestamps, or file paths.
+- Return valid JSON only.
+"""
+
+    def _generate_task_description_from_trace(self, traj: List[Dict[str, Any]], overall_task: str = "") -> str:
+        """Generate task description once using the complete trajectory."""
+        if not traj:
+            return ""
+        prompt = self._task_summary_prompt(traj, overall_task=overall_task)
+        try:
+            if self.api_provider == "claude":
+                txt = self._call_claude(prompt, None, None)
+            else:
+                txt = self._call_openai(prompt, None, None)
+            data = self._extract_json(txt)
+            task_desc = self._val(data, "task_description", "Task_Description", "Task Description", default="")
+            if isinstance(task_desc, str):
+                return re.sub(r"\s+", " ", task_desc).strip()
+        except Exception:
+            return ""
+        return ""
+
     def _action_delta(self, act_str: str, action: Dict[str, Any], deltas_cfg: Dict[str, str], modifier_guide: str) -> str:
         a = (act_str or "").lower()
         key = None
@@ -270,6 +326,12 @@ Respond with JSON only. If your first attempt is not valid JSON, immediately re-
         by_ts = {float(it["timestamp"]): it for it in items if "timestamp" in it}
         items = self._coerce_release_to_click(items)
 
+        fallback_task_description = (overall_task or "").strip()
+        if not fallback_task_description:
+            # Fallback to a readable task text inferred from output filename.
+            fallback_task_description = os.path.splitext(os.path.basename(output_trace_path))[0]
+            fallback_task_description = fallback_task_description.replace("_trace", "").replace("_", " ").strip()
+
         traj, step_idx = [], 1
 
         for it in items:
@@ -337,8 +399,13 @@ Respond with JSON only. If your first attempt is not valid JSON, immediately re-
             step_idx += 1
             time.sleep(0.1)
 
+            trace_payload = {
+                "task_description": fallback_task_description,
+                "trajectory": traj,
+            }
+
             with open(output_trace_path, "w", encoding="utf-8") as f:
-                json.dump({"trajectory": traj}, f, ensure_ascii=False, indent=2)
+                json.dump(trace_payload, f, ensure_ascii=False, indent=2)
 
             try:
                 script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -347,10 +414,31 @@ Respond with JSON only. If your first attempt is not valid JSON, immediately re-
                 os.makedirs(trace_data_dir, exist_ok=True)
                 alt_path = os.path.join(trace_data_dir, os.path.basename(output_trace_path))
                 with open(alt_path, "w", encoding="utf-8") as f2:
-                    json.dump({"trajectory": traj}, f2, ensure_ascii=False, indent=2)
+                    json.dump(trace_payload, f2, ensure_ascii=False, indent=2)
                 print(f"Trace also saved to: {alt_path}")
             except Exception as e:
                 print(f"Warning: Failed to save copy to trace_data folder: {e}")          
+
+        final_task_description = self._generate_task_description_from_trace(traj, overall_task=overall_task)
+        trace_payload = {
+            "task_description": final_task_description or fallback_task_description,
+            "trajectory": traj,
+        }
+
+        with open(output_trace_path, "w", encoding="utf-8") as f:
+            json.dump(trace_payload, f, ensure_ascii=False, indent=2)
+
+        try:
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            grandparent_dir = os.path.dirname(script_dir)
+            trace_data_dir = os.path.join(grandparent_dir, "Aloha_Act", "trace_data")
+            os.makedirs(trace_data_dir, exist_ok=True)
+            alt_path = os.path.join(trace_data_dir, os.path.basename(output_trace_path))
+            with open(alt_path, "w", encoding="utf-8") as f2:
+                json.dump(trace_payload, f2, ensure_ascii=False, indent=2)
+            print(f"Final trace with summarized task_description saved to: {alt_path}")
+        except Exception as e:
+            print(f"Warning: Failed to save final summarized trace to trace_data folder: {e}")
 
 
 if __name__ == "__main__":
