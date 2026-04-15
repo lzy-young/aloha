@@ -7,6 +7,10 @@ DEFAULT_CONFIG = {
     "log_dir": "./logs",
     "llm_model": "gpt-5",
     "os_name": "windows",
+    "db_path": "./chromadb",
+    "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+    "top_k": 3,
+    "distance_threshold": 0.8,
 }
 
 def load_config(config_path: str | None = None) -> dict:

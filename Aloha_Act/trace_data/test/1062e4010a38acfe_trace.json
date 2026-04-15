@@ -1,120 +1,121 @@
 {
+  "task_description": "Find a men's bomber jacket, review its product media, and proceed to buy it immediately.",
   "trajectory": [
     {
       "step_idx": 1,
       "caption": {
-        "observation": "Cropped image shows The crop shows a semitransparent red X placed on a plain white area just beneath the colorful Google logo, not on any button, icon, text field, or suggestion item. In the full-screen view, Google Chrome is open to a new tab page in Chinese, with the Google homepage visible. The central search box is already active and its suggestions panel is open below it, but the X is not on the search box or any suggestion; it is on a blank region of the page canvas.",
-        "think": "The intended action is a left click on an empty page area to remove focus from the search field or dismiss the open autocomplete suggestions without activating any control.",
-        "action": "Click the blank white area of the page under the Google logo.",
-        "expectation": "The click should affect only the page background: the search suggestions panel will likely close and the search field may lose focus, with no dialog or new page opening."
+        "observation": "Cropped image shows The cropped view shows a semitransparent red X placed on an empty white area directly below the multicolored Google logo, not on any button, icon, text field border, or suggestion item. In the full-screen view, Google Chrome is open on the Google homepage. The central search panel is active with a blinking text cursor inside it, and a dropdown of search/history suggestions is visible below, including entries such as \"amazon - Google 搜索\", \"armason\", \"Uber Eats\", \"GitHub\", \"spotify\", \"google calendar\", \"booking\", and \"google map\". The click target is a blank region inside the white search suggestion panel.",
+        "think": "The user is clicking a blank area of the open Google search suggestions panel, likely to place focus there or dismiss/confirm the current search box state without selecting any specific suggestion.",
+        "action": "Click the blank white area inside the open search suggestions panel beneath the Google logo.",
+        "expectation": "The search box should remain focused or the suggestions panel may dismiss, with no specific suggestion selected and no navigation occurring immediately."
       }
     },
     {
       "step_idx": 2,
       "caption": {
-        "observation": "Cropped image shows The cropped view centers on Google's large rounded search box beneath the multicolor Google logo. Inside the search field, the text now reads \"Amazon\" with the text cursor at the end, and a dropdown of autocomplete suggestions is open below it, including a top line for \"amazon - Google 搜索\" and other suggestions such as \"Amazon\" and several lowercase amazon-related entries. In the full-screen view, Google Chrome is on a new tab page in Chinese, with the central Google search box active and the suggestions panel expanded under it.",
-        "think": "After dismissing the prior suggestions, the user is entering a search query for Amazon into the Google homepage search field. The typed text appears in the active search box and is being used to generate autocomplete suggestions.",
-        "action": "Type \"AMAZON\" into the active Google search box, appending it into the current text entry area so the query reads Amazon.",
-        "expectation": "The search field should contain the typed query and the autocomplete list should update to Amazon-related suggestions, while the cursor remains in the search box ready for submission or further editing."
+        "observation": "Cropped image shows The cropped view centers on the Google homepage search field, which is active and contains the text \"Amazon\" with the text cursor at the end, indicating typing into the main search box rather than selecting a suggestion. Directly below it, the autocomplete panel is open and shows suggestions including \"amazon - Google 搜索\", an Amazon result with the Amazon logo and Chinese subtitle, and other entries such as \"amazon 香港\", \"amazon 深圳\", \"amazon us\", \"amazon prime\", \"amazon shopping\", and \"amazon mexico\". In the full-screen view, Google Chrome is open to a new tab on google.com in Chinese, with the large multicolored Google logo above the centered search box and the suggestions dropdown expanded beneath it.",
+        "think": "The user is entering the search term AMAZON into Google's main search field, likely to search for Amazon. The typed text appears to be replacing the previously empty query area rather than choosing one of the suggestions.",
+        "action": "Type \"AMAZON\" into the Google search box.",
+        "expectation": "The search field should display AMAZON, and the autocomplete suggestions should update to match that query while focus remains in the search box."
       }
     },
     {
       "step_idx": 3,
       "caption": {
-        "observation": "Cropped image shows The cropped view shows a semitransparent red X over a blank white area just below the large multicolor Google logo and above the rounded search suggestions panel. In the full-screen view, Google Chrome is open to the Google homepage in Chinese. The central rounded Google search box contains the text \"Amazon,\" and an autocomplete dropdown is open beneath it with suggestions such as \"Amazon,\" \"Amazon - Google 搜索,\" and other amazon-related entries.",
-        "think": "The query has already been entered, and the next intended step is to submit that search rather than click a suggestion or dismiss the menu. Because the raw action says Press ENTER, the user wants to execute the current Google search for Amazon.",
-        "action": "Press Enter to submit the current Google search for \"Amazon.\"",
-        "expectation": "Google should navigate from the homepage to the search results page for Amazon, and the autocomplete dropdown should disappear."
+        "observation": "Cropped image shows The cropped view shows the Google homepage search area with the query text \"Amazon\" already entered in the rounded search box. A semitransparent red X is visible over the middle of the autocomplete dropdown panel, but the raw action is a keyboard action rather than a click. In the full-screen view, Google Chrome is open on Google in Chinese, with the multicolored Google logo centered above the search field and a suggestion list expanded below it. The top suggestion shows the Amazon logo and the text \"Amazon\" with the Chinese subtitle \"亚马逊—公司\", followed by entries such as \"Amazon - Google 搜索\", \"amazon 香港\", \"amazon 深圳\", \"amazon us\", and others.",
+        "think": "The user has finished entering the search term and wants to submit the search from the active Google search box using the keyboard, not select a specific suggestion with the mouse.",
+        "action": "Press ENTER to submit the Google search for \"Amazon\".",
+        "expectation": "Google should load the search results page for Amazon, replacing the autocomplete dropdown with search results."
       }
     },
     {
       "step_idx": 4,
       "caption": {
-        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered on the first blue search-result title link, which reads \"Amazon.com Official Site | Shop Online Today with Amazon.\" Above it are the small Amazon favicon, the label \"Amazon.com,\" the URL line, and a vertical three-dot menu icon. In the full-screen view, Google Chrome is displaying Google search results for \"amazon\" in Chinese, with this sponsored Amazon result at the top of the left results column and an Amazon information panel on the right.",
-        "think": "The user likely wants to open Amazon by selecting the top sponsored result that leads directly to the official Amazon website.",
-        "action": "Click the blue link titled \"Amazon.com Official Site | Shop Online Today with Amazon.\"",
-        "expectation": "The browser should navigate away from the Google results page and load the Amazon website page for that result."
+        "observation": "Cropped image shows The cropped view shows a Google search result card for Amazon.com. A semitransparent red X is centered directly on the blue hyperlink text reading \"Amazon.com Official Site | Shop Online Today with Amazon,\" which is the main clickable result title beneath the small Amazon icon, the label \"Amazon.com,\" and the URL \"https://www.amazon.com.\" In the full-screen view, Google Chrome is displaying Google search results for \"amazon\" in Chinese. The Amazon sponsored result appears in the left results column, and an Amazon information panel with images and a blue website button is visible on the right.",
+        "think": "The user wants to open the main Amazon website from the Google results by selecting the primary Amazon.com search result link.",
+        "action": "Click the blue result title link \"Amazon.com Official Site | Shop Online Today with Amazon.\"",
+        "expectation": "The Amazon website should open, likely navigating the current Chrome tab from the Google results page to Amazon.com."
       }
     },
     {
       "step_idx": 5,
       "caption": {
-        "observation": "Cropped image shows The cropped image shows a semitransparent red X centered inside the large Amazon search field in the top header, on the blank white input area just below the browser address bar. This is a UI control, specifically the website's search text box, not a product tile or blank page area. In the full-screen view, Google Chrome is open on Amazon's homepage. The Amazon header is visible with the logo, delivery location, category dropdown labeled \"All,\" the long search bar, account and cart links, and a purple promotional banner below. A small Google Translate pop-up is floating near the top right, and a shipping notice pop-up appears under the header on the left.",
-        "think": "The user has reached Amazon and now likely wants to place the cursor into Amazon's search box so they can enter a product query. Clicking this field should activate it for text input.",
-        "action": "Click inside the Amazon search box.",
-        "expectation": "The search field should become active and place a text cursor in the box, ready for typing a search term."
+        "observation": "Cropped image shows The cropped view shows the long Amazon search field in the top header. A semitransparent red X is centered on the empty white interior of the search box, beneath the placeholder text \"Search Amazon,\" indicating the target is the search input area itself rather than a button or menu. In the full-screen view, Google Chrome is open to the Amazon homepage. The Amazon header is visible with the logo on the left, a category dropdown labeled \"All,\" the search bar across the top, account and orders links on the right, and the main homepage content below with promotional tiles. A small Google Translate language popup is also visible near the upper-right area, but the X is not on it.",
+        "think": "The user likely wants to place the text cursor into Amazon's main search field so they can begin entering a product search. This is a top-area UI control, and clicking it should activate the input field.",
+        "action": "Click the Amazon search box.",
+        "expectation": "The search field should gain focus and show a text cursor, entering text-edit mode so the user can type a search query."
       }
     },
     {
       "step_idx": 6,
       "caption": {
-        "observation": "Cropped image shows The cropped view shows Amazon's long white search input field in the dark header, with the category dropdown set to \"All\" on the left and an orange search button with a magnifying-glass icon on the right. The text currently visible in the field is \"jacket,\" and an autocomplete panel is open below with suggestions such as \"jackets for women,\" \"jackets,\" \"jackets for women trendy,\" \"jackets for women casual,\" \"jacket hanger,\" and \"jacket rack.\" In the full-screen view, Google Chrome is open on Amazon's homepage, with a shipping notice pop-up near the upper left saying items are being shown for Hong Kong and offering \"Dismiss\" and \"Change Address\" buttons. The page background shows Amazon promotional tiles and category cards behind the open search suggestions.",
-        "think": "The user is refining the Amazon search query from the currently entered singular term to the plural product category requested in the action. They want to type into the already active search field rather than select one of the suggestions.",
-        "action": "Type \"JACKETS\" into the Amazon search box, replacing the existing \"jacket\" text.",
-        "expectation": "The search field should update to show \"JACKETS,\" and the autocomplete suggestions beneath it should refresh to match the new query."
+        "observation": "Cropped image shows The cropped view shows Amazon’s main search field in the top header with the category dropdown set to \"All.\" The text currently visible in the search box is \"jacket,\" indicating the search field is active and text entry is happening in that field rather than on a button. A white autocomplete panel is expanded underneath with suggestions such as \"jackets for women,\" \"jackets,\" \"jackets for women trendy,\" \"jackets for women casual,\" \"jacket hanger,\" and \"jacket rack.\" In the full-screen view, Google Chrome is open on the Amazon homepage. The Amazon logo is at the top left, the magnifying-glass search button is at the right end of the search bar, and the page below is dimmed behind the dropdown. A shipping notice popup near the upper left says items are being shown for Hong Kong and includes \"Dismiss\" and \"Change Address\" buttons.",
+        "think": "The user is continuing to enter a product query into Amazon’s search bar. Based on the raw action, they intend to type JACKETS into the already focused search field, refining or extending the current text toward a jackets search rather than clicking a suggestion yet.",
+        "action": "Type \"JACKETS\" into the Amazon search box, appending to the existing text in the active field.",
+        "expectation": "The search text in the Amazon search bar should update to include the typed word, and the autocomplete suggestions below should refresh to match the new jackets-related query."
       }
     },
     {
       "step_idx": 7,
       "caption": {
-        "observation": "Cropped image shows The cropped view shows the top portion of Amazon’s page with the white search box area active; a semitransparent red X is visible over the search field area, but the stated action is a keyboard action. In the full-screen view, Google Chrome is open on Amazon.com. The Amazon header is visible with the category dropdown set to \"All,\" the search box containing the text \"jackets,\" and an orange search button with a magnifying-glass icon on the right. An autocomplete suggestion panel is open below the search field with entries such as \"jackets for women,\" \"jackets,\" and other related suggestions. A shipping notice pop-up about items shipping to Hong Kong is displayed below the header.",
-        "think": "The user has finished entering the search term and wants to submit the Amazon search directly from the keyboard rather than clicking a suggestion or the search button.",
-        "action": "Press Enter to search for \"jackets.\"",
-        "expectation": "Amazon should load the search results page for jackets, replacing the autocomplete list with product results related to the query."
+        "observation": "Cropped image shows The cropped view shows the top portion of the Amazon page with the search area active; a semitransparent red X is visible over the page, but the raw action is a keyboard action. In the full-screen view, Google Chrome is open on Amazon.com. The Amazon search bar at the top contains the text \"jackets,\" and a white autocomplete dropdown is expanded below with suggestions including \"jackets for women,\" \"jackets,\" \"jackets for women trendy,\" \"jackets for women casual,\" \"jacket hanger,\" and \"jacket rack.\" A shipping popup about showing items that ship to Hong Kong is also visible, but the focused task is clearly the active search field.",
+        "think": "The user has already entered a search term and now wants to submit it rather than click a suggestion. Pressing Enter should run the Amazon search for the typed query.",
+        "action": "Press Enter to submit the search for \"jackets.\"",
+        "expectation": "Amazon should load the search results page for jackets, and the autocomplete suggestions should disappear."
       }
     },
     {
       "step_idx": 8,
       "caption": {
-        "observation": "Cropped image shows The cropped image shows a product photo tile with a black zip-front bomber jacket on a white background, marked with a small orange \"Best Seller\" label near the top left. A semitransparent red X is placed on the left sleeve area of the jacket image, indicating the click target is the product image itself. In the full-screen Amazon search results page for \"jackets,\" this black bomber jacket appears in the third product card, titled \"TACVASEN Men's Bomber Jacket Lightweight Casual Spring Fall Windbreaker Zip Up Coat with Pocket.\" A shipping pop-up is visible near the top, but the target is clearly the product object in the results grid, not a toolbar or blank area.",
-        "think": "The user likely wants to open the selected jacket's product details from the search results by clicking its image tile.",
-        "action": "Click the black bomber jacket product image in the TACVASEN Men's Bomber Jacket listing.",
-        "expectation": "The jacket listing should be selected and Amazon should open the product detail page for that item, likely in the current tab."
+        "observation": "Cropped image shows The cropped view shows a product image of a black bomber-style jacket with a semitransparent red X placed on the left sleeve/chest area of the jacket photo. This is an object on the page, not a toolbar or blank area. In the full-screen view, Google Chrome is displaying Amazon search results for \"jackets.\" The clicked item is the third product card in the results row, labeled with a small orange \"Best Seller\" tag and titled \"TACVASEN Men's Bomber Jacket Lightweight Casual Spring Fall Windbreaker Zip Up Coat with Pocket.\"",
+        "think": "The user likely wants to open this specific jacket's product page from the Amazon search results by clicking its product image.",
+        "action": "Click the black jacket product image for \"TACVASEN Men's Bomber Jacket Lightweight Casual Spring Fall Windbreaker Zip Up Coat with Pocket.\"",
+        "expectation": "The selected product should open, typically loading the Amazon product detail page for that jacket."
       }
     },
     {
       "step_idx": 9,
       "caption": {
-        "observation": "Cropped image shows The cropped view shows the full Amazon product page with no red X, consistent with a scroll action. A large product image of a black bomber jacket is on the left with thumbnail images beside it; the center shows the product title \"TACVASEN Men's Bomber Jacket Lightweight Casual Spring Fall Windbreaker Zip Up Coat with Pocket,\" rating stars, a \"#1 Best Seller\" badge, price details, color swatches, and size options near the lower part of the visible page. On the right is the purchase panel with price, delivery information, quantity dropdown, yellow \"Add to cart\" button, and orange \"Buy Now\" button. In the full-screen context, Chrome is open on Amazon, the page is partway down the product details, and a shipping notice pop-up near the top says items are being shown for Hong Kong with \"Dismiss\" and \"Change Address\" buttons. The action is a scroll upward on the page itself.",
-        "think": "The user likely wants to move upward on the Amazon product page, probably to reach content above the currently visible section such as the top of the listing or earlier product details.",
-        "action": "Scroll up on the Amazon product page.",
-        "expectation": "The page should move upward, revealing content located higher on the product listing while keeping the browser and Amazon header in place."
+        "observation": "Cropped image shows The cropped view shows the Amazon product page itself without any semitransparent red X, consistent with a scroll action rather than a click. Visible content includes a large black bomber jacket product image on the left, the product title \"TACVASEN Men's Bomber Jacket Lightweight Casual Spring Fall Windbreaker Zip Up Coat with Pocket\" in the center, color swatches and size buttons below, and the purchase panel on the right with price, quantity dropdown, and yellow \"Add to cart\" plus orange \"Buy Now\" buttons. In the full-screen view, Google Chrome is displaying this Amazon product detail page, and the page appears positioned around the middle-upper product details area. A small shipping popup about showing items that ship to Hong Kong is still open near the upper left. The action is a scroll up on the main webpage, so the page content is intended to move upward toward earlier content near the top of the product listing.",
+        "think": "The user is likely adjusting the Amazon product page upward to revisit content nearer the top of the product page, such as the main image area, title, ratings, or header details, rather than interacting with any specific control.",
+        "action": "Scroll up on the main Amazon product page.",
+        "expectation": "The webpage should move upward, revealing slightly earlier content higher on the product page while the product page remains open in Chrome."
       }
     },
     {
       "step_idx": 10,
       "caption": {
-        "observation": "Cropped image shows The cropped image shows a small square thumbnail in the left-side vertical image strip, outlined in blue, with a semitransparent red X centered on it. The thumbnail appears to be a light gray or white circular close-up/detail image rather than a jacket silhouette, so the target is an object on the page canvas: a product media thumbnail. In the full-screen Amazon product page, the main media area currently shows a large video-style image reading \"BOMBER JACKET,\" while the center column shows the TACVASEN men's bomber jacket title and color options, and the right column shows the purchase panel. The click target is the bottom thumbnail in the left gallery, not a toolbar or blank area.",
-        "think": "The user likely wants to switch the main product media from the currently displayed video/image to this specific thumbnail image to inspect another view or detail of the jacket.",
-        "action": "Click the bottom thumbnail in the left-side product image gallery, the small square image currently under the red X.",
-        "expectation": "That thumbnail should become selected, and the main product media should update to show the corresponding product image/detail view."
+        "observation": "Cropped image shows The cropped image shows a vertical strip of small product thumbnails on the Amazon product page. A semitransparent red X is centered on the bottom thumbnail, which has a blue selection border and appears to show a lifestyle image with a person wearing the jacket. In the full-screen view, Google Chrome is open on the Amazon product page for \"TACVASEN Men's Bomber Jacket Lightweight Casual Spring Fall Windbreaker Zip Up Coat with Pocket.\" The left side contains the main product media area and thumbnail column, the center shows the title, ratings, price, and color options, and the right side shows the purchase panel. A shipping popup for Hong Kong is still visible near the upper left. The click target is an object on the page: a product image thumbnail in the media gallery.",
+        "think": "The user likely wants to switch the main product display to this specific thumbnail image to inspect a different product photo or media item.",
+        "action": "Click the bottom image thumbnail in the left-side product gallery, the one showing a person wearing the jacket and outlined in blue.",
+        "expectation": "The main product media area should update to show the selected image, and the thumbnail should remain or become the active selected item."
       }
     },
     {
       "step_idx": 11,
       "caption": {
-        "observation": "Cropped image shows The cropped image shows a product media image featuring a man wearing a maroon bomber jacket, with large black text reading \"BOMBER JACKET\" across the image and a circular play button overlay in the center. The semitransparent red X is centered on that play button, so the target is the video play control on the main product media. In the full-screen Amazon product page, this main media panel is on the left beside a vertical strip of product thumbnails, while the center shows the TACVASEN men's bomber jacket title, ratings, color choices, and size options, and the right side shows price and purchase controls. This is an object on the page canvas, specifically an embedded media control, not a browser toolbar item or blank area.",
-        "think": "The user likely wants to play the product video from the main media area to see the jacket in motion or get a better overview of the item.",
-        "action": "Click the circular play button in the center of the main product image/video preview showing the man in the bomber jacket.",
-        "expectation": "The product video should start playing in the main media area, replacing the static preview with video playback controls or motion."
+        "observation": "Cropped image shows The cropped image shows the Amazon main product media area with a lifestyle image: a person wearing a maroon bomber jacket standing outdoors, overlaid with large black-and-white text reading \"BOMBER JACKET.\" A semitransparent red X is centered on the circular play button in the middle of this image, indicating the target is the video play control on the product media object. In the full-screen view, Google Chrome is open to the Amazon product page for \"TACVASEN Men's Bomber Jacket Lightweight Casual Spring Fall Windbreaker Zip Up Coat with Pocket.\" A vertical strip of thumbnails appears to the left, the product title and color options are in the center, the purchase panel is on the right, and a shipping popup for Hong Kong remains visible near the upper left. This is an object on the page, not a browser toolbar control or blank region.",
+        "think": "The user likely wants to play the product video from the main media gallery to inspect how the jacket looks when worn. Clicking the centered play button should activate the selected media rather than changing browser state.",
+        "action": "Click the circular play button centered on the main product image/video preview showing the model in the bomber jacket.",
+        "expectation": "The product video should start playing or open in Amazon's media viewer, with the selected media entering playback mode."
       }
     },
     {
       "step_idx": 12,
       "caption": {
-        "observation": "Cropped image shows The cropped image shows the full Amazon product page with no semitransparent red X, which matches a scroll action rather than a click. The page is focused on the TACVASEN men's bomber jacket listing: a vertical strip of product thumbnails is on the left, the center shows the product title, star rating, price, color swatches, and size chips with Large selected, and the right side shows the purchase panel with price, quantity dropdown, yellow Add to cart button, and orange Buy Now button. A shipping notice pop-up near the top says items shown can ship to Hong Kong and includes Dismiss and Change Address buttons. In the full-screen view, Chrome is displaying the Amazon page and the page scrollbar indicates the page can be moved further downward.",
-        "think": "The user likely wants to continue moving down the product listing to see content below the currently visible color and size selection area, such as more purchase details or lower product sections.",
-        "action": "Scroll down on the Amazon product page.",
-        "expectation": "The page should move downward, bringing lower parts of the product listing into view while the browser window remains unchanged."
+        "observation": "Cropped image shows The cropped view shows the full Amazon product page with no semitransparent red X, consistent with a scroll action. Visible content includes the product title \"TACVASEN Men's Bomber Jacket Lightweight Casual Spring Fall Windbreaker Zip Up Coat with Pocket,\" a large mostly blank main media area on the left with a vertical strip of jacket thumbnails, color swatches for multiple jacket colors in the center, size options near the bottom with \"Large\" selected, and the purchase panel on the right with price, quantity, yellow \"Add to cart,\" and orange \"Buy Now\" buttons. A shipping popup about items shipping to Hong Kong remains open near the upper left. The full-screen context confirms this is the main webpage in Google Chrome, and the scrollable region is the product page itself rather than a separate panel or media viewer.",
+        "think": "The user likely wants to continue moving down the Amazon product page after checking the media, to see lower sections such as additional purchase options, product details, descriptions, or reviews.",
+        "action": "Scroll down on the main Amazon product page.",
+        "expectation": "The page should move downward, bringing content below the current product options and purchase area further into view while remaining on the same Amazon listing."
       }
     },
     {
       "step_idx": 13,
       "caption": {
-        "observation": "Cropped image shows The cropped image shows the right-side purchase panel on the Amazon product page, with a yellow rounded \"Add to cart\" button above an orange rounded \"Buy Now\" button. The semitransparent red X is centered on the orange \"Buy Now\" button, so the target is that purchase control. In the full-screen view, Chrome is open to the TACVASEN men's bomber jacket product listing; the product video and image thumbnails are on the left, the title, price, color swatches, and size options are in the center, and the buying panel with price, quantity dropdown, stock status, and the orange \"Buy Now\" button is on the right. This is a UI control in the page content, not a blank area or toolbar item.",
-        "think": "The user likely wants to begin the immediate purchase flow for the currently selected jacket configuration instead of adding it to the cart.",
-        "action": "Click the orange \"Buy Now\" button.",
-        "expectation": "Amazon should proceed to the checkout or sign-in/purchase flow for this item, moving away from the product page or opening the next purchase step."
+        "observation": "Cropped image shows The cropped view shows the right-side Amazon purchase panel. A semitransparent red X is centered on the orange rounded rectangular button labeled \"Buy Now,\" directly below the yellow \"Add to cart\" button and beneath the quantity dropdown. In the full-screen context, this is the Amazon product page in Google Chrome for the TACVASEN men's bomber jacket, with product images and details in the center, the purchase box on the right, and a shipping popup still visible near the upper left. The target is an object on the page, specifically a purchase button rather than a browser control or blank area.",
+        "think": "The user likely wants to proceed directly to Amazon's immediate purchase flow for this jacket instead of adding it to the cart first.",
+        "action": "Click the orange \"Buy Now\" button in the right-side purchase panel.",
+        "expectation": "Amazon should open the next purchase step, typically taking the user to sign-in or checkout flow for immediate purchase."
       }
     }
   ]

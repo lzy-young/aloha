@@ -9,7 +9,7 @@ from typing import Dict
 from ui_aloha.act.gui_agent.actor.ui_aloha_actor import AlohaActor
 from ui_aloha.act.gui_agent.planner.ui_aloha_planner import AlohaPlanner
 from ui_aloha.act.gui_agent.planner.trajectory_manager import TrajectoryManager
-
+from ui_aloha.act.gui_agent.vector_db.experience_table import ExperienceTable
 
 def validate_request(data: Dict) -> bool:
     """Minimal validation for incoming request data.
@@ -46,13 +46,16 @@ def prepare_response(loop_result: Dict) -> Dict:
 def initialize_agent_components(config, trace_dir, api_keys):
     """Initialize and return all agent components from config/env."""
     planner_model = config.get("planner_model", "gpt-4o")
+    embedding_model = config.get("embedding_model", "Qwen/Qwen3-Embedding-0.6B")
+    top_k = int(config.get("top_k", 3))
+    distance_threshold = float(config.get("distance_threshold", 0.8))
     default_planner_max_tokens = 1200 if str(planner_model).lower() in {"ui-tars", "local-cua", "local-ui-tars"} else 8000
     planner_max_tokens = int(config.get("planner_max_tokens", default_planner_max_tokens))
     actor_model = config.get("actor_model", "oai-operator")
     os_name = config.get("os_name", "windows")
     
     return {
-        "trajectory_manager": TrajectoryManager(base_path=trace_dir),
+        "experience_table": ExperienceTable(TrajectoryManager(base_path=trace_dir),embed_model=embedding_model,top_k=top_k,distance_threshold=distance_threshold),
         "planner": AlohaPlanner(
             model=planner_model,
             os_name=os_name,
