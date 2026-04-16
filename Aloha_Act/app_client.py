@@ -7,7 +7,7 @@ import platform
 import os
 import logging
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template_string, redirect, url_for
 
 from ui_aloha.execute.executor.aloha_executor import AlohaExecutor
 from ui_aloha.execute.sampling_loop import simple_sampling_loop
@@ -33,6 +33,53 @@ shared_state: SharedState | None = None
 app = Flask(__name__)
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 log = logging.getLogger(__name__)
+
+INDEX_HTML = """
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Aloha Client</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 24px; }
+            label { display: block; margin: 12px 0 6px; }
+            input, textarea { width: 100%; max-width: 720px; }
+            textarea { height: 120px; }
+            .row { margin: 8px 0; }
+            .status { margin-top: 16px; padding: 10px; background: #f5f5f5; }
+        </style>
+    </head>
+    <body>
+        <h2>Aloha Client</h2>
+        <form method="post" action="/submit">
+            <label>Task</label>
+            <textarea name="task" placeholder="Describe the task"></textarea>
+
+            <label>Trace ID</label>
+            <input name="trace_id" value="{{ trace_id }}" />
+
+            <label>Server URL</label>
+            <input name="server_url" value="{{ server_url }}" />
+
+            <label>Selected Screen</label>
+            <input name="selected_screen" value="{{ selected_screen }}" />
+
+            <label>Max Steps</label>
+            <input name="max_steps" value="{{ max_steps }}" />
+
+            <div class="row">
+                <button type="submit">Run Task</button>
+            </div>
+        </form>
+
+        <div class="status">
+            <div><strong>Status:</strong> {{ status }}</div>
+            <div><strong>Current Task:</strong> {{ task }}</div>
+        </div>
+    </body>
+</html>
+"""
 
 
 def process_input():
@@ -79,6 +126,48 @@ def process_input():
         logging.info("process_input thread finished.")
 
 
+def start_task(payload: dict[str, Any]):
+    global shared_state
+    assert shared_state is not None
+    if shared_state.is_processing:
+        return False, "A task is already running"
+
+    shared_state.task = payload.get("task", shared_state.task)
+    shared_state.selected_screen = int(payload.get("selected_screen", shared_state.selected_screen))
+    shared_state.trace_id = payload.get("trace_id", shared_state.trace_id)
+    shared_state.server_url = payload.get("server_url", shared_state.server_url)
+    shared_state.max_steps = int(payload.get("max_steps", shared_state.max_steps))
+
+    shared_state.stop_event.clear()
+    shared_state.processing_thread = threading.Thread(target=process_input, daemon=True)
+    shared_state.processing_thread.start()
+    return True, "Task started"
+
+
+@app.route("/", methods=["GET"])
+def index():
+    assert shared_state is not None
+    status = "running" if shared_state.is_processing else "idle"
+    return render_template_string(
+        INDEX_HTML,
+        status=status,
+        task=shared_state.task,
+        trace_id=shared_state.trace_id,
+        server_url=shared_state.server_url,
+        selected_screen=shared_state.selected_screen,
+        max_steps=shared_state.max_steps,
+    )
+
+
+@app.route("/submit", methods=["POST"])
+def submit():
+    data = dict(request.form or {})
+    ok, msg = start_task(data)
+    if not ok:
+        return jsonify({"status": "error", "message": msg}), 409
+    return redirect(url_for("index"))
+
+
 @app.route("/run_task", methods=["POST"])
 def run_task():
     """Start a background task that chats with the server and executes actions locally."""
@@ -88,22 +177,10 @@ def run_task():
     if missing:
         return jsonify({"status": "error", "message": f"Missing required field(s): {', '.join(missing)}"}), 400
 
-    assert shared_state is not None
-    if shared_state.is_processing:
-        return jsonify({"status": "error", "message": "A task is already running"}), 409
-
-    # Update runtime parameters if provided
-    shared_state.task = data.get("task", shared_state.task)
-    shared_state.selected_screen = data.get("selected_screen", shared_state.selected_screen)
-    shared_state.trace_id = data.get("trace_id", shared_state.trace_id)
-    shared_state.server_url = data.get("server_url", shared_state.server_url)
-    shared_state.max_steps = data.get("max_steps", shared_state.max_steps)
-
-    shared_state.stop_event.clear()
-    shared_state.processing_thread = threading.Thread(target=process_input, daemon=True)
-    shared_state.processing_thread.start()
-
-    return jsonify({"status": "success", "message": "Task started", "task": shared_state.task})
+    ok, msg = start_task(data)
+    if not ok:
+        return jsonify({"status": "error", "message": msg}), 409
+    return jsonify({"status": "success", "message": msg, "task": shared_state.task})
 
 
 @app.route("/stop", methods=["POST"])
@@ -132,11 +209,17 @@ def main():
         help="Action server endpoint",
     )
     parser.add_argument("--max_steps", type=int, default=50)
+    parser.add_argument("--auto_run", action="store_true", help="Start task processing on client startup")
 
     args = parser.parse_args()
 
     shared_state = SharedState(args)
     logging.info("Shared state initialized.")
+
+    if args.auto_run:
+        shared_state.stop_event.clear()
+        shared_state.processing_thread = threading.Thread(target=process_input, daemon=True)
+        shared_state.processing_thread.start()
 
     port = 7888
     host = "0.0.0.0"
