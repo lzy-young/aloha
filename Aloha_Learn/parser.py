@@ -105,7 +105,6 @@ def run_pipeline(project_name: str) -> Path:
         openai_model="gpt-4o",
         claude_model="claude-sonnet-4-20250514",
         api_keys_path="config/api_keys.json",
-        embed_model=None,
     )
     sg.generate_skill(
         trace_json_path=str(out_trace),

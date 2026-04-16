@@ -1,67 +1,67 @@
 {
-  "task_description": "Find a nearby hotel for a short stay near the Tea Ware Museum, narrow results by budget, and open the Imperial Hotel listing.",
+  "task_description": "Find a nearby hotel for a selected stay period within a lower price range and open the details for the chosen hotel.",
   "trajectory": [
     {
       "step_idx": 1,
       "caption": {
-        "observation": "Cropped image shows In the zoomed-in crop, the semitransparent red X is centered on the middle round action button labeled “附近,” which has a location-pin style icon inside a light blue circle. It is one of the place action controls beneath the tabs in the Google Maps place panel. In the full-screen view, Google Chrome is open to Google Maps showing the place “茶具文物馆,” with the left information panel visible and the map on the right. The X is on a UI control in the place action row, between “保存” and “发送到手机.”",
-        "think": "The user likely wants to use the Nearby feature for this museum location, probably to explore places near the selected site.",
-        "action": "Click the “附近” nearby button in the place action row.",
-        "expectation": "Google Maps should activate the nearby search for this place, updating the panel or search results to show places near 茶具文物馆."
+        "observation": "Cropped image shows The zoomed-in crop shows the row of circular action buttons under the tab labeled 评价. The semitransparent red X is centered on the middle light-blue circular button with a map-pin icon and the label 附近, between 保存 on the left and 发送到手机 on the right. In the full-screen view, Google Maps is open to 茶具文物馆, with the place details panel on the left and the map with a red location pin on the right.",
+        "subtask": "open nearby places",
+        "action": "Click the 附近 button with the map-pin icon in the place action row.",
+        "expectation": "Google Maps should switch into a nearby search mode for this location, updating the left panel and/or map with nearby place options."
       }
     },
     {
       "step_idx": 2,
       "caption": {
-        "observation": "Cropped image shows The zoomed-in crop shows a Google Maps nearby-results dropdown list beneath the search bar. The semitransparent red X is centered on the second list item labeled “酒店,” with the smaller subtitle “附近的” underneath. The item has a black bed icon on its left, identifying it as the Hotels category. In the full-screen view, Chrome is open to Google Maps for “茶具文物馆,” with the left place-information panel still visible and a small nearby category suggestion list expanded near the top-left over the map. This is a UI control in the search suggestion/category list, not a map object.",
-        "think": "After opening Nearby for the museum, the user likely wants to search for hotels near this location by selecting the Hotels category from the nearby suggestions.",
-        "action": "Click the “酒店” item with the bed icon in the nearby suggestions list.",
-        "expectation": "Google Maps should select that category and update the nearby search to show hotels near 茶具文物馆, refreshing the list and/or map markers."
+        "observation": "Cropped image shows The cropped image shows a dropdown-style list of nearby categories under the search bar, and the semitransparent red X is centered on the middle list item labeled 酒店, with the smaller text 附近的 beneath it. The item has a bed icon on the left, indicating hotels. In the full-screen view, Google Maps is open for 茶具文物馆, with the place details panel on the left, the nearby category list expanded near the top-left, and the map on the right showing the museum area.",
+        "subtask": "search for hotels",
+        "action": "Click the 酒店 nearby category item with the bed icon in the suggestion list.",
+        "expectation": "Google Maps should select the hotels nearby category, updating the left panel and map to show nearby hotel results."
       }
     },
     {
       "step_idx": 3,
       "caption": {
-        "observation": "Cropped image shows The zoomed-in crop shows the hotel search filters area in Google Maps. A semitransparent red X is centered on the left date field displaying “4月24日周五,” immediately to the right of a small calendar icon and to the left of the second date field “4月25日周六.” This target is a UI control in the top filter bar, specifically the check-in date selector, not a map object. In the full-screen view, Chrome is open to Google Maps with the query “酒店,” a left results panel listing hotels and a large map on the right covered with hotel price markers around Hong Kong.",
-        "think": "After selecting hotels nearby, the user likely wants to adjust the stay dates, starting with the check-in date, to refine hotel availability and pricing.",
-        "action": "Click the left date field labeled “4月24日周五” next to the calendar icon.",
-        "expectation": "The check-in date selector should become active, likely opening a date-picker calendar or highlighting the field for date selection."
+        "observation": "Cropped image shows The cropped image shows the hotel search filters area in Google Maps. A semitransparent red X is centered on the left date field displaying 4月24日周五, immediately to the right of a small calendar icon and before the up/down chevrons for the date selector. This is a UI control in the top filter panel. In the full-screen view, Google Maps search results for 酒店 are open, with the left sidebar showing hotel listings and the right side showing a map filled with hotel price markers around Hong Kong.",
+        "subtask": "configure travel dates",
+        "action": "Click the left check-in date field showing 4月24日周五 in the date filter bar.",
+        "expectation": "The check-in date selector should become active, likely opening a calendar or date-picker so the date can be changed."
       }
     },
     {
       "step_idx": 4,
       "caption": {
-        "observation": "Cropped image shows The zoomed-in crop shows an open date-picker calendar. A semitransparent red X is centered on the day number “27” in the calendar grid, indicating a clickable date cell within the popup calendar. The surrounding dates include “20, 21, 22, 23” above and “28, 29, 30” to the right, confirming it is a specific day button rather than blank space. In the full-screen view, Google Chrome is open to Google Maps hotel results in Hong Kong. The left panel shows the hotel search filters with the check-in and check-out date fields, and the calendar popup is expanded under the date field. This target is a UI control in the date-picker popup.",
-        "think": "The user has opened the hotel date selector and is now choosing a specific check-in date, likely changing the stay from the previously shown date to the 27th to update hotel availability and prices.",
-        "action": "Click the date cell labeled “27” in the calendar popup.",
-        "expectation": "The date “27” should become selected as the active date, and the date field should update immediately, with the calendar either remaining open for the next date selection or advancing to the next step in the date range selection."
+        "observation": "Cropped image shows The cropped image shows an open date-picker calendar. A semitransparent red X is centered on the day number 27 in the calendar grid, beneath the month header for 2026年4月. Nearby dates 24 and 25 are highlighted as currently selected, indicating this is a clickable date cell inside the calendar popup. In the full-screen view, Google Maps is open in Chrome with hotel search results for Hong Kong on the left and a hotel-price map on the right; the date filters are at the top-left, and the calendar dropdown is expanded from the date field.",
+        "subtask": "configure travel dates",
+        "action": "Click the date cell labeled 27 in the open calendar popup.",
+        "expectation": "The clicked date should become selected as part of the travel date range, and the date picker may update the highlighted range or close if the selection is complete."
       }
     },
     {
       "step_idx": 5,
       "caption": {
-        "observation": "Cropped image shows The zoomed-in crop shows an open Google Maps date-picker calendar for “2026年4月.” A semitransparent red X is centered on the date cell labeled “28,” immediately to the right of the already selected teal-filled “27” date. This indicates a click on a specific calendar day button, which is a UI control rather than the map itself. In the full-screen view, Chrome is displaying Google Maps hotel results in Hong Kong, with the left search/results panel visible and the calendar popup expanded beneath the stay date fields.",
-        "think": "The user has already chosen the 27th and is now selecting the next day, likely setting the check-out date to April 28 to define a one-night hotel stay and update results accordingly.",
-        "action": "Click the date cell labeled “28” in the calendar popup.",
-        "expectation": "The 28th should become selected as the second date in the range, the stay dates should update to April 27–28, and the calendar may close while the hotel results refresh for the new date range."
+        "observation": "Cropped image shows The cropped image shows an open date-picker calendar for 2026年4月, and the semitransparent red X is centered on the date cell labeled 28, immediately to the right of the already highlighted 27. This is a clickable date cell inside the calendar popup. In the full-screen view, Google Maps is open in Chrome with Hong Kong hotel results in the left sidebar and hotel price markers on the map; the date filters are expanded at the top-left with the calendar dropdown still open.",
+        "subtask": "configure travel dates",
+        "action": "Click the date cell labeled 28 in the open calendar popup.",
+        "expectation": "The selected travel dates should update to include the 28th as the end date, and the calendar may close or refresh the results for the new date range."
       }
     },
     {
       "step_idx": 6,
       "caption": {
-        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red drag path running horizontally from left to right, ending on a teal circular slider handle. This indicates a drag on a range slider control, specifically moving the handle leftward from its current far-right position. In the full-screen view, Google Chrome is open to Google Maps hotel results in Hong Kong. The left panel contains a price filter slider labeled “$0 - $2,700+,” and the teal handle on the right end of that slider matches the crop, confirming this is the maximum-price handle for narrowing hotel results by price.",
-        "think": "After changing the stay dates, the user is likely refining hotel search results by lowering the maximum allowed price using the right handle of the price range slider.",
-        "action": "Click-and-hold on the right teal circular handle of the price slider labeled “$0 - $2,700+,” drag along the shown path to the left to reduce the maximum price, then release.",
-        "expectation": "The maximum-price limit should decrease, the displayed price range label should update, and the hotel results and map markers should refresh to show only hotels within the new budget."
+        "observation": "Cropped image shows The cropped image shows a horizontal teal slider line with a round teal handle at the far right end, and a semitransparent red path runs leftward along the slider track, indicating the handle should be dragged from right to left across a substantial distance. In the full-screen view, Google Maps hotel results for Hong Kong are open in Chrome. The hotel filters appear at the top of the left panel, and this slider is the price-range control currently shown beneath the date and guest filters, labeled with a range from $0 to $2,700+.",
+        "subtask": "configure price range",
+        "action": "Click-and-hold on the round handle at the right end of the price slider, drag along the shown path to the left across the slider track, then release.",
+        "expectation": "The maximum price limit should decrease, narrowing the hotel results and refreshing the listings and map markers to match the lower price range."
       }
     },
     {
       "step_idx": 7,
       "caption": {
-        "observation": "Cropped image shows The zoomed-in crop shows a semitransparent red X centered over the hotel result card area beside the thumbnail image and price badge, directly on the listing text for “帝国酒店,” around the rating/review count line “(1,207).” This is a clickable hotel result item in the left results panel, not a toolbar control, blank area, or handle. In the full-screen view, Google Chrome is open to Google Maps hotel results in Hong Kong, with the price filter already reduced and the left sidebar listing hotels. The targeted item is the first visible result card for “帝国酒店,” which also shows amenity icons like Wi‑Fi and dining and a green price badge on the thumbnail.",
-        "think": "The user likely wants to open the selected hotel’s details after filtering by dates and price, to inspect this specific result more closely on Google Maps.",
-        "action": "Click the hotel result card for “帝国酒店” in the left results panel.",
-        "expectation": "That hotel listing should become selected, and Google Maps should open the hotel’s detail panel or place page, likely highlighting its location on the map."
+        "observation": "Cropped image shows The cropped image shows a hotel result card in the left results panel, with a semitransparent red X centered over the middle of the listing row between the hotel name text and the thumbnail image. The visible listing includes the hotel name 帝国酒店, a rating line with review count, amenity icons such as Wi‑Fi and dining, and a green price tag on the thumbnail reading HK$474. In the full-screen view, Google Maps in Chrome is displaying Hong Kong hotel search results on the left and a city map on the right with route dots and hotel markers. The click target is a search result object in the list, not a toolbar control or blank region.",
+        "subtask": "select a hotel",
+        "action": "Click the hotel result card for 帝国酒店 in the left results list.",
+        "expectation": "The hotel listing should become selected, and Google Maps should open that hotel's detailed information panel or focus the corresponding place on the map."
       }
     }
   ]

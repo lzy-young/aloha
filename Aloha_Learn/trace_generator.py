@@ -102,12 +102,29 @@ class TraceGenerator:
             s = re.sub(r"\[\s*\d+\s*,\s*\d+\s*\]", "", s)
             return re.sub(r"\s{2,}", " ", s).strip()
 
+        def normalize_subtask(s: str) -> str:
+            if not isinstance(s, str):
+                return ""
+            t = s.strip().lower()
+            # Remove common sentence-like prefixes.
+            t = re.sub(r"^(the task is to|the goal is to|i need to|we need to|please|to)\s+", "", t)
+            # Keep concise phrase style for skill matching.
+            t = re.sub(r"[\.;:!?]+$", "", t)
+            words = re.findall(r"[a-z0-9\-']+", t)
+            if not words:
+                return ""
+            if len(words) > 6:
+                words = words[:6]
+            return " ".join(words)
+
         # Normalize legacy "think" into "subtask" if present.
         if not cap.get("subtask") and cap.get("think"):
             cap["subtask"] = cap.get("think", "")
 
         for k in ("observation", "subtask", "action", "expectation"):
             cap[k] = scrub(cap.get(k, ""))
+
+        cap["subtask"] = normalize_subtask(cap.get("subtask", ""))
 
         if re.search(r"\brelease\b.*\b(title\s*bar|top[-\s]*left)\b", cap.get("action", ""), re.I):
             cap["action"] = "Click the control shown in the cropped image"

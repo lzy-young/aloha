@@ -164,14 +164,18 @@ class SkillGenerator:
     - Do NOT hardcode values into goal or subgoals
 
     3. SUBGOALS DESIGN
-    - 4–8 steps
+    - 4-8 steps
     - Each step must be:
     - action-oriented
     - UI-agnostic
+    - concise, 3-8 words
+    - lowercase verb-led phrase
     - Good:
     "enter origin city"
+    "select citation style"
     - Bad:
     "click the left input box"
+    "find and open the article on the specified topic"
     - Avoid system behaviors:
     ❌ "wait for page to load"
 
@@ -206,6 +210,11 @@ class SkillGenerator:
     - 2–5 words
     - general (no specific entities)
 
+    9. SUBGOAL STYLE CONSISTENCY (CRITICAL)
+    - Use skill-like reusable phrases, not explanatory clauses.
+    - Prefer templates: "navigate to ...", "search for ...", "open ...", "select ...", "copy ...".
+    - Avoid filler words: "specified", "relevant", "desired", "for the article", "on the specified topic".
+
     ====================
     IMPORTANT:
     ====================
@@ -214,6 +223,47 @@ class SkillGenerator:
 
     Return valid JSON only.
     """
+
+    def _normalize_subgoals(self, subgoals: Any) -> list:
+        if not isinstance(subgoals, list):
+            return []
+
+        filler_re = re.compile(
+            r"\b(specified|relevant|desired|appropriate|particular|current|for the article|on the specified topic|to the clipboard)\b",
+            re.I,
+        )
+
+        normalized = []
+        for item in subgoals:
+            if not isinstance(item, str):
+                continue
+            s = item.strip().lower()
+            s = re.sub(r"^(the task is to|the goal is to|i need to|we need to|please|to)\s+", "", s)
+            s = filler_re.sub("", s)
+            s = re.sub(r"\s+", " ", s).strip(" .;:!?,")
+
+            words = re.findall(r"[a-z0-9\-']+", s)
+            if not words:
+                continue
+            if len(words) > 8:
+                words = words[:8]
+
+            s = " ".join(words)
+            if s == "copy citation clipboard":
+                s = "copy citation"
+            elif s == "open citation options article":
+                s = "open citation options"
+
+            normalized.append(s)
+
+        # Deduplicate while preserving order.
+        deduped = []
+        seen = set()
+        for s in normalized:
+            if s not in seen:
+                deduped.append(s)
+                seen.add(s)
+        return deduped
 
     def generate_skill(self, trace_json_path: str, output_skill_path: str, overall_task: str = "") -> Dict[str, Any]:
         with open(trace_json_path, "r", encoding="utf-8") as f:
@@ -233,7 +283,7 @@ class SkillGenerator:
             "skill_name": data.get("skill_name", ""),
             "goal": data.get("goal", ""),
             "parameters": data.get("parameters", {}),
-            "subgoals": data.get("subgoals", []) or [],
+            "subgoals": self._normalize_subgoals(data.get("subgoals", []) or []),
             "preconditions": data.get("preconditions", []) or [],
             "postconditions": data.get("postconditions", []) or [],
             "hints": data.get("hints", []) or [],
