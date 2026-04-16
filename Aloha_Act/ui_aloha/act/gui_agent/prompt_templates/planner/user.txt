@@ -30,6 +30,18 @@ Special notes for some computer-use actions:
 Guidance Trajectory Examples:
 {{ guidance_trajectory_example }}.
 
+Relevant Skills (use as structured hints, not strict scripts):
+{{ skill_guidance }}.
+
+Observed UI Summary (auto-generated):
+{{ observation_hint }}.
+
+Inferred Immediate Subtask:
+{{ inferred_subtask }}.
+
+Action Examples Retrieved (use as hints only):
+{{ action_examples }}.
+
 Action History (last {{ max_history_length }} steps) for current task execution:
 {{ action_history_str }}.
 

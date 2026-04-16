@@ -102,12 +102,16 @@ class TraceGenerator:
             s = re.sub(r"\[\s*\d+\s*,\s*\d+\s*\]", "", s)
             return re.sub(r"\s{2,}", " ", s).strip()
 
-        for k in ("observation", "think", "action", "expectation"):
+        # Normalize legacy "think" into "subtask" if present.
+        if not cap.get("subtask") and cap.get("think"):
+            cap["subtask"] = cap.get("think", "")
+
+        for k in ("observation", "subtask", "action", "expectation"):
             cap[k] = scrub(cap.get(k, ""))
 
         if re.search(r"\brelease\b.*\b(title\s*bar|top[-\s]*left)\b", cap.get("action", ""), re.I):
             cap["action"] = "Click the control shown in the cropped image"
-            cap["think"] = "The cropped image shows a single actionable control; clicking it fulfills the intent."
+            cap["subtask"] = "The cropped image shows a single actionable control; clicking it fulfills the intent."
 
         if not cap.get("observation", "").lower().startswith("cropped image shows"):
             cap["observation"] = ("Cropped image shows " + cap.get("observation", "")).strip()
@@ -375,7 +379,7 @@ Rules:
                 recent.append({
                     "step_idx": prev.get("step_idx"),
                     "Observation": cap.get("observation", ""),
-                    "Think": cap.get("think", ""),
+                    "Subtask": cap.get("subtask", ""),
                     "Action": cap.get("action", ""),
                     "Expectation": cap.get("expectation", "")
                 })
@@ -389,9 +393,9 @@ Rules:
             data = self._extract_json(txt)
             cap = {
                 "observation": self._val(data, "Observation", "observation", default=""),
-                "think": self._val(data, "Think", "think", default=""),
+                "subtask": self._val(data, "Subtask", "subtask", "Think", "think", default=""),
                 "action": self._val(data, "Action", "action", default=""),
-                "expectation": self._val(data, "Expectation", "expectation", default="")
+                "expectation": self._val(data, "Expectation", "expectation", default=""),
             }
             cap = self._sanitize_caption(cap)
 

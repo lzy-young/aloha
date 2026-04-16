@@ -1,6 +1,13 @@
 cache_dir: "./.cache"
 log_dir: "./logs"
 trace_dir: "./trace_data"
+skill_dir: "./skill_data"
+db_path: "./chromadb"
+action_example_dir: "./trace_data"
+enable_action_examples: true
+enable_observer: true
+observer_model: "ui-tars"
+observer_max_tokens: 1200
 
 # model settings
 planner_model: "ui-tars"

@@ -51,6 +51,10 @@ class AlohaPlanner:
         self,
         task: str,
         guidance_trajectory: str = "",
+        skill_guidance: str = "",
+        observation_hint: str = "",
+        inferred_subtask: str = "",
+        action_examples: str = "",
         screenshot_path: str | None = None,
         action_history: list | None = None,
         logging_dir: str = ".cache",
@@ -82,6 +86,10 @@ class AlohaPlanner:
         user_text = self._jinja_env.get_template("planner/user.txt").render(
             task=task,
             guidance_trajectory_example=guidance_trajectory,
+            skill_guidance=skill_guidance,
+            observation_hint=observation_hint,
+            inferred_subtask=inferred_subtask,
+            action_examples=action_examples,
             max_history_length=len(action_history),
             action_history_str=action_history_str,
         )

@@ -61,6 +61,7 @@ def generate_action():
     
     loop_result = ui_aloha_loop(
         experience_table=agent_components["experience_table"],
+        observer=agent_components.get("observer"),
         planner=agent_components["planner"],
         actor=agent_components["actor"],
         task_id=task_id,

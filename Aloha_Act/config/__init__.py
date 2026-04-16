@@ -11,6 +11,12 @@ DEFAULT_CONFIG = {
     "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
     "top_k": 3,
     "distance_threshold": 0.8,
+    "skill_dir": "./skill_data",
+    "action_example_dir": "./trace_data",
+    "enable_action_examples": True,
+    "enable_observer": True,
+    "observer_model": "ui-tars",
+    "observer_max_tokens": 1200,
 }
 
 def load_config(config_path: str | None = None) -> dict:

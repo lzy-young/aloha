@@ -148,6 +148,7 @@ def run_llm(
     max_tokens: int = 2048,
     temperature: float = 0,
     api_keys: dict | None = None,
+    response_format: dict | None = None,
     mode: str = "api",  # kept for compatibility; not used
     api_base: str | None = None,  # None for OpenAI API base
 ):
@@ -277,8 +278,11 @@ def run_llm(
             "messages": chat_messages,
             "max_tokens": max_tokens,
             "temperature": temperature,
-            "response_format": {"type": "json_object"},
         }
+        if response_format is not None:
+            request_kwargs["response_format"] = response_format
+        else:
+            request_kwargs["response_format"] = {"type": "json_object"}
 
         try:
             response = client.chat.completions.create(**request_kwargs)
@@ -349,13 +353,21 @@ def run_llm(
     else:
         llm_kwargs = {}
     
-    response = client.responses.create(
-        model=llm_name,
-        input=responses_input,
-        max_output_tokens=max_tokens,
-        temperature=temperature if not llm_name.startswith("gpt-5") else None,
-        **llm_kwargs
-    )
+    response_kwargs = {
+        "model": llm_name,
+        "input": responses_input,
+        "max_output_tokens": max_tokens,
+        "temperature": temperature if not llm_name.startswith("gpt-5") else None,
+        **llm_kwargs,
+    }
+    if response_format is not None:
+        response_kwargs["response_format"] = response_format
+
+    try:
+        response = client.responses.create(**response_kwargs)
+    except Exception:
+        response_kwargs.pop("response_format", None)
+        response = client.responses.create(**response_kwargs)
 
     text, model, total_tokens = _process_responses_output(response)
     token_usage_dict = {model: total_tokens}

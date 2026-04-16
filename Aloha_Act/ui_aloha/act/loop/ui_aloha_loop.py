@@ -5,12 +5,14 @@ from typing import Dict, List
 from ui_aloha.act.gui_agent.actor.ui_aloha_actor import AlohaActor
 from ui_aloha.act.gui_agent.planner.ui_aloha_planner import AlohaPlanner
 from ui_aloha.act.gui_agent.vector_db.experience_table import ExperienceTable
+from ui_aloha.act.gui_agent.planner.observer import Observer
 from ui_aloha.act.gui_agent.planner.trajectory_manager import TrajectoryManager
 from ui_aloha.act.utils.visualize_utils import plot_action_vis
 from ui_aloha.act.utils.app_utils import save_screenshot
 
 def ui_aloha_loop(
     experience_table: ExperienceTable,
+    observer: Observer | None,
     planner: AlohaPlanner,
     actor: AlohaActor,
     task_id: str,
@@ -44,11 +46,85 @@ def ui_aloha_loop(
 
     # Get guidance trajectory (teach-mode in-context)
     guidance_trajectories = experience_table.query_experience(query)
+
+    # Infer observation and subtask before planning
+    observation_hint = ""
+    inferred_subtask = ""
+    if observer is not None:
+        observer_result = observer(
+            task=query,
+            screenshot_path=screenshot_path,
+            action_history=action_history,
+            logging_dir=log_dir,
+        )
+        observation_hint = observer_result.get("Observation", "")
+        inferred_subtask = observer_result.get("Subtask", "")
+
+        observer_path = os.path.join(log_dir, "observation_subtask.json")
+        with open(observer_path, "w") as f:
+            json.dump(observer_result, f, ensure_ascii=False, indent=4)
+
+    # Retrieve relevant skills for the current task
+    retrieved_skills = experience_table.retrieve_skill(query)
+    skill_guidance = ""
+    if retrieved_skills:
+        formatted_skills = []
+        for idx, skill in enumerate(retrieved_skills, start=1):
+            goal = skill.get("goal", "")
+            subgoals = skill.get("subgoals", [])
+            hints = skill.get("hints", [])
+            subgoal_text = "; ".join(subgoals) if isinstance(subgoals, list) else str(subgoals)
+            hint_text = "; ".join(hints) if isinstance(hints, list) else str(hints)
+            formatted_skills.append(
+                "\n".join(
+                    [
+                        f"Skill {idx}: {skill.get('skill_name', 'unknown')}",
+                        f"Goal: {goal}",
+                        f"Subgoals: {subgoal_text}",
+                        f"Hints: {hint_text}",
+                    ]
+                )
+            )
+        skill_guidance = "\n\n".join(formatted_skills)
+
+    # Retrieve action examples using observation + subtask
+    action_examples = []
+    if observation_hint or inferred_subtask:
+        action_examples = experience_table.retrieve_action_examples(
+            query=query,
+            observation=observation_hint,
+            subtask=inferred_subtask,
+        )
+    action_example_text = ""
+    if action_examples:
+        formatted_examples = []
+        for idx, example in enumerate(action_examples, start=1):
+            formatted_examples.append(
+                "\n".join(
+                    [
+                        f"Example {idx}",
+                        f"Observation: {example.get('observation', '')}",
+                        f"Action: {example.get('action', '')}",
+                    ]
+                )
+            )
+        action_example_text = "\n\n".join(formatted_examples)
     
-    # Save planning to log folder
+    # Save planning inputs to log folder
     planning_path = os.path.join(log_dir, "planning_guidance_trajectory.json")
     with open(planning_path, "w") as f:
-        json.dump(guidance_trajectories, f, ensure_ascii=False, indent=4)
+        json.dump(
+            {
+                "guidance_trajectory": guidance_trajectories,
+                "retrieved_skills": retrieved_skills,
+                "observation_hint": observation_hint,
+                "inferred_subtask": inferred_subtask,
+                "action_examples": action_examples,
+            },
+            f,
+            ensure_ascii=False,
+            indent=4,
+        )
 
     # Generate plan using AlohaPlanner
     planning = planner(
@@ -56,6 +132,10 @@ def ui_aloha_loop(
         guidance_trajectory=guidance_trajectories,
         screenshot_path=screenshot_path,
         action_history=action_history,
+        skill_guidance=skill_guidance,
+        observation_hint=observation_hint,
+        inferred_subtask=inferred_subtask,
+        action_examples=action_example_text,
         logging_dir=log_dir,
     )
 
