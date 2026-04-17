@@ -20,11 +20,11 @@ from ui_aloha.act.gui_agent.actor.ui_aloha_actor import AlohaActor
 from ui_aloha.act.gui_agent.planner.ui_aloha_planner import AlohaPlanner
 from ui_aloha.act.gui_agent.planner.trajectory_manager import TrajectoryManager
 from ui_aloha.act.gui_agent.vector_db.experience_table import ExperienceTable
+from ui_aloha.act.utils.app_utils import normalize_action_examples,normalize_skill_guidance 
 
 trace_dir = config.get("trace_dir", "./trace_data")
 api_keys = load_api_keys("./config/api_keys.json")
 agent_components = initialize_agent_components(config, trace_dir, api_keys)
-experience_table = ExperienceTable(agent_components["trajectory_manager"], db_path='./chromadb', top_k=3)
 
 
 image_cache = {}
@@ -82,23 +82,26 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
     value_correct=0
     total_actions=0
     if mode == "framework":
-        os.makedirs(f'./db3_test_logs/{task_name}',exist_ok=True)
+        os.makedirs(f'./newdb_test_logs/{task_name}',exist_ok=True)
     else:
         os.makedirs(f'./vanilla_logs/{task_name}',exist_ok=True)
     print(f"Processing task: {task_name}")
     gt=read_gt(trace_dir,task_name)
     query=gt['user_task_description']+gt['high_level_task_description']
     total_steps=len(gt['steps'])
-    trajectory_manager=agent_components["trajectory_manager"]
+    experience_table=agent_components["experience_table"]
+    observer=agent_components["observer"]
     planner=agent_components["planner"]
     actor=agent_components["actor"]
+
     guidance_trajectories=""
     if mode == "framework":
         # generate planning guidance trajectory and save to log folder
-        guidance_trajectories=experience_table.query_experience(query)
-        planning_path = os.path.join(f'./db3_test_logs/{task_name}', "planning_guidance_trajectory.json")
+        retrieved_skills = experience_table.retrieve_skill(query)
+        skill_guidance = normalize_skill_guidance(retrieved_skills)
+        planning_path = os.path.join(f'./newdb_test_logs/{task_name}', "skill_guidance.json")
         with open(planning_path, "w") as f:
-            json.dump(guidance_trajectories, f, ensure_ascii=False, indent=4)
+            json.dump(skill_guidance, f, ensure_ascii=False, indent=4)
     
     action_history=[]
     step=0
@@ -108,14 +111,55 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
     while step < total_steps:
         # planning trajectory by planner and save to log folder
         if mode == "framework":
-            os.makedirs(f'./db3_test_logs/{task_name}/step_{step+1}',exist_ok=True)
-            log_dir=f'./db3_test_logs/{task_name}/step_{step+1}'
+            os.makedirs(f'./newdb_test_logs/{task_name}/step_{step+1}',exist_ok=True)
+            log_dir=f'./newdb_test_logs/{task_name}/step_{step+1}'
             screenshot_path=os.path.join(trace_dir, 'test', f'{task_name}', gt['steps'][step]['image'])
+
+            observer_result = observer(
+                task=query,
+                screenshot_path=screenshot_path,
+                skill_guidance=skill_guidance,
+                action_history=action_history,
+                logging_dir=log_dir,
+            )
+            observation_hint = observer_result.get("observation", "")
+            inferred_subtask = observer_result.get("subtask", "")     
+            observer_path = os.path.join(log_dir, "observation_subtask.json")
+            with open(observer_path, "w") as f:
+                json.dump(observer_result, f, ensure_ascii=False, indent=4)
+
+            action_examples = []
+            if observation_hint or inferred_subtask:
+                action_examples = experience_table.retrieve_action_examples(
+                    query=query,
+                    observation=observation_hint,
+                    subtask=inferred_subtask,
+                )
+            action_example_text = normalize_action_examples(action_examples)
+
+            planning_path = os.path.join(log_dir, "planning_inputs.json")
+            with open(planning_path, "w") as f:
+                json.dump(
+                    {
+                        "retrieved_skills": retrieved_skills,
+                        "observation_hint": observation_hint,
+                        "inferred_subtask": inferred_subtask,
+                        "action_examples": action_examples,
+                    },
+                    f,
+                    ensure_ascii=False,
+                    indent=4,
+                )
+
+
             planning = planner(
                 task=query,
-                guidance_trajectory=guidance_trajectories,
                 screenshot_path=screenshot_path,
                 action_history=action_history,
+                skill_guidance=skill_guidance,
+                observation_hint=observation_hint,
+                inferred_subtask=inferred_subtask,
+                action_examples=action_example_text,
                 logging_dir=log_dir,
             )
             planning_path = os.path.join(log_dir, "planning.json")
@@ -127,6 +171,7 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
             curr_traj_step = planning.get('Current Step', 1)
             curr_traj_step_explanation = planning.get('Current Step Explanation', '')
             actor_input = planning
+
         else:
             os.makedirs(f'./vanilla_logs/{task_name}/step_{step+1}',exist_ok=True)
             log_dir=f'./vanilla_logs/{task_name}/step_{step+1}'
@@ -196,7 +241,7 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
 
 ## TODO: 完成评估整个数据集的函数
 def main(eval_mode="framework"):
-    record_file_name = f"record_db(top-3)_{eval_mode}.json"
+    record_file_name = f"record_newdb_{eval_mode}.json"
     resume_list,processed_list,total_type_correct,total_value_correct,total_steps=build_resume_list(
         trace_dir,
         record_file_name=record_file_name,

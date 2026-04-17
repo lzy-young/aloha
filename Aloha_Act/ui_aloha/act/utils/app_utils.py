@@ -70,9 +70,9 @@ def initialize_agent_components(config, trace_dir, api_keys):
         top_k=top_k,
         distance_threshold=distance_threshold,
     )
-    experience_table.add_skills_from_directory()
-    if enable_action_examples:
-        experience_table.add_action_examples_from_directory(action_example_dir)
+    # experience_table.add_skills_from_directory()
+    # if enable_action_examples:
+    #     experience_table.add_action_examples_from_directory(action_example_dir)
 
     observer = None
     if enable_observer:
@@ -138,3 +138,47 @@ def load_api_keys(json_path: str = "./config/api_keys.json") -> Dict[str, str]:
             os.environ[export_key] = keys[export_key]
 
     return keys
+
+
+
+def normalize_skill_guidance(retrieved_skills) -> str:
+    if not retrieved_skills:
+        return ""
+    formatted_skills = []
+    for idx, skill in enumerate(retrieved_skills, start=1):
+        goal = skill.get("goal", "")
+        subgoals = skill.get("subgoals", [])
+        hints = skill.get("hints", [])
+        subgoal_text = "; ".join(subgoals) if isinstance(subgoals, list) else str(subgoals)
+        hint_text = "; ".join(hints) if isinstance(hints, list) else str(hints)
+        formatted_skills.append(
+            "\n".join(
+                [
+                    f"Skill {idx}: {skill.get('skill_name', 'unknown')}",
+                    f"Goal: {goal}",
+                    f"Subgoals: {subgoal_text}",
+                    f"Hints: {hint_text}",
+                ]
+            )
+        )
+    return  "\n\n".join(formatted_skills)
+
+def normalize_action_examples(action_examples) -> str:
+    if not action_examples:
+        return ""
+    formatted_examples = []
+    for idx, example in enumerate(action_examples, start=1):
+        example_payload = {
+            "observation": str(example.get("observation", "")).strip(),
+            "subtask": str(example.get("subtask", "")).strip(),
+                "action": str(example.get("action", "")).strip(),
+            }
+        formatted_examples.append(
+            "\n".join(
+                [
+                    f"Example {idx}",
+                    json.dumps(example_payload, ensure_ascii=False, indent=2),
+                ]
+            )
+        )
+    return "\n\n".join(formatted_examples)

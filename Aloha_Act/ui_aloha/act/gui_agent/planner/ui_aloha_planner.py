@@ -50,7 +50,6 @@ class AlohaPlanner:
     def __call__(
         self,
         task: str,
-        guidance_trajectory: str = "",
         skill_guidance: str = "",
         observation_hint: str = "",
         inferred_subtask: str = "",
@@ -65,10 +64,7 @@ class AlohaPlanner:
             raise ValueError("Screenshot path is required in planner")
         
 
-        system_prompt = self._get_system_prompt(
-            os_name=self.os_name,
-            guidance_trajectory_example=guidance_trajectory,
-        )
+        system_prompt = self._get_system_prompt(os_name=self.os_name)
 
         # Format action_history into messages
         action_history = action_history or []
@@ -83,9 +79,10 @@ class AlohaPlanner:
         # else:
         #     resized_screenshot_path = screenshot_path
 
+        action_examples = (action_examples or "").strip() or "(none)"
+
         user_text = self._jinja_env.get_template("planner/user.txt").render(
             task=task,
-            guidance_trajectory_example=guidance_trajectory,
             skill_guidance=skill_guidance,
             observation_hint=observation_hint,
             inferred_subtask=inferred_subtask,
@@ -150,20 +147,8 @@ class AlohaPlanner:
             parsed_dict["Current Step"] = current_step
             parsed_dict["Current Step Explanation"] = current_step_explanation.strip()
         else:
-            # Backward-compatible path for the old tuple-like string field.
-            current_step_raw = parsed_dict.get('Current Step in Guidance Trajectory')
-            if isinstance(current_step_raw, str) and current_step_raw.strip():
-                try:
-                    current_step_response = self._escape_quotes_in_tuple_string(current_step_raw)
-                    current_step_tuple = self._safer_parse_step_response(current_step_response)
-                    parsed_dict['Current Step'] = current_step_tuple[0]
-                    parsed_dict['Current Step Explanation'] = current_step_tuple[1]
-                except Exception:
-                    parsed_dict['Current Step'] = 1
-                    parsed_dict['Current Step Explanation'] = "Error parsing step information"
-            else:
-                parsed_dict['Current Step'] = 1
-                parsed_dict['Current Step Explanation'] = "No step information provided"
+            parsed_dict['Current Step'] = 1
+            parsed_dict['Current Step Explanation'] = "No step information provided"
 
         # Parse and validate the planner output
         parsed_dict = self._parse_planner_output(parsed_dict)
@@ -216,10 +201,10 @@ class AlohaPlanner:
                 
         return planner_dict
 
-    def _get_system_prompt(self, os_name: str | None = None, guidance_trajectory_example=None):
+    def _get_system_prompt(self, os_name: str | None = None):
         effective_os = os_name or self.os_name
         return self._jinja_env.get_template("planner/system.txt").render(
-            os_name=effective_os, guidance_trajectory_example=guidance_trajectory_example
+            os_name=effective_os
         )
 
     def _resize_down_screenshot(self, screenshot_path, resized_screenshot_path, max_side_length=1024):

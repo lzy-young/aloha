@@ -106,6 +106,7 @@ class ExperienceTable:
         if "embedding_text" not in skill_data or "skill_name" not in skill_data:
             print(f"Skill data missing required fields: {skill_data_name}")
             return
+        skill_data['parameters'] = json.dumps(skill_data.get('parameters', {}), ensure_ascii=False)
         embbeding = self.embed_model.encode(
             skill_data["embedding_text"],
             normalize_embeddings=True,
@@ -154,65 +155,66 @@ class ExperienceTable:
                 retrieved_skills.append(metadata)
         return retrieved_skills
 
+    def add_action_example(self,trace_name):
+        trace_data=self.trajectory_manager.get_full_trace(trace_name)
+        if not trace_data:
+            print(f"No trace data found for: {trace_name}")
+            return
+        task_description=trace_data.get("task_description","")
+        trajectory=trace_data.get("trajectory",[])
+        for step in trajectory:
+            caption=step.get("caption",{})
+            observation=caption.get("observation","").strip()
+            subtask=caption.get("subtask","").strip()
+            action=caption.get("action","").strip()
+            if not observation or not action:
+                continue
+            step_idx=step.get("step_idx","")
+            example_id=f"{trace_name}::step_{step_idx}"
+            metadata={
+                "trace_name": trace_name,
+                "step_idx": step_idx,
+                "example_id": example_id,
+                "task_description": task_description,
+                "subtask": subtask,
+                "observation": observation,
+                "action": action,
+            }
+            self._upsert_collection(
+                self.action_main_collection,
+                item_id=example_id,
+                text=task_description or "",
+                metadata=metadata,
+            )
+            self._upsert_collection(
+                self.action_subtask_collection,
+                item_id=example_id,
+                text=subtask or "",
+                metadata=metadata,
+            )
+            self._upsert_collection(
+                self.action_observation_collection,
+                item_id=example_id,
+                text=observation,
+                metadata=metadata,
+            )
+        print(f"Added action examples from trace: {trace_name} successfully!")
+
+
+
     def add_action_examples_from_directory(self, dir_path: str):
         if not os.path.isdir(dir_path):
             print(f"Action example directory not found: {dir_path}")
             return
 
         num_added = 0
-        for root, _, files in os.walk(dir_path):
-            for filename in files:
-                if not filename.endswith("_trace.json"):
-                    continue
-                trace_path = os.path.join(root, filename)
-                trace_data = self._load_trace_file(trace_path)
-                if not trace_data:
-                    continue
-
-                task_description = trace_data.get("task_description", "")
-                trajectory = trace_data.get("trajectory", [])
-                trace_name = filename.replace(".json", "")
-                for step in trajectory:
-                    caption = step.get("caption", {}) if isinstance(step, dict) else {}
-                    observation = str(caption.get("observation", "")).strip()
-                    subtask = str(caption.get("subtask", "") or caption.get("think", "")).strip()
-                    action = str(caption.get("action", "")).strip()
-                    if not observation or not action:
-                        continue
-                    step_idx = step.get("step_idx", "")
-                    example_id = f"{trace_name}::step_{step_idx}"
-                    metadata = {
-                        "trace_name": trace_name,
-                        "step_idx": step_idx,
-                        "example_id": example_id,
-                        "task_description": task_description,
-                        "subtask": subtask,
-                        "observation": observation,
-                        "action": action,
-                    }
-
-                    # Multi-route collections.
-                    self._upsert_collection(
-                        self.action_main_collection,
-                        item_id=example_id,
-                        text=task_description or "",
-                        metadata=metadata,
-                    )
-                    self._upsert_collection(
-                        self.action_subtask_collection,
-                        item_id=example_id,
-                        text=subtask or "",
-                        metadata=metadata,
-                    )
-                    self._upsert_collection(
-                        self.action_observation_collection,
-                        item_id=example_id,
-                        text=observation,
-                        metadata=metadata,
-                    )
-                    num_added += 1
-
+        for file in os.listdir(dir_path):
+            if file.endswith("_trace.json"):
+                trace_name = file.replace(".json", "")  # remove .json extension
+                self.add_action_example(trace_name)
+                num_added += 1
         print(f"Added {num_added} action examples from directory: {dir_path}")
+
 
     def retrieve_action_examples(
         self,
@@ -283,11 +285,18 @@ class ExperienceTable:
 
 
 if __name__ == "__main__":
+    # Example usage
     trajectory_manager = TrajectoryManager(base_path="./trace_data")
-    experience_table = ExperienceTable(trajectory_manager)
-    query = "Search for videos related to AbbVie Introduction in YouTube, copy the link of the video called 'We are AbbVie', and paste it into the search box of Insert Video in Google Slides."
-    guidance = experience_table.query_experience(query)
-    print("Guidance Trajectories:\n", guidance)
-
+    experience_table = ExperienceTable(trajectory_manager=trajectory_manager)
+    # experience_table.add_skills_from_directory()
+    # experience_table.add_action_examples_from_directory("./trace_data")
+    query ="Go to Time & Language settings, Go to Language settings, Add Japanese to your preferred languages, Install it without text to speech and Handwriting, Go to Region settings, Change Regional format to Chinese (Simplified, China)"
+    ob={
+  "observation": "The Windows Settings main page is visible with various setting categories including 'Time & Language' which is relevant for configuring language and regional settings.",
+  "subtask": "navigate to language settings",
+  "rationale": "Based on the screenshot, we are currently on the Windows Settings main page and need to access the language settings to begin adding English (Australia) as a language. The 'Time & Language' category is visible and contains options for speech, region, and date which aligns with our goal of configuring language and regional settings."
+}
+    results = experience_table.retrieve_action_examples(query=query, observation=ob["observation"], subtask=ob["subtask"])
+    print(json.dumps(results, ensure_ascii=False, indent=4))
 
             
