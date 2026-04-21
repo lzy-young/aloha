@@ -10,7 +10,7 @@ observer_model: "ui-tars"
 observer_max_tokens: 1200
 
 # model settings
-planner_model: "ui-tars"
+planner_model: "gpt-5.4"
 actor_model: "ui-tars"
 embedding_model: "Qwen/Qwen3-Embedding-0.6B"
 top_k: 3
