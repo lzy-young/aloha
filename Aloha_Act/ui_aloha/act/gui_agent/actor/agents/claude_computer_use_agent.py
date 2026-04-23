@@ -4,7 +4,7 @@ from jinja2 import Environment, FileSystemLoader
 from PIL import Image
 from ui_aloha.act.utils.path_utils import prompt_templates_path
 from ui_aloha.act.gui_agent.llm.llm_utils import encode_image
-
+import re
 try:
     import anthropic
     from anthropic.types.beta import BetaTextBlock, BetaToolUseBlock
@@ -14,6 +14,16 @@ except ImportError:
     BetaTextBlock = None
     BetaToolUseBlock = None
 
+def extract_json_from_text(text):
+    # 匹配第一个 {...} 或 [...]，支持跨行
+    match = re.search(r'({.*?}|\[.*?\])', text, re.DOTALL)
+    if match:
+        candidate = match.group(1)
+        try:
+            return json.loads(candidate)
+        except Exception:
+            pass
+    return None
 
 def _normalize_anthropic_base_url(url: str) -> str:
     """Normalize relay URL for Anthropic SDK (it appends /v1/messages itself)."""
@@ -47,6 +57,7 @@ class ClaudeComputerUseAgent:
         
         # Action type conversion mapping
         self.action_type_convert = {
+            "left_click": "CLICK",
             "click": "CLICK",
             "right_click": "RIGHT_CLICK",
             "double_click": "DOUBLE_CLICK",
@@ -63,6 +74,9 @@ class ClaudeComputerUseAgent:
             "drag": "DRAG",
             "keypress": "KEY",
             "press": "KEY",
+            "stop": "STOP",
+            "enter": "ENTER",
+            "esc": "ESC",
             }
 
     def _compute_api_scale_factor(self, width: int, height: int) -> float:
@@ -124,7 +138,7 @@ class ClaudeComputerUseAgent:
                     "display_height_px": self.DISPLAY_HEIGHT,
                     "display_number": 1,
                 }],
-                tool_choice={"type":"tool","name":"computer"},
+                tool_choice={"type":"any"},
                 system=system_prompt,
                 messages=[{
                     "role": "user",
@@ -166,6 +180,101 @@ class ClaudeComputerUseAgent:
             
             return {"action": "ERROR", "value": str(e), "position": [0, 0]}, False
     
+    def nomalize_action(self, action):
+        action_json = {"action": "ERROR", "value": "No valid computer action found", "position": [0, 0]}
+        action_type = action.get("action", "").lower()
+        computer_call_found = False
+        if action_type in self.action_type_convert:
+            computer_call_found = True
+            if action_type in["click" , "left_click", "right_click", "double_click", "triple_click", "mouse_move", "move"]:  # TODO: support more actions
+                coord = action.get('position') or action.get('coordinate')
+                if coord is None:
+                    if self.logger:
+                        self.logger.logger.info("claude_computer_use: missing coordinate in click/move action")
+                    return action_json
+                if self.logger:
+                    self.logger.logger.info(f"claude_computer_use: coord={coord}")
+
+                if not self.model=='claude-opus-4-7':
+                    coord[0] = int(coord[0] / self.DISPLAY_WIDTH * 2560)
+                    coord[1] = int(coord[1] / self.DISPLAY_HEIGHT * 1440)
+
+                if self.logger:
+                    self.logger.logger.info(f"claude_computer_use: scaled_coord={coord}")
+            
+                action_json = {
+                    "action": self.action_type_convert[action_type],
+                    "value": "",
+                    "position": [coord[0], coord[1]],
+                }
+            elif action_type == "scroll":
+                coord = action.get('position') or action.get('coordinate') or [0, 0]
+                if self.logger:
+                    self.logger.logger.info(f"claude_computer_use: scroll_coord={coord}")
+                if not self.model=='claude-opus-4-7':
+                    coord[0] = int(coord[0] / self.DISPLAY_WIDTH * 2560)
+                    coord[1] = int(coord[1] / self.DISPLAY_HEIGHT * 1440)
+                if self.logger:
+                    self.logger.logger.info(f"claude_computer_use: scaled_scroll_coord={coord}")
+                scroll_y= action.get("scroll_amount", 0)
+                value=action.get("value", "")
+                direction=-1 if action.get("scroll_direction", "up") == "up" else 1
+                action_json={
+                    "action": self.action_type_convert[action_type],
+                    "value": value if len(value) > 0 else [0, scroll_y * direction],
+                    "position": [coord[0], coord[1]],
+                }
+            elif action_type == "type" or action_type == "write" or action_type == "input":
+                text=action.get("text", "") or action.get("value", "")
+                action_json={
+                    "action": self.action_type_convert[action_type],
+                    "value": text,
+                    "position":"",
+                }
+            elif action_type == "wait":
+                duration=action.get("duration", 5)
+                action_json={
+                    "action": self.action_type_convert[action_type],
+                    "value": duration,
+                    "position":"",
+                }
+            elif action_type =="stop" or action_type=="terminate":
+                action_json={
+                    "action": self.action_type_convert[action_type],
+                    "value": "",
+                    "position":"",
+                }
+            elif action_type == "left_click_drag" or action_type == "drag":
+                start_coord = action.get('start_position') or action.get('start_coordinate') or action.get('start') or action.get('value')
+                end_coord = action.get('position') or action.get('coordinate') or action.get('end')
+                if not self.model=='claude-opus-4-7':
+                    start_coord[0] = int(start_coord[0] / self.DISPLAY_WIDTH * 2560)
+                    start_coord[1] = int(start_coord[1] / self.DISPLAY_HEIGHT * 1440)
+                    end_coord[0] = int(end_coord[0] / self.DISPLAY_WIDTH * 2560)
+                    end_coord[1] = int(end_coord[1] / self.DISPLAY_HEIGHT * 1440)
+                if self.logger:
+                    self.logger.logger.info(f"claude_computer_use: scaled_drag_start_coord={start_coord}, scaled_drag_end_coord={end_coord}")
+                action_json={
+                    "action": self.action_type_convert[action_type],
+                    "start": start_coord,
+                    "end": end_coord,
+                }
+            elif action_type == "key" or action_type == "keypress" or action_type == "press" or action_type == "hotkey":
+                key=action.get("text", "") or action.get("value", "")
+                if key.lower() in["return","enter"]:
+                    return {"action": "ENTER", "value": None, "position":None}, computer_call_found
+                if key.lower() in["cancel", "esc", "escape"]:
+                    return {"action": "ESC", "value": None, "position":None}, computer_call_found
+                action_json={
+                    "action": self.action_type_convert[action_type],
+                    "value": key,
+                    "position":"",
+                }
+            else:
+                if self.logger:
+                    self.logger.logger.info(f"claude_computer_use: unsupported action_type={action_type}")
+        
+        return action_json, computer_call_found
     def _parse_response(self, response):
         """Parse Claude Computer Use response into standardized action format"""
         
@@ -177,122 +286,14 @@ class ClaudeComputerUseAgent:
             if isinstance(item, BetaTextBlock):
                 if self.logger:
                     self.logger.logger.info(f"claude_computer_use: reasoning={item.text}")
+                    action=item.text
+                    action=extract_json_from_text(action)
             elif isinstance(item, BetaToolUseBlock):
                 action = item.input
-                action_type = action.get("action", "").lower()
-                if action_type in self.action_type_convert:
-                    computer_call_found = True
-                    if action_type in["click" , "left_click", "right_click", "double_click", "triple_click", "mouse_move", "move"]:  # TODO: support more actions
-                        coord = action.get('position') or action.get('coordinate')
-                        if coord is None:
-                            if self.logger:
-                                self.logger.logger.info("claude_computer_use: missing coordinate in click/move action")
-                            continue
-                        if self.logger:
-                            self.logger.logger.info(f"claude_computer_use: coord={coord}")
-
-                        coord[0] = int(coord[0] / self.DISPLAY_WIDTH * 2560)
-                        coord[1] = int(coord[1] / self.DISPLAY_HEIGHT * 1440)
-
-                        if self.logger:
-                            self.logger.logger.info(f"claude_computer_use: scaled_coord={coord}")
-                    
-                        action_json = {
-                            "action": self.action_type_convert[action_type],
-                            "value": "",
-                            "position": [coord[0], coord[1]],
-                        }
-                    elif action_type == "scroll":
-                        coord = action.get('position') or action.get('coordinate') or [0, 0]
-                        if self.logger:
-                            self.logger.logger.info(f"claude_computer_use: scroll_coord={coord}")
-                        coord[0] = int(coord[0] / self.DISPLAY_WIDTH * 2560)
-                        coord[1] = int(coord[1] / self.DISPLAY_HEIGHT * 1440)
-                        if self.logger:
-                            self.logger.logger.info(f"claude_computer_use: scaled_scroll_coord={coord}")
-                        scroll_y= action.get("scroll_amount", 0)
-                        direction=-1 if action.get("scroll_direction", "up") == "up" else 1
-                        action_json={
-                            "action": self.action_type_convert[action_type],
-                            "value": [0, scroll_y * direction],
-                            "position": [coord[0], coord[1]],
-                        }
-                    elif action_type == "type":
-                        text=action.get("text", "")
-                        action_json={
-                            "action": self.action_type_convert[action_type],
-                            "value": text,
-                            "position":"",
-                        }
-                    elif action_type == "wait":
-                        duration=action.get("duration", 5)
-                        action_json={
-                            "action": self.action_type_convert[action_type],
-                            "value": duration,
-                            "position":"",
-                        }
-                    elif action_type == "left_click_drag":
-                        start_coord = [action['from_x'], action['from_y']]
-                        end_coord = [action['to_x'], action['to_y']]
-                        start_coord[0] = int(start_coord[0] / self.DISPLAY_WIDTH * 2560)
-                        start_coord[1] = int(start_coord[1] / self.DISPLAY_HEIGHT * 1440)
-                        end_coord[0] = int(end_coord[0] / self.DISPLAY_WIDTH * 2560)
-                        end_coord[1] = int(end_coord[1] / self.DISPLAY_HEIGHT * 1440)
-                        if self.logger:
-                            self.logger.logger.info(f"claude_computer_use: scaled_drag_start_coord={start_coord}, scaled_drag_end_coord={end_coord}")
-                        action_json={
-                            "action": self.action_type_convert[action_type],
-                            "start": start_coord,
-                            "end": end_coord,
-                        }
-                    elif action_type == "key" or action_type == "keypress" or action_type == "press":
-                        keys=action.get("key","") or action.get("keys", "")
-                        if isinstance(keys, (list,tuple)):
-                            tokens=[str(k) for k in keys if str(k).strip()]
-                        else:
-                            raw=str(keys)
-                            tokens=[t.strip() for t in raw.split("+")]if "+" in raw else [raw.strip()]
-                        
-                        modifiers = {"ctrl", "control", "shift", "alt", "meta", "cmd", "command", "win", "super"}
-                        specials  = {}
-
-                        def is_printable(tok):
-                            return len(tok) == 1 and tok.isprintable()
-                        
-                        lower_tokens=[t.lower() for t in tokens]
-                        has_modifier_or_special = any(t in modifiers or t in specials for t in lower_tokens)
-                        all_printable = all(is_printable(t) for t in tokens)
-                        if tokens and not has_modifier_or_special and all_printable:
-                            typed="".join(tokens)
-                            action_json={
-                                "action": "INPUT",
-                                "value": typed,
-                                "position":"",
-                            }
-                        else:
-                            if len(tokens)==1 and lower_tokens[0]=="space":
-                                value_norm=" "
-                                action_json={
-                                    "action": "INPUT",
-                                    "value": value_norm,
-                                    "position":"",
-                                }
-                            else:
-                                parts=[]
-                                for t in tokens:
-                                    parts.append(t)
-                                value_norm="+".join(parts)
-                                action_json={
-                                    "action": self.action_type_convert[action_type],
-                                    "value": value_norm,
-                                    "position":"",
-                                }
-                    else:
-                        if self.logger:
-                            self.logger.logger.info(f"claude_computer_use: unsupported action_type={action_type}")
-
+            action_json, computer_call_found = self.nomalize_action(action)
+            
         if not computer_call_found:
             if self.logger:
                 self.logger.logger.info(f"claude_computer_use: no valid computer action found")
-        
         return action_json
+ 

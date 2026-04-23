@@ -39,9 +39,9 @@ class AlohaActor:
         else:
             operator_openai_api_key = ""
             openai_base_url = ""
-            claude_api_key = ""
-            claude_base_url = ""
-            claude_model = "claude-sonnet-4-20250514"
+            claude_api_key = "sk-hU1LNlGsHZssvasJrQ8qNuhkGF3qbZEU5ZMCRPevwU2GwuJZ"
+            claude_base_url = "https://api.agicto.cn/v1"
+            claude_model = "claude-opus-4-7"
             local_cua_model_url = "http://localhost:8000"
             local_cua_model_name = "GUI-Owl-1.5-8B-Instruct"
             
@@ -152,3 +152,20 @@ class AlohaActor:
         # Return in the original format for backward compatibility
         final_response = {"content": response, "role": "assistant"}
         return final_response, complete_flag
+
+if __name__ == "__main__":
+    actor= AlohaActor()
+    mode='claude-computer-use'
+    messages={
+    "Observation": "The Esquire article page is fully loaded, displaying the 'Dolce & Gabbana Light Blue Pour Homme Eau de Toilette' cologne with its price and a 'Buy at Sephora' button. The content is visible and accessible, indicating the previous scroll action was successful.",
+    "Reasoning": "The user wants to search for 'Dolce & Gabbana Light Blue Pour Homme Eau de Toilette' on perfumehub.pl. The current page shows the desired fragrance name, so I need to copy this text to use it in the search on perfumehub.pl. The next logical step is to select and copy the fragrance name from the page.",
+    "Current Step": 7,
+    "Current Step Explanation": "Based on the current UI state, the next step is to select and copy the fragrance name 'Dolce & Gabbana Light Blue Pour Homme Eau de Toilette' from the article page to use it in the search on perfumehub.pl.",
+    "Action":"",
+    "Expectation": "The text 'Dolce & Gabbana Light Blue Pour Homme Eau de Toilette' will be selected on the page, ready to be copied."
+}
+    screenshot_path = "trace_data/test/f66f938676c2ea22/s_f66f938676c2ea22_8.png"
+    response, complete_flag = actor(mode=mode, messages=messages, screenshot_path=screenshot_path, logging_dir=".cache/")
+    print("Actor Response:", response)
+    print("Complete Flag:", complete_flag)
+
