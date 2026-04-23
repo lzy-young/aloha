@@ -4,12 +4,17 @@ from typing import Dict, List
 
 from ui_aloha.act.gui_agent.actor.ui_aloha_actor import AlohaActor
 from ui_aloha.act.gui_agent.planner.ui_aloha_planner import AlohaPlanner
+from ui_aloha.act.gui_agent.vector_db.experience_table import ExperienceTable
+from ui_aloha.act.gui_agent.planner.observer import Observer
 from ui_aloha.act.gui_agent.planner.trajectory_manager import TrajectoryManager
 from ui_aloha.act.utils.visualize_utils import plot_action_vis
-from ui_aloha.act.utils.app_utils import save_screenshot
+from ui_aloha.act.utils.app_utils import save_screenshot, normalize_skill_guidance,normalize_action_examples
+
+
 
 def ui_aloha_loop(
-    trajectory_manager: TrajectoryManager,
+    experience_table: ExperienceTable,
+    observer: Observer | None,
     planner: AlohaPlanner,
     actor: AlohaActor,
     task_id: str,
@@ -41,23 +46,61 @@ def ui_aloha_loop(
     # Save screenshot
     screenshot_path = save_screenshot(screenshot, log_dir)
 
-    # Get guidance trajectory (teach-mode in-context)
-    guidance_trajectory = trajectory_manager.get_trajectory_in_context(
-        trace_name,
-        formatting_string=True
-    )
-    
-    # Save planning to log folder
-    planning_path = os.path.join(log_dir, "planning_guidance_trajectory.json")
+    # Retrieve relevant skills for the current task
+    retrieved_skills = experience_table.retrieve_skill(query)
+    skill_guidance = normalize_skill_guidance(retrieved_skills)
+
+    # Infer observation and subtask after skill retrieval so observer can leverage skill guidance.
+    observation_hint = ""
+    inferred_subtask = ""
+    if observer is not None:
+        observer_result = observer(
+            task=query,
+            screenshot_path=screenshot_path,
+            skill_guidance=skill_guidance,
+            action_history=action_history,
+            logging_dir=log_dir,
+        )
+        observation_hint = observer_result.get("observation", "")
+        inferred_subtask = observer_result.get("subtask", "")     
+        observer_path = os.path.join(log_dir, "observation_subtask.json")
+        with open(observer_path, "w") as f:
+            json.dump(observer_result, f, ensure_ascii=False, indent=4)
+
+    # Retrieve action examples using observation + subtask
+    action_examples = []
+    if observation_hint or inferred_subtask:
+        action_examples = experience_table.retrieve_action_examples(
+            query=query,
+            observation=observation_hint,
+            subtask=inferred_subtask,
+        )
+    action_example_text = normalize_action_examples(action_examples)
+
+    # Save planning inputs to log folder
+    planning_path = os.path.join(log_dir, "planning_inputs.json")
     with open(planning_path, "w") as f:
-        json.dump(guidance_trajectory, f, ensure_ascii=False, indent=4)
+        json.dump(
+            {
+                "retrieved_skills": retrieved_skills,
+                "observation_hint": observation_hint,
+                "inferred_subtask": inferred_subtask,
+                "action_examples": action_examples,
+            },
+            f,
+            ensure_ascii=False,
+            indent=4,
+        )
 
     # Generate plan using AlohaPlanner
     planning = planner(
         task=query,
-        guidance_trajectory=guidance_trajectory,
         screenshot_path=screenshot_path,
         action_history=action_history,
+        skill_guidance=skill_guidance,
+        observation_hint=observation_hint,
+        inferred_subtask=inferred_subtask,
+        action_examples=action_example_text,
         logging_dir=log_dir,
     )
 

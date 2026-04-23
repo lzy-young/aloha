@@ -1,4 +1,5 @@
 import os
+import json
 from openai import OpenAI
 from ui_aloha.act.gui_agent.llm.llm_utils import gbk_encode_decode, is_image_path, encode_image
 
@@ -147,6 +148,7 @@ def run_llm(
     max_tokens: int = 2048,
     temperature: float = 0,
     api_keys: dict | None = None,
+    response_format: dict | None = None,
     mode: str = "api",  # kept for compatibility; not used
     api_base: str | None = None,  # None for OpenAI API base
 ):
@@ -266,15 +268,28 @@ def run_llm(
             base_url=local_base,
             # Many self-hosted OpenAI-compatible endpoints do not enforce auth.
             api_key=(os.environ.get("OPENAI_API_KEY") or "EMPTY"),
+            timeout=float(os.environ.get("LOCAL_CUA_TIMEOUT_SEC", "120")),
         )
 
         chat_messages = _to_chat_messages(final_messages)
-        response = client.chat.completions.create(
-            model=model_to_use,
-            messages=chat_messages,
-            max_tokens=max_tokens,
-            temperature=temperature,
-        )
+        # Prefer structured JSON output for local UI-TARS endpoints that support OpenAI-style response_format.
+        request_kwargs = {
+            "model": model_to_use,
+            "messages": chat_messages,
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+        }
+        if response_format is not None:
+            request_kwargs["response_format"] = response_format
+        else:
+            request_kwargs["response_format"] = {"type": "json_object"}
+
+        try:
+            response = client.chat.completions.create(**request_kwargs)
+        except Exception:
+            # Some local OpenAI-compatible servers do not support response_format.
+            request_kwargs.pop("response_format", None)
+            response = client.chat.completions.create(**request_kwargs)
 
         text = ""
         if getattr(response, "choices", None):
@@ -289,6 +304,19 @@ def run_llm(
                     else:
                         chunks.append(str(getattr(c, "text", "")))
                 text = "\n".join(chunks)
+
+        # If endpoint ignored response_format, try extracting first JSON object as a strict fallback.
+        stripped = (text or "").strip()
+        if not (stripped.startswith("{") and stripped.endswith("}")):
+            try:
+                start = stripped.find("{")
+                end = stripped.rfind("}")
+                if start != -1 and end != -1 and end > start:
+                    candidate = stripped[start:end + 1]
+                    json.loads(candidate)
+                    text = candidate
+            except Exception:
+                pass
 
         usage = getattr(response, "usage", None)
         total_tokens = int(getattr(usage, "total_tokens", 0) or 0)
@@ -325,13 +353,21 @@ def run_llm(
     else:
         llm_kwargs = {}
     
-    response = client.responses.create(
-        model=llm_name,
-        input=responses_input,
-        max_output_tokens=max_tokens,
-        temperature=temperature if not llm_name.startswith("gpt-5") else None,
-        **llm_kwargs
-    )
+    response_kwargs = {
+        "model": llm_name,
+        "input": responses_input,
+        "max_output_tokens": max_tokens,
+        "temperature": temperature if not llm_name.startswith("gpt-5") else None,
+        **llm_kwargs,
+    }
+    if response_format is not None:
+        response_kwargs["response_format"] = response_format
+
+    try:
+        response = client.responses.create(**response_kwargs)
+    except Exception:
+        response_kwargs.pop("response_format", None)
+        response = client.responses.create(**response_kwargs)
 
     text, model, total_tokens = _process_responses_output(response)
     token_usage_dict = {model: total_tokens}

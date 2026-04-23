@@ -50,7 +50,10 @@ class AlohaPlanner:
     def __call__(
         self,
         task: str,
-        guidance_trajectory: str = "",
+        skill_guidance: str = "",
+        observation_hint: str = "",
+        inferred_subtask: str = "",
+        action_examples: str = "",
         screenshot_path: str | None = None,
         action_history: list | None = None,
         logging_dir: str = ".cache",
@@ -61,10 +64,7 @@ class AlohaPlanner:
             raise ValueError("Screenshot path is required in planner")
         
 
-        system_prompt = self._get_system_prompt(
-            os_name=self.os_name,
-            guidance_trajectory_example=guidance_trajectory,
-        )
+        system_prompt = self._get_system_prompt(os_name=self.os_name)
 
         # Format action_history into messages
         action_history = action_history or []
@@ -79,9 +79,14 @@ class AlohaPlanner:
         # else:
         #     resized_screenshot_path = screenshot_path
 
+        action_examples = (action_examples or "").strip() or "(none)"
+
         user_text = self._jinja_env.get_template("planner/user.txt").render(
             task=task,
-            guidance_trajectory_example=guidance_trajectory,
+            skill_guidance=skill_guidance,
+            observation_hint=observation_hint,
+            inferred_subtask=inferred_subtask,
+            action_examples=action_examples,
             max_history_length=len(action_history),
             action_history_str=action_history_str,
         )
@@ -131,20 +136,17 @@ class AlohaPlanner:
         except Exception as e:
             self.logger.logger.error(f"Failed to parse planner JSON: {e}")
             self.logger.log_error(e, {"raw": llm_response_json}, target_dir=logging_dir)
-            parsed_dict = {}
-        
-        current_step_raw = parsed_dict.get('Current Step in Guidance Trajectory')
-        if isinstance(current_step_raw, str) and current_step_raw.strip():
-            try:
-                current_step_response = self._escape_quotes_in_tuple_string(current_step_raw)
-                current_step_tuple = self._safer_parse_step_response(current_step_response)
-                parsed_dict['Current Step'] = current_step_tuple[0]
-                parsed_dict['Current Step Explanation'] = current_step_tuple[1]
-            except Exception as e:
-                parsed_dict['Current Step'] = 1
-                parsed_dict['Current Step Explanation'] = "Error parsing step information"
+            parsed_dict = self._best_effort_parse_json(llm_response_json)
+            if not parsed_dict:
+                parsed_dict = {}
+
+        # Preferred schema path.
+        current_step = parsed_dict.get("Current Step")
+        current_step_explanation = parsed_dict.get("Current Step Explanation")
+        if isinstance(current_step, int) and isinstance(current_step_explanation, str) and current_step_explanation.strip():
+            parsed_dict["Current Step"] = current_step
+            parsed_dict["Current Step Explanation"] = current_step_explanation.strip()
         else:
-            # Default when field is missing or invalid
             parsed_dict['Current Step'] = 1
             parsed_dict['Current Step Explanation'] = "No step information provided"
 
@@ -152,6 +154,34 @@ class AlohaPlanner:
         parsed_dict = self._parse_planner_output(parsed_dict)
         
         return parsed_dict
+
+    def _best_effort_parse_json(self, raw_text: str) -> dict:
+        """Try to recover the first JSON object from noisy model output."""
+        if not isinstance(raw_text, str):
+            return {}
+
+        text = raw_text.strip()
+        if not text:
+            return {}
+
+        if text.startswith("```"):
+            text = extract_data(text, data_type="json")
+
+        candidates = [text]
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            candidates.append(text[start:end + 1])
+
+        for candidate in candidates:
+            try:
+                parsed = json.loads(candidate)
+                if isinstance(parsed, dict):
+                    return parsed
+            except Exception:
+                continue
+
+        return {}
 
     def _parse_planner_output(self, planner_dict):
         """
@@ -171,10 +201,10 @@ class AlohaPlanner:
                 
         return planner_dict
 
-    def _get_system_prompt(self, os_name: str | None = None, guidance_trajectory_example=None):
+    def _get_system_prompt(self, os_name: str | None = None):
         effective_os = os_name or self.os_name
         return self._jinja_env.get_template("planner/system.txt").render(
-            os_name=effective_os, guidance_trajectory_example=guidance_trajectory_example
+            os_name=effective_os
         )
 
     def _resize_down_screenshot(self, screenshot_path, resized_screenshot_path, max_side_length=1024):

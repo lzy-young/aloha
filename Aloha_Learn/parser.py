@@ -6,6 +6,7 @@ from pathlib import Path
 from log_processor import LogProcessor
 from screenshot_processor import VideoScreenshotExtractor
 from trace_generator import TraceGenerator
+from skill_generator import SkillGenerator
 
 
 def _resolve_project_dir(project_name: str) -> Path:
@@ -94,12 +95,30 @@ def run_pipeline(project_name: str) -> Path:
         overall_task=""
     )
 
+    # ---------- Step 4: generate skill -> Aloha_Act/skill_data/{project}_skill.json ----------
+    repo_root = Path(__file__).resolve().parent.parent
+    skill_dir = repo_root / "Aloha_Act" / "skill_data"
+    out_skill = skill_dir / f"{project_dir.name}_skill.json"
+
+    sg = SkillGenerator(
+        api_provider="openai",            # or "claude" — adjust here if needed
+        openai_model="gpt-4o",
+        claude_model="claude-sonnet-4-20250514",
+        api_keys_path="config/api_keys.json",
+    )
+    sg.generate_skill(
+        trace_json_path=str(out_trace),
+        output_skill_path=str(out_skill),
+        overall_task=""
+    )
+
     print("=== Pipeline Complete ===")
     print(f"Project: {project_dir.name}")
     print(f"Processed log: {processed_log_path.name}")
     print(f"Screenshots dir: {Path(screenshots_dir).name}")
     print(f"Processed log (+screens): {log_sc.name}")
     print(f"Trace: {out_trace.name}")
+    print(f"Skill: {out_skill}")
     return out_trace
 
 

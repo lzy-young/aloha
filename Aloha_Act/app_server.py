@@ -60,7 +60,8 @@ def generate_action():
     # try:
     
     loop_result = ui_aloha_loop(
-        trajectory_manager=agent_components["trajectory_manager"],
+        experience_table=agent_components["experience_table"],
+        observer=agent_components.get("observer"),
         planner=agent_components["planner"],
         actor=agent_components["actor"],
         task_id=task_id,

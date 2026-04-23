@@ -9,7 +9,8 @@ from typing import Dict
 from ui_aloha.act.gui_agent.actor.ui_aloha_actor import AlohaActor
 from ui_aloha.act.gui_agent.planner.ui_aloha_planner import AlohaPlanner
 from ui_aloha.act.gui_agent.planner.trajectory_manager import TrajectoryManager
-
+from ui_aloha.act.gui_agent.planner.observer import Observer
+from ui_aloha.act.gui_agent.vector_db.experience_table import ExperienceTable
 
 def validate_request(data: Dict) -> bool:
     """Minimal validation for incoming request data.
@@ -46,12 +47,51 @@ def prepare_response(loop_result: Dict) -> Dict:
 def initialize_agent_components(config, trace_dir, api_keys):
     """Initialize and return all agent components from config/env."""
     planner_model = config.get("planner_model", "gpt-4o")
+    embedding_model = config.get("embedding_model", "Qwen/Qwen3-Embedding-0.6B")
+    top_k = int(config.get("top_k", 3))
+    distance_threshold = float(config.get("distance_threshold", 0.8))
+    db_path = config.get("db_path", "./chromadb")
+    skill_dir = config.get("skill_dir", "./skill_data")
+    action_example_dir = config.get("action_example_dir", trace_dir)
+    enable_action_examples = bool(config.get("enable_action_examples", True))
+    enable_observer = bool(config.get("enable_observer", True))
+    observer_model = config.get("observer_model", planner_model)
+    observer_max_tokens = int(config.get("observer_max_tokens", 1200))
+    default_planner_max_tokens = 1200 if str(planner_model).lower() in {"ui-tars", "local-cua", "local-ui-tars"} else 8000
+    planner_max_tokens = int(config.get("planner_max_tokens", default_planner_max_tokens))
     actor_model = config.get("actor_model", "oai-operator")
     os_name = config.get("os_name", "windows")
     
+    experience_table = ExperienceTable(
+        TrajectoryManager(base_path=trace_dir),
+        db_path=db_path,
+        skill_dir=skill_dir,
+        embed_model=embedding_model,
+        top_k=top_k,
+        distance_threshold=distance_threshold,
+    )
+    # experience_table.add_skills_from_directory()
+    # if enable_action_examples:
+    #     experience_table.add_action_examples_from_directory(action_example_dir)
+
+    observer = None
+    if enable_observer:
+        observer = Observer(
+            model=observer_model,
+            max_tokens=observer_max_tokens,
+            os_name=os_name,
+            api_keys=api_keys,
+        )
+
     return {
-        "trajectory_manager": TrajectoryManager(base_path=trace_dir),
-        "planner": AlohaPlanner(model=planner_model, os_name=os_name, api_keys=api_keys),
+        "experience_table": experience_table,
+        "observer": observer,
+        "planner": AlohaPlanner(
+            model=planner_model,
+            os_name=os_name,
+            max_tokens=planner_max_tokens,
+            api_keys=api_keys,
+        ),
         "actor": AlohaActor(model=actor_model, os_name=os_name, api_keys=api_keys),
     }
 
@@ -98,3 +138,47 @@ def load_api_keys(json_path: str = "./config/api_keys.json") -> Dict[str, str]:
             os.environ[export_key] = keys[export_key]
 
     return keys
+
+
+
+def normalize_skill_guidance(retrieved_skills) -> str:
+    if not retrieved_skills:
+        return ""
+    formatted_skills = []
+    for idx, skill in enumerate(retrieved_skills, start=1):
+        goal = skill.get("goal", "")
+        subgoals = skill.get("subgoals", [])
+        hints = skill.get("hints", [])
+        subgoal_text = "; ".join(subgoals) if isinstance(subgoals, list) else str(subgoals)
+        hint_text = "; ".join(hints) if isinstance(hints, list) else str(hints)
+        formatted_skills.append(
+            "\n".join(
+                [
+                    f"Skill {idx}: {skill.get('skill_name', 'unknown')}",
+                    f"Goal: {goal}",
+                    f"Subgoals: {subgoal_text}",
+                    f"Hints: {hint_text}",
+                ]
+            )
+        )
+    return  "\n\n".join(formatted_skills)
+
+def normalize_action_examples(action_examples) -> str:
+    if not action_examples:
+        return ""
+    formatted_examples = []
+    for idx, example in enumerate(action_examples, start=1):
+        example_payload = {
+            "observation": str(example.get("observation", "")).strip(),
+            "subtask": str(example.get("subtask", "")).strip(),
+                "action": str(example.get("action", "")).strip(),
+            }
+        formatted_examples.append(
+            "\n".join(
+                [
+                    f"Example {idx}",
+                    json.dumps(example_payload, ensure_ascii=False, indent=2),
+                ]
+            )
+        )
+    return "\n\n".join(formatted_examples)
