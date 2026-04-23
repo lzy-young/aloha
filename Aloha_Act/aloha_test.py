@@ -82,7 +82,7 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
     value_correct=0
     total_actions=0
     if mode == "framework":
-        os.makedirs(f'./newdb_test_logs/{task_name}',exist_ok=True)
+        os.makedirs(f'./new_prompt_test_logs/{task_name}',exist_ok=True)
     else:
         os.makedirs(f'./vanilla_logs/{task_name}',exist_ok=True)
     print(f"Processing task: {task_name}")
@@ -99,7 +99,7 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
         # generate planning guidance trajectory and save to log folder
         retrieved_skills = experience_table.retrieve_skill(query)
         skill_guidance = normalize_skill_guidance(retrieved_skills)
-        planning_path = os.path.join(f'./newdb_test_logs/{task_name}', "skill_guidance.json")
+        planning_path = os.path.join(f'./new_prompt_test_logs/{task_name}', "skill_guidance.json")
         with open(planning_path, "w") as f:
             json.dump(skill_guidance, f, ensure_ascii=False, indent=4)
     
@@ -111,8 +111,8 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
     while step < total_steps:
         # planning trajectory by planner and save to log folder
         if mode == "framework":
-            os.makedirs(f'./newdb_test_logs/{task_name}/step_{step+1}',exist_ok=True)
-            log_dir=f'./newdb_test_logs/{task_name}/step_{step+1}'
+            os.makedirs(f'./new_prompt_test_logs/{task_name}/step_{step+1}',exist_ok=True)
+            log_dir=f'./new_prompt_test_logs/{task_name}/step_{step+1}'
             screenshot_path=os.path.join(trace_dir, 'test', f'{task_name}', gt['steps'][step]['image'])
 
             observer_result = observer(
@@ -229,9 +229,8 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
         type_match,val_match=actions_match(step_action,gt_action,screenshot_path)
         alternative_action=gt['steps'][step].get('alternative_action',[])
         if alternative_action:
-            if not type_match:
-                at_action=concat_actions(alternative_action)
-                type_match,val_match=actions_match(step_action,at_action,screenshot_path)
+            at_action=concat_actions(alternative_action)
+            type_match,val_match=actions_match(step_action,at_action,screenshot_path)
         type_correct+=type_match
         value_correct+=val_match
         wait_steps=min(wait_steps,0) # reset wait steps if action is not WAIT
@@ -241,7 +240,7 @@ def process_task(task_name,agent_components,trace_dir,mode="framework",max_wait_
 
 ## TODO: 完成评估整个数据集的函数
 def main(eval_mode="framework"):
-    record_file_name = f"record_newdb_{eval_mode}.json"
+    record_file_name = f"record_new_prompt_{eval_mode}.json"
     resume_list,processed_list,total_type_correct,total_value_correct,total_steps=build_resume_list(
         trace_dir,
         record_file_name=record_file_name,

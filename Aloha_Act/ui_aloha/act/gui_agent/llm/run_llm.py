@@ -2,13 +2,21 @@ import os
 import json
 from openai import OpenAI
 from ui_aloha.act.gui_agent.llm.llm_utils import gbk_encode_decode, is_image_path, encode_image
-
+from pydantic import BaseModel
 try:
     import anthropic
     ANTHROPIC_AVAILABLE = True
 except ImportError:
     ANTHROPIC_AVAILABLE = False
 
+
+class Planning_Info(BaseModel):
+    Observation: str
+    Reasoning: str
+    Current_Step: int
+    Current_Step_Explanation: str
+    Action: str
+    Expectation: str
 
 def _normalize_anthropic_base_url(url: str) -> str:
     """Normalize relay URL for Anthropic SDK (it appends /v1/messages itself)."""
@@ -234,12 +242,13 @@ def run_llm(
                         "content": [{"type": "text", "text": gbk_encode_decode(item)}],
                     })
 
-        response = client.messages.create(
+        response = client.messages.parse(
             model=llm,
             system=system,
             messages=anth_messages,
             max_tokens=max_tokens,
             temperature=temperature,
+            output_format=Planning_Info
         )
 
         text = ""
@@ -355,19 +364,18 @@ def run_llm(
     
     response_kwargs = {
         "model": llm_name,
-        "input": responses_input,
-        "max_output_tokens": max_tokens,
+        "messages": responses_input,
+        "max_tokens": max_tokens,
         "temperature": temperature if not llm_name.startswith("gpt-5") else None,
-        **llm_kwargs,
     }
     if response_format is not None:
         response_kwargs["response_format"] = response_format
 
     try:
-        response = client.responses.create(**response_kwargs)
+        response = client.chat.completions.create(**response_kwargs,response_format={"type": "json_object"})
     except Exception:
         response_kwargs.pop("response_format", None)
-        response = client.responses.create(**response_kwargs)
+        response = client.chat.completions.create(**response_kwargs,response_format={"type": "json_object"})
 
     text, model, total_tokens = _process_responses_output(response)
     token_usage_dict = {model: total_tokens}
