@@ -1,8 +1,0 @@
-{
-    "content": {
-        "action": "INPUT",
-        "value": "cd D:",
-        "position": null
-    },
-    "role": "assistant"
-}
