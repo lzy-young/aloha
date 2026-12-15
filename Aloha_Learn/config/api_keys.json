@@ -1,9 +1,9 @@
 {
-    "OPENAI_API_KEY": "sk-hU1LNlGsHZssvasJrQ8qNuhkGF3qbZEU5ZMCRPevwU2GwuJZ",
-    "OPENAI_BASE_URL": "https://api.agicto.cn/v1",
-    "OPENAI_MODEL": "gpt-5.4",
+    "OPENAI_API_KEY": "",
+    "OPENAI_BASE_URL": "",
+    "OPENAI_MODEL": "",
 
-    "CLAUDE_API_KEY": "sk-hU1LNlGsHZssvasJrQ8qNuhkGF3qbZEU5ZMCRPevwU2GwuJZ",
-    "CLAUDE_BASE_URL": "https://api.agicto.cn/v1",
+    "CLAUDE_API_KEY": "",
+    "CLAUDE_BASE_URL": "",
     "CLAUDE_MODEL": ""
 }
